@@ -62,3 +62,22 @@ Closes <issue>. Spec: <link> · Plan: <link>
 **Merge danger** <one-way or two-way door, and what breaks if it is wrong>
 
 </code-pr-template>
+
+## Comments
+
+| Where | When | What |
+|---|---|---|
+| The item | each change of state | the **status comment**, edited in place |
+| The item | `blocked` | a new comment: the question and your recommendation |
+| A pull request | a review comment was handled | a reply on its thread: what changed, or why not |
+| A pull request | you pushed after a review | one comment listing what the push changed |
+
+<status-comment>
+
+**Factory** · <proposed | building | in review | shipped | blocked>
+
+<Proposal | Code>: <pull request link> · **Waits for** <the user, @owner, the tech lead, nobody>
+
+<one line: what the merge approves, or what was shipped>
+
+</status-comment>
