@@ -62,3 +62,13 @@ Closes <issue>. Spec: <link> · Plan: <link>
 **Merge danger** <one-way or two-way door, and what breaks if it is wrong>
 
 </code-pr-template>
+
+<status-comment>
+
+**Factory** · <proposed | building | in review | shipped | blocked>
+
+<Proposal | Code>: <pull request link> · **Waits for** <the user, @owner, the tech lead, nobody>
+
+<one line: what the merge approves, or what was shipped>
+
+</status-comment>

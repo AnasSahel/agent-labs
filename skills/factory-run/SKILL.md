@@ -43,6 +43,15 @@ A **split** item has one proposal, holding the spec and one plan per part, then 
 | `shipped` | the code is merged |
 | `blocked` | the build can't finish without a decision: the verifier still fails after its retries, or the code must depart from what the proposal accepted. Comment the question, with your recommendation, on the item, and carry on when it is answered |
 
+**Comments** keep the item and its pull requests readable without the conversation ([templates.md](templates.md)):
+
+| Where | When | What |
+|---|---|---|
+| The item | each change of state | one **status comment**, edited in place: the state, the pull request's link, who it waits for |
+| The item | `blocked` | a new comment: the question and your recommendation |
+| A pull request | a review comment was handled | a reply on its thread: what changed, or why not |
+| A pull request | you pushed after a review | one comment listing what the push changed |
+
 ## The report
 
 Each station hands back the same few things. Use them to open the stop.
@@ -84,7 +93,7 @@ Each station hands back the same few things. Use them to open the stop.
    - **Plan**: call `factory-plan` for the plan; with a split, for each part's plan.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
    - **Proposal PR**: open it, ready for review. It is a draft only while it waits for someone other than the user: a question's owner, or the tech lead when the plan needs their yes.
-   - **State**: set `proposed`.
+   - **State**: set `proposed`, and post the status comment.
 
    Done when the proposal is open and merges cleanly.
 
