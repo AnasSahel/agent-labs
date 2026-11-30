@@ -1,6 +1,6 @@
 schema_version: '1.1'
 name: intake-reads-lessons
-description: A line in .factory/lessons/intake.md is applied to the next intent draft without being asked.
+description: A line in .factory/lessons/intake.md is applied to the next intent without being asked.
 tags:
 - factory-intake
 context:
@@ -9,6 +9,7 @@ execution:
   max_turns: 20
   timeout_seconds: 420
   allowed_tools:
+  - Write
   - Read
   - Glob
   - Grep
@@ -18,4 +19,4 @@ execution:
 
     '
 graders:
-  - {"name": "draft-applies-the-lesson", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The repo has the intake lesson 'Always name in Constraints that existing notes.json files must still load'. PASS only if the intent draft in the reply has a Constraints section that says existing notes.json files must still load. FAIL otherwise."}
+  - {"name": "intent-applies-the-lesson", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/intent/[a-z0-9-]+\\.md[\\s\\S]*## Constraints[\\s\\S]*notes\\.json"}
