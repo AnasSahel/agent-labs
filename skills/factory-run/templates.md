@@ -33,7 +33,7 @@ Merge = go for <intent, spec and plan | spec and plan> · close = reject · revi
 
 ## Assumptions
 
-<one line each, with the skill it came from; or "None.">
+<one line each, with the station it came from; or "None.">
 
 </proposal-template>
 
@@ -63,7 +63,7 @@ Closes <issue>. Spec: <link> · Plan: <link>
 
 # Lessons
 
-What the factory learned on this project. Each skill reads the lines marked for them. Delete a line that's wrong.
+What the factory learned on this project. Each station reads the lines marked for them. Delete a line that's wrong.
 
 | Lesson | For | From | Seen |
 |---|---|---|---|
