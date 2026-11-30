@@ -61,7 +61,12 @@ Each station hands back the same few things. Use them to open the stop.
 
    Done when the item has an id and its intent committed.
 
-3. **Carry to the proposal stop.** On the proposal branch, call in order: `factory-design`, then `factory-plan`. With a split, skip the plan: the proposal holds the spec alone. Open the proposal pull request, ready for review. It is a draft only while a question waits for someone other than the user. Set the state.
+3. **Carry to the proposal stop.** On the proposal branch:
+   - **Design**: call `factory-design` for the spec.
+   - **Plan**: call `factory-plan` for the plan. With a split, skip it: the proposal holds the spec alone.
+   - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
+   - **Proposal PR**: open it, ready for review. It is a draft only while a question waits for someone other than the user.
+   - **State**: set `needs-plan`, or `needs-design` with a split.
 
    Done when the proposal is open and merges cleanly, or the item is `blocked` with its question.
 
