@@ -97,6 +97,10 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 
 When you call a station, pass it its own lessons file (`.factory/lessons/<station>.md`) and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
 
+## Files as the tracker
+
+With no tracker but `.factory/intent/`, the intent file is the item: its id is the next free 3-digit number, its state is `status` in its front matter, and a comment is a `## Comment` section at its end.
+
 ## No code host
 
 A stop is the user's yes in the conversation or on the issue. Show what the pull request would hold, then on yes merge the branch into the default branch yourself. Unattended, say what waits.
