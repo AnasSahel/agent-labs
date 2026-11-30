@@ -1,13 +1,12 @@
 # Templates
 
-Fill the template as it is: keep its headings, their order and its front matter fields.
+Fill the template as it is: keep its headings, their order and its front matter fields. Risks, Commands and Assumptions are dropped when empty.
 
 <plan-template>
 
 ---
 spec: .factory/specs/<id>-<slug>.md
 part: <part id, or drop the line when the item isn't split>
-tech-lead: <yes | no>
 ---
 
 # Plan · <title>
@@ -32,10 +31,9 @@ tech-lead: <yes | no>
 
 ## Risks
 
-| Risk | Effect | Kept safe by |
-|---|---|---|
-
-"None." when there's none.
+| Risk | Level | Effect | Kept safe by |
+|---|---|---|---|
+| <risk> | <high, or empty> | <what breaks> | <how> |
 
 ## Commands
 

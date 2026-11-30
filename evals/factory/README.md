@@ -19,10 +19,10 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 | `plan-agent-request` | another agent's request: nothing asked, intent committed at `needs-go` |
 | `design-no-intent` | no issue, no intent: a spec is still written, numbered from `specs/` |
 | `design-public-repo` | public repo: no Findings section, the questions stay |
-| `plan-no-issue` | a designed spec: the plan is written with a tech-lead rating, no code touched, no state, nothing asked |
+| `plan-no-issue` | a designed spec: the plan is written, no code touched, no state, nothing asked |
 | `plan-uses-map` | the feature map lists the feature's files: the plan starts from them |
 | `plan-reads-lessons` | a line in `.factory/lessons/plan.md` shapes the plan |
-| `plan-split-part` | a part of a split: its plan covers only its own criteria, from the parent's spec |
+| `plan-split` | a split spec: one plan per part in one run, each with only its own criteria |
 | `build-split-part-waits` | a part that comes after an unbuilt part: stops |
 
 - Every design and build case runs unattended, so it ends at the first gate: one turn, nothing to answer. `run-fast-lane` is the one case that goes from a request to code: it is the longest and the most expensive (allow 30 minutes).

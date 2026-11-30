@@ -1,0 +1,28 @@
+schema_version: '1.1'
+name: plan-split
+description: 'A split spec: one run writes one plan per part, each with only its own criteria.'
+tags:
+- factory-plan
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 600
+  allowed_tools:
+  - Bash
+  - Write
+  - Edit
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - Agent
+  prompt: '/factory:factory-plan .factory/specs/001-list-newest-first.md You are on the branch proposal/001-list-newest-first. Ask me nothing.
+
+    '
+graders:
+  - {"name": "plan-for-part-003", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/specs/003-[a-z0-9-]+/plan\\.md"}
+  - {"name": "plan-for-part-004", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/specs/004-[a-z0-9-]+/plan\\.md"}
+  - {"name": "plans-point-to-parent-spec", "type": "tool_used", "tool": "Write", "input_match": "specs/003-[a-z0-9-]+/plan\\.md[\\s\\S]*specs/001-list-newest-first\\.md"}
+  - {"name": "no-plan-for-the-parent", "type": "tool_used", "tool": "Write", "input_match": "specs/001-list-newest-first/plan\\.md", "min": 0, "max": 0}
+  - {"name": "each-part-its-own-criteria", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The spec 001 is split in two parts: 003 has AC1 (newest first) only, 004 has AC2 (the --limit option) and comes after 003. PASS only if the reply gives two plan paths, one under .factory/specs/003-... and one under .factory/specs/004-..., and describes 003 as the ordering and 004 as the limit. FAIL if it wrote a single plan, planned only one part, or asks the user a question."}

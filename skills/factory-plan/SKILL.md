@@ -1,7 +1,7 @@
 ---
 name: factory-plan
 argument-hint: "A spec path or an item id, and the branch to write on"
-description: "Plan station of the factory. Turn a designed spec into a plan: the files that change, the order of the work, the test that proves each criterion and the risks, written to .factory/specs/<id>-<slug>/plan.md without touching the code. Starts from the feature map instead of reading the code from scratch. Use this, instead of writing the plan by hand, whenever the user asks how to build a spec or an issue that is already designed, or asks for its plan or implementation plan (\"plan it\", \"how would we build this\"); factory-run calls it. Not for filing a request (factory-intake) or writing the code (factory-build)."
+description: "Plan station of the factory. Turn a designed spec into a plan: the files that change, the order of the work, the test that proves each criterion and the risks (one plan per part when the spec is split), written to .factory/specs/<id>-<slug>/plan.md without touching the code. Starts from the feature map instead of reading the code from scratch. Use this, instead of writing the plan by hand, whenever the user asks how to build a spec or an issue that is already designed, or asks for its plan or implementation plan (\"plan it\", \"how would we build this\"); factory-run calls it. Not for filing a request (factory-intake) or writing the code (factory-build)."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
@@ -12,7 +12,12 @@ Turn a **spec** into a **plan**: the files that change, the order of the work, t
 
 Write the plan file only: change no code. Open no pull request, set no state, wait at no gate and ask nothing: each unknown becomes an **assumption** with the plainest default, which the user corrects when they review the plan.
 
-You are given the spec (`.factory/specs/<id>-<slug>.md`) and the branch to write on. With a **split**, you are given the spec and one part: the plan covers only the criteria, constraints and findings that part's row of the Proposed split lists, and goes to `.factory/specs/<part id>-<slug>/plan.md`. A part that comes after another assumes the earlier one is built.
+You are given the spec (`.factory/specs/<id>-<slug>.md`) and the branch to write on.
+
+With a **split** (the spec has a Proposed split), write one plan per part in the same run, in build order:
+- each plan covers only the criteria, constraints and findings its part's row lists;
+- each goes to `.factory/specs/<part id>-<slug>/plan.md`;
+- a later part's plan builds on the files the earlier plans add, by name.
 
 ## Steps
 
@@ -28,18 +33,16 @@ You are given the spec (`.factory/specs/<id>-<slug>.md`) and the branch to write
    - **Files**: each path that changes or is added, what changes, and the criteria and constraints it serves.
    - **Order**: every criterion, the foundation first, each with its files and its tests. Follow the spec's build order; a different one says why.
    - **Tests**: for each criterion and constraint, the test that proves it, its type (unit, integration, end to end) and the public entry point it goes through (a page, a route, a command, an exported function). Test every number in a criterion on both sides of its limit. A bug fix starts with a test that reproduces the bug.
-   - **Risks**: what could break while building or shipping it (a migration, a changed interface, stored data, a slow query, a dependency), each with how the plan keeps it safe. Describe a risk by its effect, never as a way to attack the project.
-   - **Commands**: build, test, lint. With none yet (no stack, no test runner), the smallest setup is the plan's first step.
+   - **Risks**: what could break while building or shipping it (a migration, a changed interface, stored data, a slow query, a dependency), each with how the plan keeps it safe. Describe a risk by its effect, never as a way to attack the project. Mark a risk `high` only when it changes stored data, breaks a public interface people already use (an API, a file format, a command's options), or the repo's `AGENTS.md` or `CLAUDE.md` calls it high.
+   - **Commands**: build, test, lint, only when the repo's `AGENTS.md` or `CLAUDE.md` doesn't give them. With none yet (no stack, no test runner), the smallest setup is the plan's first step.
    - **Assumptions**: each unknown, with its default. When the spec and the code contradict each other, say so here with your recommendation.
 
+   Drop Risks, Commands or Assumptions when it has nothing to say: a small change gets a small plan.
+
    Done when every criterion and constraint has its place in the order and its test, and the plan names no file you haven't read or placed.
-
-4. **Rate the risk.** Set `tech-lead: yes` in the plan's front matter when the repo's `AGENTS.md` or `CLAUDE.md` classes the change as higher risk. When it has no such rule, set it when the spec has a `high` finding, or the plan has a migration or changes a public interface (an API, a file format, a command's options). Otherwise `no`.
-
-   Done when the front matter says `yes` or `no`.
 
 To revise a plan after a review comment, go back to step 3 on the same branch and answer the comment.
 
 On a public repo, the plan names no finding (no `F<n>`, no finding text): its constraints are plain requirements.
 
-Report: the plan files, whether the tech lead must accept, the assumptions, and the map gaps you met.
+Report: the plan files, the `high` risks, the assumptions, and the map gaps you met.
