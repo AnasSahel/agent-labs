@@ -33,7 +33,7 @@ Merge = go to build · close = reject · review comments = changes.
 
 ## High risks
 
-<each `high` finding of the spec and how it is answered (on a public repo, drop these), then each `high` risk of the plan and how it is kept safe; or "None.">
+<each `high` finding from design's report and how it is answered (on a public repo, drop these), then each `high` risk of the plan and how it is kept safe; or "None.">
 
 ## Assumptions
 

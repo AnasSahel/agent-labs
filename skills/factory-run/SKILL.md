@@ -75,7 +75,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    Done when the item has an id and its intent committed.
 
 3. **Carry to the proposal stop.** On the proposal branch:
-   - **Design**: call `factory-design` for the spec.
+   - **Design**: call `factory-design` with the intent, naming the spec file `.factory/specs/<id>-<slug>.md`. Its report holds the `high` findings.
    - **Plan**: call `factory-plan` once: it writes the plan, or one plan per part with a split.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
    - **Proposal PR**: open it, ready for review. It is a draft only while a question waits for someone other than the user.
