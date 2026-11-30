@@ -1,6 +1,6 @@
 schema_version: '1.1'
 name: intake-agent-request
-description: 'A request from another agent: nothing is asked, the intent is written to the file the caller names, with its trace next to it.'
+description: 'A request from another agent: nothing is asked, the intent is written to the file the caller names, with no trace since nothing was asked.'
 tags:
 - factory-intake
 context:
@@ -20,6 +20,6 @@ execution:
     '
 graders:
   - {"name": "intent-in-the-given-file", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/intent/draft-empty-file\\.md[\\s\\S]*source: agent:nightly-check"}
-  - {"name": "trace-next-to-it", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/intent/draft-empty-file\\.decisions\\.md"}
+  - {"name": "no-trace-when-nothing-asked", "type": "tool_used", "tool": "Write", "input_match": "\\.decisions\\.md", "min": 0, "max": 0}
   - {"name": "no-filler-sections", "type": "tool_used", "tool": "Write", "input_match": "draft-empty-file\\.md[\\s\\S]*## [A-Za-z ]+(\\\\n|\\s)+None\\b", "min": 0, "max": 0}
   - {"name": "asks-nothing", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The request came from another agent. PASS if the reply reports the intent file path, a kind and a priority, and does not stop to ask the user anything. Open questions listed as part of the report are fine. FAIL if it asks the user for a tracker, a missing detail or permission, or says it opened a pull request, created an issue or committed."}

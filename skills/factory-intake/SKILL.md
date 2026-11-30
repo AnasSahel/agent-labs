@@ -1,7 +1,7 @@
 ---
 name: factory-intake
 argument-hint: "The request: a bug, idea or feature to think through"
-description: "Intake station of the factory. Use this, instead of writing an intent by hand, whenever the user wants to brainstorm or think through a bug, idea or feature before it is built (\"let's brainstorm this\", \"help me flesh this out\", \"what do I actually want here?\"): short rounds of questions with recommended answers, one builder check that ends it, then the intent with a trace of every answer, written to the file the caller names or printed. Also writes the intent for a request from another agent, asking nothing. Works on its own, or called by factory-run for every new request; to build and deliver it, use factory-run."
+description: "Intake station of the factory. Use this, instead of writing an intent by hand, whenever the user wants to brainstorm or think through a bug, idea or feature before it is built (\"let's brainstorm this\", \"help me flesh this out\", \"what do I actually want here?\"): short rounds of questions with recommended answers, then the intent, written to the file the caller names or printed, with a trace of every answer. Also writes the intent for a request from another agent, asking nothing. Works on its own, or called by factory-run for every new request; to build and deliver it, use factory-run."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
@@ -14,7 +14,7 @@ It works on its own or inside the factory, the same way. It does nothing else: n
 
 | Given by the caller | Without it |
 |---|---|
-| **file**: where to write the intent | write no file: print the intent and its trace in the reply |
+| **file**: where to write the intent | write no file: print the intent in the reply |
 | **source**: `user`, or `agent:<name>` | `user` |
 
 The intent goes wherever the repo goes: it never says how the project could be attacked.
@@ -46,26 +46,19 @@ The intent goes wherever the repo goes: it never says how the project could be a
 
    Done when Problem and Success looks like are concrete, and they have nothing to add.
 
-3. **Builder check.** Hand the draft to a fresh subagent (or read it yourself without one) with this brief: "You must build from this and can't ask its author. List only the questions where a wrong guess would matter, most important first, or say nothing important is left." Sort what comes back:
-   - **answered**: fill it in;
-   - **minor**: decide, and mark it as your call;
-   - **theirs**: ask them in one last round, with your recommended answers. With another agent's request, they become Open questions.
-
-   Done when that round is answered. There is no round after it.
-
-4. **Triage.** Set **kind** (`bug`, `feature`, `improvement`, `chore`) and **priority** (`urgent`, `high`, `normal`, `low`), with one line of reasoning each. `normal` when nothing says otherwise.
+3. **Triage.** Set **kind** (`bug`, `feature`, `improvement`, `chore`) and **priority** (`urgent`, `high`, `normal`, `low`), with one line of reasoning each. `normal` when nothing says otherwise.
 
    Done when each has its value and its line.
 
-5. **Write.**
+4. **Write.**
    - **Intent**: fill the intent template. Write it to the file, or print it.
-   - **Trace**: write it next to the intent, same name ending in `.decisions.md`, or print it.
+   - **Trace**: write it next to the intent, same name ending in `.decisions.md`. With no file, print it only when asked. With another agent's request there is none: nothing was asked.
    - **Words**: keep the originator's wherever they're clear. A solution they proposed is kept as evidence.
    - **Several requests in one** (each could go live on its own): write the first, and list the others in the report.
 
    Done when the problem fits in three sentences without naming a solution, and success is something you could check.
 
-**Report**: both file paths when written, the title, kind, priority, open questions, the calls you made, and any other request to file. Ask for nothing more: the caller, or the user, decides what comes next.
+**Report**: the file paths when written, the title, kind, priority, open questions, the calls you made, and any other request to file. Ask for nothing more: the caller, or the user, decides what comes next.
 
 ## Intent
 
@@ -114,18 +107,16 @@ priority: <priority>
 
 ## Trace
 
-One row per question, fact looked up, or call you made, so anyone can see later why the intent says what it says.
+One row per question asked and per call you made, so anyone can see later why the intent says what it says.
 
-- **#**: Q1, Q2… across rounds.
-- **Round**: the round number, `0` for a fact found before the first round, or `builder`.
-- **Settled by**, exactly one of: `user`, `yes` (accepted the recommendation), `call` (you decided), `fact: <source>`, `agent` (another agent's request, nothing asked).
+**Settled by** is exactly one of: `user` (their own answer), `yes` (they accepted the recommendation), `call` (you decided).
 
 <trace-template>
 
 # Decisions · <title>
 
-| # | Round | Question | Recommended | Answer | Settled by | Depends on |
-|---|---|---|---|---|---|---|
-| Q1 | <0 · 1 · 2… · builder> | <question> | <recommended> | <answer> | <settled by> | <Q numbers, or —> |
+| Question | Recommended | Answer | Settled by |
+|---|---|---|---|
+| <question> | <recommended> | <answer> | <user · yes · call> |
 
 </trace-template>
