@@ -1,7 +1,7 @@
 ---
 name: factory-run
 argument-hint: "A request to build, an item id to carry on, \"status\", or nothing for the board"
-description: "Run the factory. Use this, instead of editing the code yourself or calling the stations one by one, whenever the user wants a bug fix, idea or feature built and delivered as a pull request, however small the change looks (\"build it and open a PR\", \"fix this\", \"run the factory on…\"); asks where things stand (\"factory status\", \"what's waiting for me?\"); or carries on after merging a factory pull request. Not for brainstorming alone (factory-brainstorm)."
+description: "Run the factory. Use this, instead of editing the code yourself or calling the other factory skills one by one, whenever the user wants a bug fix, idea or feature built and delivered as a pull request, however small the change looks (\"build it and open a PR\", \"fix this\", \"run the factory on…\"); asks where things stand (\"factory status\", \"what's waiting for me?\"); or carries on after merging a factory pull request. Not for brainstorming alone (factory-brainstorm)."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
@@ -27,7 +27,7 @@ Ask nothing while carrying: take every recommended answer and keep it as an **as
 | M | 2: the proposal (intent, spec, plan), then the code | `proposal/<id>-<slug>`, `<id>-<slug>` |
 | L | 3: the intent, the proposal (spec, plan), the code | `intent/<id>-<slug>`, `proposal/<id>-<slug>`, `<id>-<slug>` |
 
-Every size runs every station. Size only moves the stops.
+Every size runs every skill. Size only moves the stops.
 
 The size is the intent's `size` field, set at intake.
 
@@ -35,7 +35,7 @@ The size is the intent's `size` field, set at intake.
 
 ## The report
 
-Each station hands back the same few things. Use them to open the stop.
+Each skill hands back the same few things. Use them to open the stop.
 
 | From | Report |
 |---|---|
@@ -69,7 +69,7 @@ Each station hands back the same few things. Use them to open the stop.
    Done when every open stop shows as mergeable, or has its question.
 
 5. **After a stop.** Read the pull request:
-   - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
+   - **review comments or an answer**: hand each to the skill that owns the file, on the same branch. Push, answer each comment.
    - **proposal merged**: that merge is the go. Call `factory-build` part 2 on a new code branch. With a split, create the parts and carry each in build order, each as an S.
    - **intent merged**: step 3.
    - **code merged**: the item is shipped. Close the issue if the merge didn't.
@@ -78,7 +78,7 @@ Each station hands back the same few things. Use them to open the stop.
 
    Done when the item stands at its next stop, is shipped, or is closed.
 
-6. **Learn.** After each stop is read, collect what it taught: a change the user asked for, a verifier failure, a departure, a blocked question. Keep one only when it would change what a station does on another item, worded as what to do next time. Write it in `factory/lessons.md` ([templates.md](templates.md)), or raise `Seen` on the line that says it. Pass the lines marked for a station when you call it. At `Seen` 2, propose a rule in `rules/` in the pull request. At 20 lines, merge duplicates before adding.
+6. **Learn.** After each stop is read, collect what it taught: a change the user asked for, a verifier failure, a departure, a blocked question. Keep one only when it would change what a skill does on another item, worded as what to do next time. Write it in `factory/lessons.md` ([templates.md](templates.md)), or raise `Seen` on the line that says it. Pass the lines marked for a skill when you call it. At `Seen` 2, propose a rule in `rules/` in the pull request. At 20 lines, merge duplicates before adding.
 
    Done when each lesson is a line, raised, or dropped.
 
