@@ -28,8 +28,6 @@ Ask nothing while carrying: take every recommended answer and keep it as an **as
 | Before the build | the **proposal**: intent, spec and plan | `proposal/<id>-<slug>` | the go to build |
 | Review | the **code** | `<id>-<slug>` | shipped |
 
-Every item runs every station, however small.
-
 ## The report
 
 Each station hands back the same few things. Use them to open the stop.
