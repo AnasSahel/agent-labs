@@ -18,6 +18,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames |
 | Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md` |
 | Build | `factory-build` | write the code and tests, checked by a verifier | code, tests |
+| Learn | `factory-learn`, run by a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` |
 
 Every document the factory produces lives in `.factory/`. Only the code lives outside it.
 
@@ -43,6 +44,7 @@ Each station hands back the same few things. Use them to open the stop.
 | design | spec file, highest finding level, questions (owner, recommendation), assumptions, split |
 | plan | plan file, tech lead needed |
 | build | verifier verdict, departures, test and lint output |
+| learn | lesson files changed, new factory lessons, proposed rules |
 
 ## Steps
 
@@ -93,19 +95,11 @@ Each station hands back the same few things. Use them to open the stop.
 
    Done when the item stands at its next stop, is shipped, or is closed.
 
-7. **Learn.** After each stop is read:
-   - **Collect** what it taught: a change the user asked for, a verifier failure, a departure from the plan, a question that blocked the work.
-   - **Filter**: keep a lesson only when it changes what happens on another item. Word it as what to do next time.
-   - **Sort** it into one file ([templates.md](templates.md)):
-     - a **project** lesson, about this codebase, goes in the file of the station whose output had to change (the intent: intake; the spec: design; the plan: plan; the code or tests: build): `.factory/lessons/<station>.md`;
-     - a **factory** lesson, about how the factory itself works (a question that didn't need asking, a stop that added nothing), goes in `.factory/lessons/factory.md`.
-   - **Write** one line, or raise `Times seen` on the line that already says it. At 20 lines in a file, merge duplicates before adding.
-   - **Commit** it in the item's open pull request. With none open, it goes in the next proposal.
-   - **Promote**: a project lesson seen twice is proposed, in that pull request, as a rule in `.factory/rules/`.
+7. **Learn.** After each stop is read, call `factory-learn` in a subagent with the stop's pull request, the verifier's report and the plan's departures. Commit the files it writes in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
 
-   Done when each lesson is a line, raised, or dropped.
+   Done when the lessons are committed, or it reports none.
 
-   When you call a station, pass it its own lessons file and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
+   When you call a station, pass it its own lessons file (`.factory/lessons/<station>.md`) and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
 
 ## No code host
 

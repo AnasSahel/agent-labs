@@ -56,15 +56,3 @@ Closes <issue>. Spec: <link> · Plan: <link>
 **Merge danger** <one-way or two-way door, and what breaks if it is wrong>
 
 </code-pr-template>
-
-<lessons-template>
-
-# Lessons · <intake | design | plan | build | factory>
-
-One line per lesson. Delete a line that's wrong.
-
-| Lesson | From | Times seen |
-|---|---|---|
-| <what to do next time, one line> | <item ids> | <n> |
-
-</lessons-template>
