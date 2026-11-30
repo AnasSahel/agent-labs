@@ -9,7 +9,13 @@ metadata:
 
 Turn a **request** into merged code. The user is only asked to merge a pull request, a **stop**: once for a small change, up to three times for a large one.
 
-factory-run is the only skill that touches the tracker, the code host and the user. The **stations** (`factory-plan`, `factory-design`, `factory-build`) only work: each reads the files it is pointed at, writes its files on the branch you name, and hands back a **report**. They open no pull request, set no state and wait at no gate.
+factory-run is the only skill that touches the tracker, the code host and the user. The other factory skills only do work: each reads the files it is pointed at, writes its files on the branch you name, and hands back a **report**. They open no pull request, set no state and wait at no gate.
+
+| Skill | Work | Writes |
+|---|---|---|
+| `factory-plan` | intake: turn the request into an intent | `intent/` |
+| `factory-design` | design: write the spec, reviewed by specialist agents | `specs/` |
+| `factory-build` | build: write the plan, then the code and tests, checked by a verifier | `specs/…/plan.md`, code |
 
 Ask nothing while carrying: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place. The only questions before a stop are factory-brainstorm's, when the user is in the conversation.
 
