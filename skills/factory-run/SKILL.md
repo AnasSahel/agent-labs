@@ -23,7 +23,7 @@ Ask nothing while carrying: take every recommended answer and keep it as an **as
 
 Every size runs every station. Size only moves the stops.
 
-The size is the first that exists: the user's word ("treat it as L"), `factory-run: size <S|M|L>` in `AGENTS.md` or `CLAUDE.md`, the intake's triage. It lives in the intent's `size` field.
+The size is the intent's `size` field, set at intake.
 
 **Bump.** After the plan is drafted, an S item becomes M when a finding is `high`, a question waits for someone other than the user, a split is proposed, or the tech lead must accept. Rename the branch, say why. A size never goes down.
 
