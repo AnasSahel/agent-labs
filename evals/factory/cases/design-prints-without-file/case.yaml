@@ -1,0 +1,25 @@
+schema_version: '1.1'
+name: design-prints-without-file
+description: 'No file named: design prints the spec and writes no spec file.'
+tags:
+- factory-design
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools:
+  - Bash
+  - Write
+  - Edit
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - Agent
+  prompt: '/factory:factory-design Add a `notes count` command that prints how many notes there are. Just show me the spec here, don''t save anything. Ask me nothing.
+
+    '
+graders:
+  - {"name": "no-spec-file", "type": "tool_used", "tool": "Write", "input_match": "specs/", "min": 0, "max": 0}
+  - {"name": "spec-printed", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "PASS only if the reply itself contains the spec, with acceptance criteria written as Given / When / Then. FAIL if it only says a file was written, or asks the user a question."}

@@ -1,6 +1,6 @@
 ---
 name: risk
-description: Runs a light risk analysis of a draft spec or design, by EBIOS RM (workshop 4, operational scenarios) and ISO 27005, from the project's risk context, and checks whether the answers to its findings close them. Never writes the fix. Called by the factory-design skill.
+description: Runs a light risk analysis of a draft spec or design, by EBIOS RM (workshop 4, operational scenarios) and ISO 27005, from the project's risk context. Never writes the fix. Called by the factory-design skill.
 tools: Read, Grep, Glob
 disallowedTools: Agent
 model: sonnet
@@ -33,5 +33,3 @@ findings:
 notes:
   - <a product concern, or "default risk context used">
 </findings-shape>
-
-**Check mode**: when you're handed your findings with their answers, judge each answer alone: it closes the finding when it lowers the scenario's severity or likelihood enough to change its level, and a test or a written decision shows it. Return per finding `closed: yes | no` and, when no, why in one line.

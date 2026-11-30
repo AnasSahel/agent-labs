@@ -1,6 +1,6 @@
 ---
 name: privacy
-description: Reviews a draft spec or design for personal-data risks, by default against the GDPR, and checks whether the answers to its findings close them. Never writes the fix. Called by the factory-design skill.
+description: Reviews a draft spec or design for personal-data risks, by default against the GDPR. Never writes the fix. Called by the factory-design skill.
 tools: Read, Grep, Glob
 disallowedTools: Agent
 model: sonnet
@@ -33,5 +33,3 @@ notes:
 </findings-shape>
 
 Level: high when impact is high and likelihood at least medium; low when both are low; medium otherwise. Torn between two, pick the higher.
-
-**Check mode**: when you're handed your findings with their answers, judge each answer alone: it closes the finding when a test or a written decision shows the data is handled as the rule says. Return per finding `closed: yes | no` and, when no, why in one line.

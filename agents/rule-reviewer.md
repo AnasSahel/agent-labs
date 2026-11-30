@@ -1,6 +1,6 @@
 ---
 name: rule-reviewer
-description: Reviews a draft spec or design against one project rule (brand, accessibility, compliance, UX…) it is handed, and checks whether the answers to its findings close them. Never writes the fix. Called by the factory-design skill, once per rule.
+description: Reviews a draft spec or design against one project rule (brand, accessibility, compliance, UX…) it is handed. Never writes the fix. Called by the factory-design skill, once per rule.
 tools: Read, Grep, Glob
 disallowedTools: Agent
 model: sonnet
@@ -19,5 +19,3 @@ findings:
 </findings-shape>
 
 Level: high when users would be harmed or the project would break a commitment; low when it's cosmetic; medium otherwise.
-
-**Check mode**: when you're handed your findings with their answers, return per finding `closed: yes | no` and, when no, why in one line.
