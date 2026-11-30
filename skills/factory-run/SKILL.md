@@ -13,9 +13,11 @@ factory-run is the only skill that touches the tracker, the code host and the us
 
 | Station | Skills | Work | Outputs |
 |---|---|---|---|
-| Intake | `factory-plan`, with `factory-brainstorm` when the user is in the conversation | turn the request into an intent | `intent/<id>-<slug>.md` |
-| Design | `factory-design` | write the spec, reviewed by specialist agents | `specs/<id>-<slug>.md`, frames |
-| Build | `factory-build` | write the plan, then the code and tests, checked by a verifier | `specs/<id>-<slug>/plan.md`, code, tests |
+| Intake | `factory-plan`, with `factory-brainstorm` when the user is in the conversation | turn the request into an intent | `.factory/intent/<id>-<slug>.md` |
+| Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames |
+| Build | `factory-build` | write the plan, then the code and tests, checked by a verifier | `.factory/specs/<id>-<slug>/plan.md`, code, tests |
+
+Every document the factory produces lives in `.factory/`. Only the code lives outside it.
 
 Ask nothing while carrying: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place. The only questions before a stop are factory-brainstorm's, when the user is in the conversation.
 
@@ -41,7 +43,7 @@ Each station hands back the same few things. Use them to open the stop.
 
 ## Steps
 
-1. **Read the board.** Find the tracker and the code host (named in the request, then `AGENTS.md`, `CLAUDE.md` or the README, then an `intent/` folder as files). List the open items with their state and the open factory pull requests. Then:
+1. **Read the board.** Find the tracker and the code host (named in the request, then `AGENTS.md`, `CLAUDE.md` or the README, then a `.factory/intent/` folder as files). List the open items with their state and the open factory pull requests. Then:
    - new request: step 2;
    - item named: step 3 if it never reached a stop, else step 5;
    - nothing named: show the board, then run step 5 on each item whose stop was passed, highest priority first;
@@ -70,7 +72,7 @@ Each station hands back the same few things. Use them to open the stop.
 
    Done when the item stands at its next stop, is shipped, or is closed.
 
-6. **Learn.** After each stop is read, collect what it taught: a change the user asked for, a verifier failure, a departure, a blocked question. Keep one only when it would change what a station does on another item, worded as what to do next time. Write it in `factory/lessons.md` ([templates.md](templates.md)), or raise `Seen` on the line that says it. Pass the lines marked for a station when you call it. At `Seen` 2, propose a rule in `rules/` in the pull request. At 20 lines, merge duplicates before adding.
+6. **Learn.** After each stop is read, collect what it taught: a change the user asked for, a verifier failure, a departure, a blocked question. Keep one only when it would change what a station does on another item, worded as what to do next time. Write it in `.factory/lessons.md` ([templates.md](templates.md)), or raise `Seen` on the line that says it. Pass the lines marked for a station when you call it. At `Seen` 2, propose a rule in `rules/` in the pull request. At 20 lines, merge duplicates before adding.
 
    Done when each lesson is a line, raised, or dropped.
 
