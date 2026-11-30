@@ -6,7 +6,7 @@ Fill a template as it is: keep its headings and their order.
 
 | Item | Kind | Stands at | Waits for | Next |
 |---|---|---|---|---|
-| <id> · <title> | <kind> | <state, "proposal open", "code in review", "shipped"> | <the user, an owner, the tech lead, nobody> | <the one thing: "merge <link>", "answer Q1 in <link>", "running now"> |
+| <id> · <title> | <kind> | <proposed, building, in review, shipped, blocked> | <the user, an owner, the tech lead, nobody> | <the one thing: "merge <link>", "answer Q1 in <link>", "running now"> |
 
 <n> items wait for you · <n> can move now.
 

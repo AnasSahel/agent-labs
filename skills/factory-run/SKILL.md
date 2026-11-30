@@ -29,6 +29,8 @@ Ask nothing while carrying: take every recommended answer and keep it as an **as
 | Before the build | the **proposal**: intent, spec and plan | `proposal/<id>-<slug>` | the go to build |
 | Review | the **code** | `<id>-<slug>` | shipped |
 
+**States**: each says where the item stands: `proposed` (proposal open), `building`, `in review` (code PR open), `shipped`, and `blocked` when a question waits. Set each state when the item reaches it.
+
 ## The report
 
 Each station hands back the same few things. Use them to open the stop.
@@ -66,7 +68,7 @@ Each station hands back the same few things. Use them to open the stop.
    - **Plan**: call `factory-plan` for the plan. With a split, skip it: the proposal holds the spec alone.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
    - **Proposal PR**: open it, ready for review. It is a draft only while a question waits for someone other than the user.
-   - **State**: set `needs-plan`, or `needs-design` with a split.
+   - **State**: set `proposed`.
 
    Done when the proposal is open and merges cleanly, or the item is `blocked` with its question.
 
