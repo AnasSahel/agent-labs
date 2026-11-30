@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A request from another agent, with the files tracker and no code host: nothing is asked, the intent is committed at needs-go.
+# A request from the user: the first reply is one round of numbered questions with recommended answers.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
 git init -q -b main .

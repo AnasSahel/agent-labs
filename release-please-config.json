@@ -6,8 +6,7 @@
   "separate-pull-requests": false,
   "packages": {
     "skills/write-skill": { "component": "write-skill", "extra-files": ["SKILL.md"] },
-    "skills/factory-brainstorm": { "component": "factory-brainstorm", "extra-files": ["SKILL.md"] },
-    "skills/factory-plan": { "component": "factory-plan", "extra-files": ["SKILL.md"] },
+    "skills/factory-intake": { "component": "factory-intake", "extra-files": ["SKILL.md"] },
     "skills/factory-design": { "component": "factory-design", "extra-files": ["SKILL.md"] },
     "skills/factory-build": { "component": "factory-build", "extra-files": ["SKILL.md"] },
     "skills/factory-run": { "component": "factory-run", "extra-files": ["SKILL.md"] },
