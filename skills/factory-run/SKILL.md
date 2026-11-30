@@ -7,7 +7,7 @@ metadata:
   version: 1.0.0 # x-release-please-version
 ---
 
-Take a **request** to merged code with the fewest **stops** its size allows. A stop is one pull request the user merges, and the only moment they are needed.
+Turn a **request** into merged code. The user is only asked to merge a pull request, a **stop**: once for a small change, up to three times for a large one.
 
 factory-run is the only skill that touches the tracker, the code host and the user. The **stations** (`factory-plan`, `factory-design`, `factory-build`) only work: each reads the files it is pointed at, writes its files on the branch you name, and hands back a **report**. They open no pull request, set no state and wait at no gate.
 
