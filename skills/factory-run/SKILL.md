@@ -13,9 +13,10 @@ factory-run is the only skill that touches the tracker, the code host and the us
 
 | Station | Skills | Work | Outputs |
 |---|---|---|---|
-| Intake | `factory-plan`, with `factory-brainstorm` when the user is in the conversation | turn the request into an intent | `.factory/intent/<id>-<slug>.md` |
+| Intake | `factory-intake`, with `factory-brainstorm` when the user is in the conversation | turn the request into an intent | `.factory/intent/<id>-<slug>.md` |
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames |
-| Build | `factory-build` | write the plan, then the code and tests, checked by a verifier | `.factory/specs/<id>-<slug>/plan.md`, code, tests |
+| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md` |
+| Build | `factory-build` | write the code and tests, checked by a verifier | code, tests |
 
 Every document the factory produces lives in `.factory/`. Only the code lives outside it.
 
@@ -34,10 +35,10 @@ Each station hands back the same few things. Use them to open the stop.
 
 | From | Report |
 |---|---|
-| plan | intent file, kind, priority, open questions |
+| intake | intent file, kind, priority, open questions |
 | design | spec file, highest finding level, questions (owner, recommendation), assumptions, split |
-| build, part 1 | plan file, tech lead needed |
-| build, part 2 | verifier verdict, departures, test and lint output, lessons |
+| plan | plan file, tech lead needed |
+| build | verifier verdict, departures, test and lint output, lessons |
 
 ## Steps
 
@@ -56,11 +57,11 @@ Each station hands back the same few things. Use them to open the stop.
 2. **Intake.**
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Item**: create it in the tracker to get its id.
-   - **Intent**: call `factory-plan` to write the intent on the proposal branch.
+   - **Intent**: call `factory-intake` to write the intent on the proposal branch.
 
    Done when the item has an id and its intent committed.
 
-3. **Carry to the proposal stop.** On the proposal branch, call in order: `factory-design`, then `factory-build` part 1. With a split, skip the plan: the proposal holds the spec alone. Open the proposal pull request, ready for review. It is a draft only while a question waits for someone other than the user. Set the state.
+3. **Carry to the proposal stop.** On the proposal branch, call in order: `factory-design`, then `factory-plan`. With a split, skip the plan: the proposal holds the spec alone. Open the proposal pull request, ready for review. It is a draft only while a question waits for someone other than the user. Set the state.
 
    Done when the proposal is open and merges cleanly, or the item is `blocked` with its question.
 
@@ -70,7 +71,7 @@ Each station hands back the same few things. Use them to open the stop.
 
 5. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
-   - **proposal merged**: that merge is the go. Call `factory-build` part 2 on a new code branch. With a split, create the parts and build each in build order: each part's code pull request is its review stop.
+   - **proposal merged**: that merge is the go. Call `factory-build` on a new code branch. With a split, create the parts and build each in build order: each part's code pull request is its review stop.
    - **code merged**: the item is shipped. Close the issue if the merge didn't.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Check it still merges cleanly, then say so.
