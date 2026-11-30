@@ -59,6 +59,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    Done when the board is shown or the item is known.
 
 2. **Intake.**
+   - **Duplicate**, first, because it costs nothing: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Map**:
      - no map: call `factory-map` to build it;
      - in sync (no code changed on the default branch since the last commit that touched `.factory/features/`): trust it;
@@ -66,7 +67,6 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 
      Its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
-   - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Intent**: call `factory-intake`, naming the file `.factory/intent/draft.md`. It brainstorms with the user and writes the intent there, uncommitted, with its trace next to it when questions were asked.
    - **Item**: create it in the tracker, with the kind and priority from the report, to get its id.
    - **Branch**: create the proposal branch, rename the intent, and its trace when there is one, to `<id>-<slug>`, and commit them on it with the map's files. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.

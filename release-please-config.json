@@ -11,7 +11,7 @@
     "skills/factory-security": { "component": "factory-security", "extra-files": ["SKILL.md"] },
     "skills/factory-risk": { "component": "factory-risk", "extra-files": ["SKILL.md"] },
     "skills/factory-privacy": { "component": "factory-privacy", "extra-files": ["SKILL.md"] },
-    "skills/factory-rules": { "component": "factory-rules", "extra-files": ["SKILL.md"] },
+    "skills/factory-rule-check": { "component": "factory-rule-check", "extra-files": ["SKILL.md"] },
     "skills/factory-plan": { "component": "factory-plan", "extra-files": ["SKILL.md"] },
     "skills/factory-design": { "component": "factory-design", "extra-files": ["SKILL.md"] },
     "skills/factory-build": { "component": "factory-build", "extra-files": ["SKILL.md"] },

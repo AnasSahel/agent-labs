@@ -1,5 +1,5 @@
 ---
-name: factory-rules
+name: factory-rule-check
 argument-hint: "A spec file or a description of the change, and the rule (a file or its text)"
 description: "Rule check of the factory. Check a draft spec, a design or a planned change against one project rule (brand, accessibility, compliance, UX…) and hand back where the draft breaks it, quoting the rule, never the fix. Use this whenever the user asks whether a spec, a design or a change follows a rule of theirs (\"does this spec respect our accessibility rule?\", \"check it against the brand rules\"); factory-design calls it once per rule in .factory/rules/ that the change is about."
 metadata:

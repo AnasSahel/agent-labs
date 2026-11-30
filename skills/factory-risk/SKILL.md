@@ -1,7 +1,7 @@
 ---
 name: factory-risk
 argument-hint: "A spec file or a description of the change, the code paths it touches, and the risk context when there is one"
-description: "Risk analysis of the factory. Run a light risk analysis of a draft spec, a design or a planned change, by EBIOS RM (operational scenarios) and ISO 27005: who could cause which harm to what the project values, with severity, likelihood and the expected treatment, never the fix. Use this whenever the user asks what could go wrong with a spec, a design or a change (\"risk analysis of this spec\", \"what are the risks of this change?\"); factory-design calls it when a change touches sign-in, permissions, money or input from outside. Not for technical flaws (factory-security) or personal data (factory-privacy)."
+description: "Risk analysis of the factory. Run a light risk analysis of a draft spec, a design or a planned change, by EBIOS RM (operational scenarios) and ISO 27005: who could cause which harm to what the project values, with severity, likelihood and the expected treatment, never the fix. Use this whenever the user asks what could go wrong with a spec, a design or a change (\"risk analysis of this spec\", \"what are the risks of this change?\"); factory-design calls it when a change touches sign-in, permissions, money or input from outside. Not for technical flaws (factory-security), personal data (factory-privacy), or a company's risk register and its scored risks (risk-assessment)."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version

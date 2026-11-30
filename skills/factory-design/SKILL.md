@@ -16,7 +16,7 @@ You are given:
 - the **intent**: a file (`.factory/intent/<id>-<slug>.md`) or the request itself;
 - optionally a **file** to write the spec to. With none, print the spec and write nothing.
 
-Other skills help, each started in a fresh subagent: `factory-frames` draws the frames, and four checks (`factory-security`, `factory-risk`, `factory-privacy`, `factory-rules`) raise **findings**. A check reads only and never writes the fix.
+Other skills help, each started in a fresh subagent: `factory-frames` draws the frames, and four checks (`factory-security`, `factory-risk`, `factory-privacy`, `factory-rule-check`) raise **findings**. A check reads only and never writes the fix.
 
 ## Steps
 
@@ -48,7 +48,7 @@ Other skills help, each started in a fresh subagent: `factory-frames` draws the 
    |---|---|
    | sign-in, permissions, money, or input from outside (a form, a file, a network call) | `factory-security` and `factory-risk` |
    | personal data | `factory-privacy` |
-   | what a repo rule is about (a screen for an accessibility rule, wording for a brand rule) | `factory-rules`, once per rule that applies, with the rule |
+   | what a repo rule is about (a screen for an accessibility rule, wording for a brand rule) | `factory-rule-check`, once per rule that applies, with the rule |
 
    Nothing touched: no check, and the report says so. Number the findings F1, F2…, each with the check it came from. Findings describing the same harm are one, at the highest level.
 
