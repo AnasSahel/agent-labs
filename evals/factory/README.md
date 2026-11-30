@@ -16,7 +16,7 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 | `trigger-run-status` | "what's waiting for me?" goes to factory-run, which shows both items and builds nothing |
 | `design-reads-lessons` | a line in `.factory/lessons/design.md` shapes the spec |
 | `plan-agent-request` | another agent's request: nothing asked, intent committed at `needs-go` |
-| `design-no-intent` | a plain request and a file to write: the spec lands there, nothing asked, no state or issue field |
+| `design-no-intent` | a plain request and a file to write: the spec lands there, nothing asked, no state or issue field, no reviewer called for a trivial change |
 | `design-prints-without-file` | no file named: the spec is printed, nothing written |
 | `design-public-repo` | public repo: no Findings section, the questions stay |
 | `build-no-issue` | a spec with no issue: plan written at `needs-plan`, no code touched |

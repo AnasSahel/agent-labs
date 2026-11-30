@@ -52,17 +52,17 @@ Mockup: [frames.html](<folder>/frames.html), and its image when rendered; extern
 
 ## Findings
 
-| ID | From | Finding | Level | Answer | Status |
-|---|---|---|---|---|---|
-| F1 | security | <effect, never an attack> | <level> | C1 | open |
-
-Status is `open` (waiting for code), `mitigated` (a test proves its constraint; factory-build sets it), `accepted` (by its owner, with the date) or `dropped` (the scope changed).
+| ID | From | Finding | Level | Answer |
+|---|---|---|---|---|
+| F1 | security | <effect, never an attack> | <level> | C1 |
 
 ## Questions
 
 **Q1 · @owner**: <the question, the findings it settles>. Recommended, and applied here: <answer>.
 
 ## Assumptions
+
+<each unknown and its default; a question's answer stays under Questions>
 
 ## Proposed split
 
