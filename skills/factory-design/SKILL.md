@@ -17,7 +17,7 @@ You are given:
 - the **intent**: a file (`.factory/intent/<id>-<slug>.md`) or the request itself;
 - optionally a **file** to write the spec to. With none, print the spec and write nothing.
 
-Agents in this skill's `agents/` folder help: the `ui-designer` draws frames, the reviewers (`security`, `risk`, `privacy`, `rule-reviewer`) raise **findings**. Start each as a fresh subagent with its file as its instructions. A reviewer reads only: it never writes the fix, and you never judge your own work.
+Agents in this skill's `agents/` folder help: the `ui-designer` draws frames, the reviewers (`security`, `risk`, `privacy`, `rule-reviewer`) raise **findings**. Start each as a fresh subagent with its file as its instructions. A reviewer reads only and never writes the fix.
 
 ## Steps
 

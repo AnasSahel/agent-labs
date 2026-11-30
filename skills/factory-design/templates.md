@@ -40,9 +40,9 @@ title: <title>
 
 ## Frames
 
-Mockup: [frames.html](<folder>/frames.html), and its image when rendered; external frames: their link.
+Mockup: [frames.html](<folder>/frames.html), or the link to the frames.
 
-<text frames or the flowchart>
+<text frames>
 
 ## Constraints
 
