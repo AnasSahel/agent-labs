@@ -18,18 +18,22 @@ Fill a template as it is: keep its headings and their order.
 
 **Criteria** <n> · **Questions** <n>
 
-Merge = go for <intent, spec and plan | spec and plan> · close = reject · review comments = changes.
+Merge = go to build · close = reject · review comments = changes.
 
 ## Read in this order
 
 1. [Intent](<path>)
 2. [Spec](<path>)
-3. [Plan](<path>) <drop with a split>
+3. [Plan](<path>) <with a split, one line per part, in build order>
 4. [Frames](<path or link>) <drop when no screen changes>
 
 ## Questions
 
 <**Q1 · @owner**: the question, the recommended answer, and "applied: merging accepts it" or "waits for @owner"; or "None.">
+
+## High-risk findings
+
+<each `high` finding and how the spec answers it; or "None."; on a public repo, drop this section>
 
 ## Assumptions
 
@@ -44,6 +48,8 @@ Closes <issue>. Spec: <link> · Plan: <link>
 ## What changed
 
 <the smallest visual that makes the change clear: a table, a screenshot, a before/after>
+
+**Map** <feature files added or changed>
 
 ## Check it
 

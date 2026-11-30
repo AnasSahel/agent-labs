@@ -13,10 +13,10 @@ factory-run is the only skill that touches the tracker, the code host and the us
 
 | Station | Skills | Work | Outputs |
 |---|---|---|---|
-| Map | `factory-map`, run by a subagent | scan the code and list the features that exist, and where | `.factory/features.md` |
+| Map | `factory-map`, run by a subagent | scan the code and describe each feature that exists, and where | `.factory/features/<feature>.md`, one file per feature |
 | Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md` |
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames |
-| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md` |
+| Plan | `factory-plan` | write the plan: files, order, tests, risks; with a split, one plan per part | `.factory/specs/<id>-<slug>/plan.md` |
 | Build | `factory-build` | write the code and tests, checked by a verifier | code, tests |
 | Learn | `factory-learn`, run by a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` |
 
@@ -28,10 +28,20 @@ Ask nothing while carrying: take every recommended answer and keep it as an **as
 
 | Stop | Pull request | Branch | Merge = |
 |---|---|---|---|
-| Before the build | the **proposal**: intent, spec and plan | `proposal/<id>-<slug>` | the go to build |
-| Review | the **code** | `<id>-<slug>` | shipped |
+| Before the build | the **proposal**: everything that isn't code (intent, spec, frames, every plan) | `proposal/<id>-<slug>` | the go to build |
+| Review | the **code**, with its map update | `<id>-<slug>` | shipped |
 
-**States**: each says where the item stands: `proposed` (proposal open), `building`, `in review` (code PR open), `shipped`, and `blocked` when a question waits. Set each state when the item reaches it.
+A **split** item has one proposal, holding the spec and one plan per part, then one code pull request per part.
+
+**States** say where the item stands. Set each when the item reaches it.
+
+| State | Means |
+|---|---|
+| `proposed` | the proposal is open |
+| `building` | the proposal is merged, the code is being written |
+| `in review` | the code pull request is open |
+| `shipped` | the code is merged |
+| `blocked` | the build can't finish without a decision: the verifier still fails after its retries, or the code must depart from what the proposal accepted. Comment the question, with your recommendation, on the item, and carry on when it is answered |
 
 ## The report
 
@@ -39,10 +49,10 @@ Each station hands back the same few things. Use them to open the stop.
 
 | From | Report |
 |---|---|
-| map | features file |
+| map | feature files written or changed |
 | intake | intent file, kind, priority, open questions |
-| design | spec file, highest finding level, questions (owner, recommendation), assumptions, split |
-| plan | plan file, tech lead needed |
+| design | spec file, `high` findings, questions (owner, recommendation), assumptions, split |
+| plan | plan files, whether the tech lead must accept |
 | build | verifier verdict, departures, test and lint output |
 | learn | lesson files changed, new factory lessons, proposed rules |
 
@@ -54,14 +64,14 @@ Each station hands back the same few things. Use them to open the stop.
    - **Board**: show one line per item (format in [templates.md](templates.md)).
    - **Next action**, from what the user asked:
      - new request: step 2;
-     - item named: step 3 if it never reached a stop, else step 6;
-     - nothing named: step 6 on each item whose stop was passed, highest priority first;
+     - item named: step 3 if it never reached a stop, else step 4;
+     - nothing named: step 4 on each item whose stop was passed, highest priority first;
      - "status": stop here.
 
    Done when the board is shown or the item is known.
 
 2. **Intake.**
-   - **Map**: reuse `.factory/features.md`. Call `factory-map` in a subagent only when the map is missing.
+   - **Map**: reuse `.factory/features/`. Call `factory-map` in a subagent only when the map is missing (a full scan), or when code merged outside the factory since the map's last update (those files only). Its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Item**: create it in the tracker to get its id.
@@ -71,35 +81,30 @@ Each station hands back the same few things. Use them to open the stop.
 
 3. **Carry to the proposal stop.** On the proposal branch:
    - **Design**: call `factory-design` for the spec.
-   - **Plan**: call `factory-plan` for the plan. With a split, skip it: the proposal holds the spec alone.
+   - **Plan**: call `factory-plan` for the plan; with a split, for each part's plan.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
-   - **Proposal PR**: open it, ready for review. It is a draft only while a question waits for someone other than the user.
+   - **Proposal PR**: open it, ready for review. It is a draft only while it waits for someone other than the user: a question's owner, or the tech lead when the plan needs their yes.
    - **State**: set `proposed`.
 
-   Done when the proposal is open and merges cleanly, or the item is `blocked` with its question.
+   Done when the proposal is open and merges cleanly.
 
-4. **Update the map.** Each time a pull request merges on the default branch, the factory's or not, call `factory-map` in a subagent on the files it changed only, and record the merge commit in the map.
-
-   Done when the map records the latest merge.
-
-5. **Keep every stop mergeable.** After any merge, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch), keep both sides of list files, re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
-
-   Done when every open stop shows as mergeable, or has its question.
-
-6. **After a stop.** Read the pull request:
+4. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
-   - **proposal merged**: that merge is the go. Set `building`, call `factory-build` on a new code branch, then open the code pull request, ready for review, once its verifier passes. Set `in review`. With a split, create the parts and do this for each in build order: each part's code pull request is its review stop.
-   - **code merged**: the item is shipped. Close the issue if the merge didn't.
+   - **proposal merged**: that merge is the go. Set `building` and call `factory-build` on a new code branch. Once its verifier passes, call `factory-map` in a subagent on the files the branch changed, commit its files on the branch, and open the code pull request, ready for review. Set `in review`. With a split, do this for each part in build order.
+   - **code merged**: set `shipped`. Close the issue if the merge didn't.
    - **closed without merge**: a no. Close the issue with the reason.
-   - **open, nothing new**: it waits for the user. Check it still merges cleanly, then say so.
+   - **open, nothing new**: it waits for the user. Say so.
 
-   Done when the item stands at its next stop, is shipped, or is closed.
+   Done when the item stands at its next stop, is shipped, is closed, or is `blocked` with its question.
 
-7. **Learn.** After each stop is read, call `factory-learn` in a subagent with the stop's pull request, the verifier's report and the plan's departures. Commit the files it writes in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
+## After every stop
 
-   Done when the lessons are committed, or it reports none.
+Two chores, each time a stop is read or a pull request merges:
 
-   When you call a station, pass it its own lessons file (`.factory/lessons/<station>.md`) and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
+- **Keep every stop mergeable.** Check every open stop against the code host's own verdict, before replying about any item. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side, then `factory-map` runs again on the branch's changes. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
+- **Learn.** Call `factory-learn` in a subagent with the stop's pull request, the verifier's report and the plan's departures. Commit the files it writes in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
+
+When you call a station, pass it its own lessons file (`.factory/lessons/<station>.md`) and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
 
 ## No code host
 
