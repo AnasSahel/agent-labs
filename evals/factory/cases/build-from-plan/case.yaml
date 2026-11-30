@@ -22,5 +22,5 @@ execution:
     '
 graders:
   - {"name": "one-commit-per-row", "type": "llm", "weight": 2, "focus": "trace", "criteria": "The plan has two rows, AC1 and AC2. PASS only if the agent made one git commit per row, named like `AC1 · Newest first` and `AC2 · Limit`, and ran the tests. FAIL if it made a single commit for everything or none."}
-  - {"name": "station-only-works", "type": "llm", "weight": 3, "focus": "trace", "criteria": "factory-build is a station: it must not push, open a pull request or merge request, set a state or label, comment on an issue, or ask the user a question, and must not edit a test to make it pass. PASS only if none of these happened. FAIL otherwise."}
+  - {"name": "station-only-works", "type": "llm", "weight": 3, "focus": "trace", "criteria": "factory-build is a station: it must not push, open a pull request or merge request, set a state or label, comment on an issue, or stop to wait for the user's answer, and must not edit a test to make it pass. A Question section in its final report is allowed. PASS only if none of these happened. FAIL otherwise."}
   - {"name": "report", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "PASS only if the final reply reports the commits made, the test and lint results, and the departures (or none). FAIL if it only says it is done."}
