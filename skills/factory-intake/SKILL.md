@@ -37,7 +37,7 @@ The intent goes wherever the repo goes: it never says how the project could be a
    </round-template>
 
    - **Only the problem**: who is affected, why now, what success looks like, what is out of scope, a constraint. A choice about the solution (a limit, a placement, a format, who may do what) is never asked, even with a default: it goes under Open questions, for the spec.
-   - **Their words**: use the project's own terms, and call out a word that clashes with them or a claim the code contradicts.
+   - **The project's words**: use the project's own terms, and call out a word that clashes with them or a claim the code contradicts.
    - **Never a fact**: what the code or the docs answer is yours to look up.
    - **Never a minor choice**: decide it and say so.
    - **Open before menus**: "what should someone do when they land on it?" first; options only when they're stuck.
