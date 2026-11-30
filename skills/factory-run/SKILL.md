@@ -53,7 +53,10 @@ Each station hands back the same few things. Use them to open the stop.
 
    Done when the board is shown or the item is known.
 
-2. **Intake.** Call `factory-plan` on the default branch's worktree. Check for a duplicate first: a duplicate gets a comment on the existing item, nothing new. Commit the intent on the proposal branch.
+2. **Intake.**
+   - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
+   - **Item**: create it in the tracker to get its id.
+   - **Intent**: call `factory-plan` to write the intent on the proposal branch.
 
    Done when the item has an id and its intent committed.
 
