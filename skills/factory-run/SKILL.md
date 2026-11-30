@@ -42,7 +42,7 @@ Each station hands back the same few things. Use them to open the stop.
 | intake | intent file, kind, priority, open questions |
 | design | spec file, highest finding level, questions (owner, recommendation), assumptions, split |
 | plan | plan file, tech lead needed |
-| build | verifier verdict, departures, test and lint output, lessons |
+| build | verifier verdict, departures, test and lint output, lessons, features added or changed |
 
 ## Steps
 
@@ -59,7 +59,7 @@ Each station hands back the same few things. Use them to open the stop.
    Done when the board is shown or the item is known.
 
 2. **Intake.**
-   - **Map**: when `.factory/features.md` is missing, call `factory-map` in a subagent to write it.
+   - **Map**: reuse `.factory/features.md`. Call `factory-map` in a subagent only when the map is missing, or when code changed on the default branch outside the factory since the commit the map records.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Item**: create it in the tracker to get its id.
@@ -83,7 +83,7 @@ Each station hands back the same few things. Use them to open the stop.
 5. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
    - **proposal merged**: that merge is the go. Set `building`, call `factory-build` on a new code branch, then open the code pull request, ready for review, once its verifier passes. Set `in review`. With a split, create the parts and do this for each in build order: each part's code pull request is its review stop.
-   - **code merged**: the item is shipped. Close the issue if the merge didn't. Call `factory-map` in a subagent to update the map for what changed.
+   - **code merged**: the item is shipped. Close the issue if the merge didn't. Update the map's lines from the build report and record the merge commit: no scan.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Check it still merges cleanly, then say so.
 
