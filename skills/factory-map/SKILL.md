@@ -13,7 +13,7 @@ Write files only: no pull request, no state, no question.
 
 ## Steps
 
-1. **Pick the mode.** No `.factory/features/` folder (or it is empty): **full scan**. Otherwise **update**, on the files you are handed (a list, or a commit range: take its changed files). Nothing to update from: stop.
+1. **Pick the mode.** No `.factory/features/` folder (or it is empty): **full scan**. Otherwise **update**, on the files you are handed (a list, or a commit range: take its changed files). Handed no files: write nothing and say so.
 
    Done when the mode and, for an update, the changed files are known.
 
@@ -29,7 +29,7 @@ Write files only: no pull request, no state, no question.
 
 4. **Write** one entry per feature with the template: `.factory/features/<slug>.md`, the slug from the feature's name (lowercase, dashes, at most 5 words). Never rename a slug that exists.
    - **Full scan**: write every entry.
-   - **Update**: edit only the entries that list a changed file. A new code file joins the entries it serves, or starts one. A deleted code file leaves its entries; an entry left with no code files is deleted. Leave every other entry untouched.
+   - **Update**: edit only the entries that list a changed file. A code file that no entry lists joins the entries it serves, or starts one. A deleted code file leaves its entries; an entry left with no code files is deleted. Leave every other entry untouched.
 
    Done when each entry in scope matches the code, and its list says what a user can do today.
 
@@ -47,7 +47,7 @@ description: <What it is for, in one sentence.>
 ## What it does
 
 - <one thing a user can do, with the detail that tells it apart: "list notes, oldest first">
-- <at most 5 lines>
+- <at most 5 lines; with more, split the feature>
 
 ## Files
 
