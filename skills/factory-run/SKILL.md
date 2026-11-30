@@ -58,7 +58,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    Done when the board is shown or the item is known.
 
 2. **Intake.**
-   - **Map**: reuse `.factory/features/`. When it is missing, call `factory-map` for a full scan and open its own pull request, `factory/map`: once per project. When code merged outside the factory since the map's last update, call it on those files only; its files travel in the proposal.
+   - **Map**: reuse `.factory/features/`. Call `factory-map` only when it is missing (a full scan), or when code merged outside the factory since its last update (those files only). Its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Intent**: call `factory-intake`. It brainstorms with the user and hands back the intent as a draft.
