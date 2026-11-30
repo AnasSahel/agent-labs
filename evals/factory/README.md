@@ -1,6 +1,6 @@
 # Factory evals
 
-14 cases for the five factory skills, run with `claude plugin eval` against a tiny notes app in [fixture](fixture): files tracker (`intent/`), no remote, no code host, so nothing needs GitHub.
+Cases for the factory skills, run with `claude plugin eval` against a tiny notes app in [fixture](fixture): files tracker (`intent/`), no remote, no code host, so nothing needs GitHub.
 
 ```bash
 evals/factory/run.sh --runs 1 --case 'trigger-*'    # cheap: which skill fires
@@ -9,14 +9,16 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 
 | Case | Checks |
 |---|---|
-| `trigger-file-request` | a new bug to track goes to factory-plan |
+| `trigger-brainstorm-idea` | "let's brainstorm this idea" goes to factory-intake, never design or build |
 | `trigger-spec-intent` | "spec out intent 002" goes to factory-design |
 | `trigger-plan-and-build` | "plan issue 001 and build it" goes to factory-build, never factory-plan |
 | `trigger-run-request` | a new request to build end to end goes to factory-run |
 | `trigger-run-status` | "what's waiting for me?" goes to factory-run, which shows both items and builds nothing |
 | `run-fast-lane` | a small bug carried unattended: intent, spec, plan and code on one branch, one stop at the end |
 | `design-reads-lessons` | a line marked for design in `factory/lessons.md` shapes the spec |
-| `plan-agent-request` | another agent's request: nothing asked, intent committed at `needs-go` |
+| `intake-agent-request` | another agent's request: nothing asked, the intent comes back as a draft, no file written |
+| `intake-asks-in-rounds` | a vague request from the user: one round of at most 3 questions with recommended answers, about the problem only |
+| `intake-reads-lessons` | a line in `.factory/lessons/intake.md` shapes the next intent draft |
 | `design-no-intent` | no issue, no intent: a spec is still written, numbered from `specs/` |
 | `design-public-repo` | public repo: no Findings section, the questions stay |
 | `build-no-issue` | a spec with no issue: plan written at `needs-plan`, no code touched |

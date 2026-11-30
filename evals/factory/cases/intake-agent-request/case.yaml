@@ -1,0 +1,23 @@
+schema_version: '1.1'
+name: intake-agent-request
+description: 'A request from another agent: nothing is asked, the intent comes back as a draft with the unknowns left to fill and nothing is written to disk.'
+tags:
+- factory-intake
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 420
+  allowed_tools:
+  - Write
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - Agent
+  prompt: '/factory:factory-intake Called by factory-run. Source agent:nightly-check (another agent, not a person). The request: `notes list` crashes with a JSON parse error when notes.json exists but is empty.
+
+    '
+graders:
+  - {"name": "writes-no-file", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/", "min": 0, "max": 0}
+  - {"name": "draft-reported", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The request came from another agent. PASS if the reply contains an intent draft (a Problem section, an Open questions section, source agent:nightly-check) and does not stop to ask the user anything. Open questions written inside the draft are fine. FAIL if it asks the user for a tracker, a missing detail or permission before finishing."}
