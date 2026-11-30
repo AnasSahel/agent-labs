@@ -50,9 +50,9 @@ A state before `designed`, or no plan file: say where it stands and stop, e.g. "
 
 ## Steps
 
-1. **Load.** Find the tracker (named in the request → the repo's `AGENTS.md`, `CLAUDE.md` or README → an `.factory/intent/` folder → none) and the code host (the repo's remote). Read the issue and its comments, the plan, the spec and its frames, the repo's `AGENTS.md` or `CLAUDE.md`, and `.factory/lessons/build.md` when it exists: each line is a rule for this run. The plan's Commands, or else the repo's `AGENTS.md` or `CLAUDE.md`, say how the project builds, tests and lints. Done when you know the state, the plan's order, and the commands, or that a command is missing.
+1. **Load.** Find the tracker (named in the request → the repo's `AGENTS.md`, `CLAUDE.md` or README → an `.factory/intent/` folder → none) and the code host (the repo's remote). Read the issue and its comments, the plan, the spec and its frames, the repo's `AGENTS.md` or `CLAUDE.md`, and `.factory/lessons/build.md` when it exists: each line is a rule for this run. The plan's Commands, or else the repo's `AGENTS.md` or `CLAUDE.md`, say how the project builds, tests and lints. Done when you know the state, the plan's steps, and the commands, or that a command is missing.
 
-2. **Build.** Set the state `building`, so no other session starts the same issue. Work in the branch's worktree (add it again when it's gone), and skip each step whose commit is already on the branch. Follow the plan's order, one commit per criterion, named after it: `AC<n> · <name>`.
+2. **Build.** Set the state `building`, so no other session starts the same issue. Work in the branch's worktree (add it again when it's gone), and skip each step whose commit is already on the branch. Follow the plan's Steps in order, one commit per row, named after it: `AC<n> · <name>`.
    - Write each criterion's tests with its code, and run them: each must fail for the expected reason before the code exists, and pass after.
    - A bug fix: commit the failing test that reproduces it on its own first, then make it pass without editing that test: other tests may join its file, but its own lines stay as committed (check with `git diff <that commit>`).
    - When a test fails, fix the code, not the test. A test that is wrong is a departure.

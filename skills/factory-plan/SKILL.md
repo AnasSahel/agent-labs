@@ -8,7 +8,7 @@ metadata:
   credits: Build phase of Anthropic's AI-native SDLC playbook (https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
 ---
 
-Turn a **spec** into a **plan**: the files that change, the order of the work, the tests and the risks. A good plan is one a developer who never saw this conversation could implement alone.
+Turn a **spec** into a **plan**: the steps of the work in order, with the files each one changes, the tests and the risks. A good plan is one a developer who never saw this conversation could implement alone.
 
 Write the plan file only: change no code. Open no pull request, set no state, wait at no gate and ask nothing: each unknown becomes an **assumption** with the plainest default, which the user corrects when they review the plan.
 
@@ -21,17 +21,25 @@ With a **split** (the spec has a Proposed split), write one plan per part in the
 
 ## Steps
 
-1. **Load.** Read the spec and its frames, the intent it came from, the repo's `AGENTS.md` or `CLAUDE.md`, and how the project builds, tests and lints (README, scripts, CI config). Read `.factory/lessons/plan.md` when it exists: each line is a rule for this run.
+1. **Load.**
+   - Read the spec and its frames.
+   - Read the repo's `AGENTS.md` or `CLAUDE.md` for the build, test and lint commands. Look in the README, the scripts and the CI config only for a command it doesn't give.
+   - Read `.factory/lessons/plan.md` when it exists: each line is a rule for this run.
 
    Done when you know the criteria, the constraints, and the build, test and lint commands (or that one is missing).
 
-2. **Find the files.** Start from the **map**: the files of `.factory/features/` for each feature the spec touches or sits next to. Read them, then follow their imports and callers to what else must change. Search the rest of the code only for what the map doesn't cover. A feature that is new, copies the pattern of its nearest neighbour in the map. When the map is missing, or the spec's feature isn't in it, say so in the report and explore the code instead: for code too large for one context, hand a subagent the spec's structure and take back the files involved.
+2. **Find the files.** Start from the **map**: `.factory/features/` has one entry per feature, listing its code files and its test files.
+   - **Entries**: pick the entry of each feature the spec changes or relies on.
+   - **Code**: read the code files those entries list, then follow their imports and callers to what else must change.
+   - **Tests**: read the test files those entries list: the new tests go there, written the same way.
+   - **Rest of the code**: search it only for what the map doesn't cover.
+   - **New feature**: copy the pattern of the closest feature in the map.
+   - **No map, or no entry for this feature**: explore the code instead, and say so in the report. For code too large for one context, hand a subagent the spec's structure and take back the files involved.
 
    Done when every file you will name was read, or is a new file placed beside one you read.
 
 3. **Write the plan** with [templates.md](templates.md), from the spec's approach, structure, data and build order, and the code as it is today:
-   - **Files**: each path that changes or is added, what changes, and the criteria and constraints it serves.
-   - **Order**: every criterion, the foundation first, each with its files and its tests. Follow the spec's build order; a different one says why.
+   - **Steps**: one row per criterion, in build order, the foundation first: the files that change or are added, what changes in each, and the tests. Follow the spec's build order; a different one says why. A constraint goes on the row of the criterion it limits.
    - **Tests**: for each criterion and constraint, the test that proves it, its type (unit, integration, end to end) and the public entry point it goes through (a page, a route, a command, an exported function). Test every number in a criterion on both sides of its limit. A bug fix starts with a test that reproduces the bug.
    - **Risks**: what could break while building or shipping it (a migration, a changed interface, stored data, a slow query, a dependency), each with how the plan keeps it safe. Describe a risk by its effect, never as a way to attack the project. Mark a risk `high` only when it changes stored data, breaks a public interface people already use (an API, a file format, a command's options), or the repo's `AGENTS.md` or `CLAUDE.md` calls it high.
    - **Commands**: build, test, lint, only when the repo's `AGENTS.md` or `CLAUDE.md` doesn't give them. With none yet (no stack, no test runner), the smallest setup is the plan's first step.
@@ -39,7 +47,7 @@ With a **split** (the spec has a Proposed split), write one plan per part in the
 
    Drop Risks, Commands or Assumptions when it has nothing to say: a small change gets a small plan.
 
-   Done when every criterion and constraint has its place in the order and its test, and the plan names no file you haven't read or placed.
+   Done when every criterion and constraint has its row and its test, and the plan names no file you haven't read or placed.
 
 To revise a plan after a review comment, go back to step 3 on the same branch and answer the comment.
 

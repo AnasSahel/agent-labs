@@ -13,15 +13,13 @@ part: <part id, or drop the line when the item isn't split>
 
 **Approach**: <the spec's chosen option, in one or two sentences>
 
-## Files
+## Steps
 
-| Path | Change | For |
-|---|---|---|
-| <path> | <add, change, remove: what> | AC1, C2 |
+In build order. factory-build makes one commit per row.
 
-## Order
-
-1. **AC1 · <name>**: <files> · tests: <test names>
+| Step | Files | Change | Tests |
+|---|---|---|---|
+| AC1 · <name> (C2) | <paths> | <add, change, remove: what> | <test names> |
 
 ## Tests
 

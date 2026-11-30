@@ -10,14 +10,24 @@ git add -A && git commit -qm "notes app"
 git checkout -q -b proposal/001-list-newest-first
 mkdir -p .factory/features
 cat > .factory/features/list-notes.md <<'MD'
+---
+title: List notes
+description: Print every saved note.
+---
+
 # List notes
 
-`notes list` prints every saved note.
+## What it does
+
+- list notes, oldest first
 
 ## Files
 
-- `src/notes.js`: reads and writes the notes file
-- `src/cli.js`: the `list` command
-- `test/notes.test.js`: tests
+- src/notes.js
+- src/cli.js
+
+## Tests
+
+- test/notes.test.js
 MD
 git add -A && git commit -qm "feature map"
