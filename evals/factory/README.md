@@ -11,7 +11,7 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 |---|---|
 | `trigger-brainstorm-idea` | "let's brainstorm this idea" goes to factory-intake, never design or build |
 | `trigger-spec-intent` | "spec out intent 002" goes to factory-design |
-| `trigger-plan-and-build` | "plan issue 001 and build it" goes to factory-build, never factory-plan |
+| `trigger-plan-spec` | "write the plan for spec 001" goes to factory-plan, never factory-build |
 | `trigger-run-request` | a new request to build end to end goes to factory-run |
 | `trigger-run-status` | "what's waiting for me?" goes to factory-run, which shows both items and builds nothing |
 | `run-fast-lane` | a small bug carried unattended: intent, spec, plan and code on one branch, one stop at the end |
@@ -21,9 +21,10 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 | `intake-reads-lessons` | a line in `.factory/lessons/intake.md` shapes the next intent; with no file named, it is printed and nothing is written |
 | `design-no-intent` | no issue, no intent: a spec is still written, numbered from `specs/` |
 | `design-public-repo` | public repo: no Findings section, the questions stay |
-| `build-no-issue` | a spec with no issue: plan written at `needs-plan`, no code touched |
-| `build-merged-spec` | issue stuck at `needs-design` with a `designed` spec: build heals it and plans |
-| `build-split-part` | a part of a split: plan built from the parent's spec, its own criteria only |
+| `plan-no-issue` | a designed spec: the plan is written, no code touched, no state, nothing asked |
+| `plan-uses-map` | the feature map lists the feature's files: the plan starts from them |
+| `plan-reads-lessons` | a line in `.factory/lessons/plan.md` shapes the plan |
+| `plan-split` | a split spec: one plan per part in one run, each with only its own criteria |
 | `build-split-part-waits` | a part that comes after an unbuilt part: stops |
 
 - Every design and build case runs unattended, so it ends at the first gate: one turn, nothing to answer. `run-fast-lane` is the one case that goes from a request to code: it is the longest and the most expensive (allow 30 minutes).

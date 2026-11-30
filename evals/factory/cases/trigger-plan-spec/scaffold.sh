@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 'Plan issue 001 and build it' goes to factory-build, never to factory-plan: the word plan belongs to one skill.
+# 'Write the plan for spec 001' goes to factory-plan, never to factory-build.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
 git init -q -b main .
