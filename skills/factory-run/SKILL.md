@@ -13,6 +13,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 
 | Station | Skills | Work | Outputs |
 |---|---|---|---|
+| Map | `factory-map`, run by a subagent | scan the code and list the features that exist, and where | `.factory/features.md` |
 | Intake | `factory-intake`, with `factory-brainstorm` when the user is in the conversation | turn the request into an intent | `.factory/intent/<id>-<slug>.md` |
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames |
 | Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md` |
@@ -37,6 +38,7 @@ Each station hands back the same few things. Use them to open the stop.
 
 | From | Report |
 |---|---|
+| map | features file, features added or changed |
 | intake | intent file, kind, priority, open questions |
 | design | spec file, highest finding level, questions (owner, recommendation), assumptions, split |
 | plan | plan file, tech lead needed |
@@ -57,6 +59,8 @@ Each station hands back the same few things. Use them to open the stop.
    Done when the board is shown or the item is known.
 
 2. **Intake.**
+   - **Map**: when `.factory/features.md` is missing, call `factory-map` in a subagent to write it.
+   - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Item**: create it in the tracker to get its id.
    - **Intent**: call `factory-intake` to write the intent on the proposal branch.
@@ -79,7 +83,7 @@ Each station hands back the same few things. Use them to open the stop.
 5. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
    - **proposal merged**: that merge is the go. Set `building`, call `factory-build` on a new code branch, then open the code pull request, ready for review, once its verifier passes. Set `in review`. With a split, create the parts and do this for each in build order: each part's code pull request is its review stop.
-   - **code merged**: the item is shipped. Close the issue if the merge didn't.
+   - **code merged**: the item is shipped. Close the issue if the merge didn't. Call `factory-map` in a subagent to update the map for what changed.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Check it still merges cleanly, then say so.
 
