@@ -1,11 +1,10 @@
 ---
 name: factory-build
 argument-hint: "A plan path (or a request), and the branch to build on"
-description: "Build station of the factory. Turn a plan into code and tests, one commit per plan step, checked by a verifier agent in a fresh context, and hand back a report. Use this, instead of writing the code by hand, whenever the user asks to build or implement a spec or a plan, or to apply review comments on code it built; factory-run calls it. Not for writing the plan (factory-plan)."
+description: "Build station of the factory. Turn a plan into code and tests, one commit per plan step, done when build, tests and lint pass, and hand back a report. Use this, instead of writing the code by hand, whenever the user asks to build or implement a spec or a plan, or to apply review comments on code it built; factory-run calls it. Not for writing the plan (factory-plan) or checking the result (factory-review)."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
-  agents: [verifier]
   credits: Build phase of Anthropic's AI-native SDLC playbook (https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
 ---
 
@@ -17,14 +16,13 @@ You are given the plan (`.factory/specs/<id>-<slug>/plan.md`, or `plan-<n>.md` f
 
 On its own, anything can be missing:
 - **no plan**: the request is the plan, each thing it asks for is one step;
-- **no spec**: the plan or the request is what the verifier checks against;
 - **no branch**: build on the current one, unless it is the default branch: then create one.
 
 ## Steps
 
 1. **Load.**
    - Read the plan, its spec and frames, and the repo's `AGENTS.md` or `CLAUDE.md`.
-   - Read the entries of `.factory/features/` that list the plan's files: their other files and tests are the **neighbours** the change must not break.
+   - Read the entries of `.factory/features/` that list the plan's files: their tests are the neighbours' tests, which must still pass.
    - Read `.factory/lessons/build.md` when it exists: each line is a rule for this run.
    - Take the build, test and lint commands from the plan, else from `AGENTS.md` or `CLAUDE.md`.
 
@@ -40,21 +38,21 @@ On its own, anything can be missing:
 
    Done when every row has its commit.
 
-3. **Check.**
-   - Run the build, the full test suite and the lint. The work is done only when all three pass.
-   - Start the `verifier` (`agents/verifier.md`) as a fresh subagent with its file as instructions. Hand it the spec, the plan, the working tree, the commands and the neighbours. It fixes nothing and edits no file.
-   - On a failed check: fix the code (a failing test first when one can show the problem), run the three commands again, and hand the verifier the same inputs with the failed checks. At most 3 runs.
+3. **Check.** Run the build, the full test suite and the lint. Fix the code until all three pass, 3 tries at most on the same failure; then it is a question.
 
-   Done when the verdict is `pass`. A verdict still `fail` after 3 runs is a question: stop and report it.
+   Done when all three pass.
+
+## Failed checks
+
+Given the failed checks of a review (`factory-review`), fix each on the same branch, a failing test first when one can show the problem, one commit per check, then run step 3. Never edit a test to make a check pass.
 
 ## Review comments
 
-Given review comments on code it built, apply each one on the same branch, one commit per comment, and run the build, tests and lint. Run the verifier again only when a comment changes what the code does. A comment that changes a criterion, a constraint or what the plan accepted is a question.
+Given review comments on code it built, apply each one on the same branch, one commit per comment, then run step 3. Say in the report which ones change what the code does: those need a review again. A comment that changes a criterion, a constraint or what the plan accepted is a question.
 
 ## Report
 
-- **Verdict**: the verifier's, its number of checks, and whether the app started.
-- **Commits**: one line per plan row, or per review comment.
+- **Commits**: one line per plan row, failed check or review comment.
 - **Output**: the build, test and lint summary lines.
 - **Departures**: each, with why, or "None".
 - **Not covered by tests**: what no automated test can check.
