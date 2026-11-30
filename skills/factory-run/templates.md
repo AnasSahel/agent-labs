@@ -4,9 +4,9 @@ Fill a template as it is: keep its headings and their order.
 
 <board-template>
 
-| Item | Lane | Stands at | Waits for | Next |
+| Item | Route | Stands at | Waits for | Next |
 |---|---|---|---|---|
-| <id> · <title> | <lane> | <state, "proposal open", "code in review", "shipped"> | <the user, an owner, the tech lead, nobody> | <the one thing: "merge <link>", "answer Q1 in <link>", "running now"> |
+| <id> · <title> | <route> | <state, "proposal open", "code in review", "shipped"> | <the user, an owner, the tech lead, nobody> | <the one thing: "merge <link>", "answer Q1 in <link>", "running now"> |
 
 <n> items wait for you · <n> can move now.
 
@@ -16,13 +16,13 @@ Fill a template as it is: keep its headings and their order.
 
 <the problem's first sentence>. Refs <issue, no closing keyword>.
 
-**Lane** <lane> · **Size** <size> · **Criteria** <n> · **Questions** <n>
+**Route** <route> · **Size** <size> · **Criteria** <n> · **Questions** <n>
 
 Merge = go for <intent, spec and plan | spec and plan> · close = reject · review comments = changes.
 
 ## Read in this order
 
-1. [Intent](<path>) <drop in the `full` lane>
+1. [Intent](<path>) <drop in the `full` route>
 2. [Spec](<path>)
 3. [Plan](<path>) <drop with a split>
 4. [Frames](<path or link>) <drop when no screen changes>
@@ -41,7 +41,7 @@ Merge = go for <intent, spec and plan | spec and plan> · close = reject · revi
 
 Closes <issue>. Spec: <link> · Plan: <link>
 
-<`fast` lane only:> This pull request also carries the intent, the spec and the plan. Merging it approves them.
+<`fast` route only:> This pull request also carries the intent, the spec and the plan. Merging it approves them.
 
 ## What changed
 

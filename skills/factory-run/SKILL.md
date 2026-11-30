@@ -13,19 +13,19 @@ factory-run is the only skill that touches the tracker, the code host and the us
 
 Ask nothing while carrying: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place. The only questions before a stop are factory-brainstorm's, when the user is in the conversation.
 
-## Lanes
+## Routes
 
-| Lane | Size | Stops | Branches |
+| Route | Size | Stops | Branches |
 |---|---|---|---|
 | `fast` | S | 1: the code | `<id>-<slug>` |
 | `standard` | M | 2: the proposal (intent, spec, plan), then the code | `proposal/<id>-<slug>`, `<id>-<slug>` |
 | `full` | L | 3: the intent, the proposal (spec, plan), the code | `intent/<id>-<slug>`, `proposal/<id>-<slug>`, `<id>-<slug>` |
 
-Every lane runs every station. Lanes only move the stops.
+Every route runs every station. Routes only move the stops.
 
-The lane is the first that exists: the user's word, `factory-run: lane <lane>` in `AGENTS.md` or `CLAUDE.md`, the intake's size. Write it in the intent's front matter.
+The route is the first that exists: the user's word, `factory-run: route <route>` in `AGENTS.md` or `CLAUDE.md`, the intake's size. Write it in the intent's front matter.
 
-**Bump.** After the plan is drafted, a `fast` item becomes `standard` when a finding is `high`, a question waits for someone other than the user, a split is proposed, or the tech lead must accept. Rename the branch, say why. A lane never goes down.
+**Bump.** After the plan is drafted, a `fast` item becomes `standard` when a finding is `high`, a question waits for someone other than the user, a split is proposed, or the tech lead must accept. Rename the branch, say why. A route never goes down.
 
 ## The report
 
@@ -48,11 +48,11 @@ Each station hands back the same few things. Use them to open the stop.
 
    Done when the board is shown or the item is known. Board format: [templates.md](templates.md).
 
-2. **Intake.** Call `factory-plan` on the default branch's worktree. It reports the size, so name the lane. Check for a duplicate first: a duplicate gets a comment on the existing item, nothing new. In the `full` lane, open the intent's pull request: first stop, go to the reply. Otherwise commit the intent on the lane's branch.
+2. **Intake.** Call `factory-plan` on the default branch's worktree. It reports the size, so name the route. Check for a duplicate first: a duplicate gets a comment on the existing item, nothing new. In the `full` route, open the intent's pull request: first stop, go to the reply. Otherwise commit the intent on the route's branch.
 
-   Done when the item has an id, a lane and its intent committed.
+   Done when the item has an id, a route and its intent committed.
 
-3. **Carry to the next stop.** On the lane's branch, call in order: `factory-design`, then `factory-build` part 1. With a split, skip the plan: the proposal holds the spec alone. Check the bump.
+3. **Carry to the next stop.** On the route's branch, call in order: `factory-design`, then `factory-build` part 1. With a split, skip the plan: the proposal holds the spec alone. Check the bump.
    - `fast`: call `factory-build` part 2 on the same branch. The code pull request is the stop.
    - `standard`, `full`: open the proposal pull request, ready for review. It is a draft only while a question waits for someone other than the user. Set the state.
 
@@ -64,7 +64,7 @@ Each station hands back the same few things. Use them to open the stop.
 
 5. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
-   - **proposal merged**: that merge is the go. Call `factory-build` part 2 on a new code branch. With a split, create the parts and carry each in build order, `fast` lane.
+   - **proposal merged**: that merge is the go. Call `factory-build` part 2 on a new code branch. With a split, create the parts and carry each in build order, `fast` route.
    - **intent merged**: step 3.
    - **code merged**: the item is shipped. Close the issue if the merge didn't.
    - **closed without merge**: a no. Close the issue with the reason.
