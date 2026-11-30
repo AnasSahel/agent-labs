@@ -66,9 +66,9 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
      Its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
-   - **Intent**: call `factory-intake`. It brainstorms with the user and writes the intent and its trace as `.factory/intent/<slug>.md`, uncommitted.
+   - **Intent**: call `factory-intake`, naming the file `.factory/intent/draft.md`. It brainstorms with the user and writes the intent there, its trace next to it, uncommitted.
    - **Item**: create it in the tracker, with the kind and priority from the report, to get its id.
-   - **Branch**: create the proposal branch, rename the two files to `<id>-<slug>`, and commit them on it.
+   - **Branch**: create the proposal branch, rename the two files to `<id>-<slug>`, and commit them on it. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
 
    Done when the item has an id and its intent committed.
 
