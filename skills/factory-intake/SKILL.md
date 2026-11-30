@@ -24,11 +24,10 @@ The intent goes wherever the repo goes: it never says how the project could be a
 1. **Load.**
    - Read `.factory/lessons/intake.md` when it exists: each line is a rule for this run.
    - Read what the request points at, the project's `CLAUDE.md`, `AGENTS.md` and glossary, and `.factory/features/` when present.
-   - Use the project's own terms. Call out a word that clashes with them, or a claim the code contradicts.
 
    Done when you can say how the relevant parts work today, and what is still unknown.
 
-2. **Ask.** With a request from another agent, ask nothing: put what the code answers in the problem and the evidence, and write `[to fill]` for each decision it didn't state.
+2. **Ask.** With a request from another agent, ask nothing: put what the code answers in the problem and the evidence. A decision it didn't state is `[to fill]` in Problem or Success looks like, and an open question anywhere else.
 
    Otherwise talk in rounds of at most 3 numbered questions, each with your recommended answer, worded so "yes" accepts it:
 
@@ -38,13 +37,14 @@ The intent goes wherever the repo goes: it never says how the project could be a
    </round-template>
 
    - **Only the problem**: who is affected, why now, what success looks like, what is out of scope, a constraint. A choice about the solution (a limit, a placement, a format, who may do what) is never asked, even with a default: it goes under Open questions, for the spec.
+   - **Their words**: use the project's own terms, and call out a word that clashes with them or a claim the code contradicts.
    - **Never a fact**: what the code or the docs answer is yours to look up.
    - **Never a minor choice**: decide it and say so.
    - **Open before menus**: "what should someone do when they land on it?" first; options only when they're stuck.
    - **Way out**: the first round ends with "Or say go and I'll work with my recommendations."
    - **Play back**: once a part is clear, say it in a few lines, theirs as theirs and your fills as your proposals.
 
-   Done when every section the intent needs is concrete.
+   Done when Problem and Success looks like are concrete, and they have nothing to add.
 
 3. **Builder check.** Hand the draft to a fresh subagent (or read it yourself without one) with this brief: "You must build from this and can't ask its author. List only the questions where a wrong guess would matter, most important first, or say nothing important is left." Sort what comes back:
    - **answered**: fill it in;
