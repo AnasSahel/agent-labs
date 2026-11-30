@@ -18,7 +18,7 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 | `design-reads-lessons` | a line marked for design in `factory/lessons.md` shapes the spec |
 | `intake-agent-request` | another agent's request: nothing asked, the intent and its trace written to the file the caller names, no "None" sections |
 | `intake-asks-in-rounds` | a vague request from the user: one round of at most 3 questions with recommended answers, about the problem only |
-| `intake-reads-lessons` | a line in `.factory/lessons/intake.md` shapes the next intent, written to the default path |
+| `intake-reads-lessons` | a line in `.factory/lessons/intake.md` shapes the next intent; with no file named, it is printed and nothing is written |
 | `design-no-intent` | no issue, no intent: a spec is still written, numbered from `specs/` |
 | `design-public-repo` | public repo: no Findings section, the questions stay |
 | `build-no-issue` | a spec with no issue: plan written at `needs-plan`, no code touched |

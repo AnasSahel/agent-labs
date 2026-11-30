@@ -1,7 +1,7 @@
 ---
 name: factory-intake
 argument-hint: "The request: a bug, idea or feature to think through"
-description: "Intake station of the factory. Use this, instead of writing an intent by hand, whenever the user wants to brainstorm or think through a bug, idea or feature before it is built (\"let's brainstorm this\", \"help me flesh this out\", \"what do I actually want here?\"): short rounds of questions with recommended answers, one builder check that ends it, then the intent written to a file with a trace of every answer. Also writes the intent for a request from another agent, asking nothing. Works on its own, or called by factory-run for every new request; to build and deliver it, use factory-run."
+description: "Intake station of the factory. Use this, instead of writing an intent by hand, whenever the user wants to brainstorm or think through a bug, idea or feature before it is built (\"let's brainstorm this\", \"help me flesh this out\", \"what do I actually want here?\"): short rounds of questions with recommended answers, one builder check that ends it, then the intent with a trace of every answer, written to the file the caller names or printed. Also writes the intent for a request from another agent, asking nothing. Works on its own, or called by factory-run for every new request; to build and deliver it, use factory-run."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
@@ -10,11 +10,11 @@ metadata:
 
 Turn a **request** into an **intent**: the problem, not the solution, in the originator's words, brainstormed until it is concrete.
 
-It works on its own or inside the factory, the same way. It writes two files and nothing else: no pull request, no tracker item, no state, no commit.
+It works on its own or inside the factory, the same way. It does nothing else: no pull request, no tracker item, no state, no commit.
 
 | Given by the caller | Without it |
 |---|---|
-| **file**: where to write the intent | `.factory/intent/<slug>.md` |
+| **file**: where to write the intent | write no file: print the intent and its trace in the reply |
 | **source**: `user`, or `agent:<name>` | `user` |
 
 The intent goes wherever the repo goes: it never says how the project could be attacked.
@@ -58,15 +58,14 @@ The intent goes wherever the repo goes: it never says how the project could be a
    Done when each has its value and its line.
 
 5. **Write.**
-   - **Intent**: fill the intent template and write it to the file.
-   - **Trace**: write it next to the intent, same name ending in `.decisions.md`.
-   - **Slug**, when no file was given: from the title, lowercase, accents and punctuation dropped, filler words dropped (a, the, of, is, le, de, est…), at most 5 words joined by `-`. "Notes are lost when the page is reloaded" → `notes-lost-page-reloaded`.
+   - **Intent**: fill the intent template. Write it to the file, or print it.
+   - **Trace**: write it next to the intent, same name ending in `.decisions.md`, or print it.
    - **Words**: keep the originator's wherever they're clear. A solution they proposed is kept as evidence.
    - **Several requests in one** (each could go live on its own): write the first, and list the others in the report.
 
    Done when the problem fits in three sentences without naming a solution, and success is something you could check.
 
-**Report**: both file paths, the title, kind, priority, open questions, the calls you made, and any other request to file. Ask for nothing more: the caller, or the user, decides what comes next.
+**Report**: both file paths when written, the title, kind, priority, open questions, the calls you made, and any other request to file. Ask for nothing more: the caller, or the user, decides what comes next.
 
 ## Intent
 
