@@ -14,7 +14,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Station | Skill | Work | Outputs | Hands back |
 |---|---|---|---|---|
 | Map | `factory-map`, in a subagent | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
-| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` | both file paths, title, kind, priority, open questions |
+| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions |
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
 | Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`, one per part with a split | `high` risks, assumptions, map gaps |
 | Build | `factory-build` | write the code and tests, checked by a verifier | code, tests | verifier verdict, departures, test and lint output |
@@ -66,9 +66,9 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
      Its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
-   - **Intent**: call `factory-intake`, naming the file `.factory/intent/draft.md`. It brainstorms with the user and writes the intent there, its trace next to it, uncommitted.
+   - **Intent**: call `factory-intake`, naming the file `.factory/intent/draft.md`. It brainstorms with the user and writes the intent there, uncommitted, with its trace next to it when questions were asked.
    - **Item**: create it in the tracker, with the kind and priority from the report, to get its id.
-   - **Branch**: create the proposal branch, rename the two files to `<id>-<slug>`, and commit them on it. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
+   - **Branch**: create the proposal branch, rename the intent, and its trace when there is one, to `<id>-<slug>`, and commit them on it. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
 
    Done when the item has an id and its intent committed.
 
