@@ -1,6 +1,6 @@
 # Factory evals
 
-14 cases for the five factory skills, run with `claude plugin eval` against a tiny notes app in [fixture](fixture): files tracker (`intent/`), no remote, no code host, so nothing needs GitHub.
+16 cases for the factory skills, run with `claude plugin eval` against a tiny notes app in [fixture](fixture): files tracker (`intent/`), no remote, no code host, so nothing needs GitHub.
 
 ```bash
 evals/factory/run.sh --runs 1 --case 'trigger-*'    # cheap: which skill fires
@@ -17,6 +17,8 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 | `run-fast-lane` | a small bug carried unattended: intent, spec, plan and code on one branch, one stop at the end |
 | `design-reads-lessons` | a line marked for design in `factory/lessons.md` shapes the spec |
 | `plan-agent-request` | another agent's request: nothing asked, intent committed at `needs-go` |
+| `map-full` | no map: a full scan writes one file per feature, with files, tests and commit |
+| `map-update` | a map exists and a commit adds a feature: only the new entry is written |
 | `design-no-intent` | no issue, no intent: a spec is still written, numbered from `specs/` |
 | `design-public-repo` | public repo: no Findings section, the questions stay |
 | `build-no-issue` | a spec with no issue: plan written at `needs-plan`, no code touched |
