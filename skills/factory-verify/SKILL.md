@@ -36,8 +36,8 @@ You are given the change (a branch, compared with the default branch) and what i
    - **Criteria**: do what each one's When says, and compare what you see with its Then. Try both sides of every number.
    - **Constraints**: try to see the safe behaviour each one promises.
    - **Neighbours**: each must still work as it did.
-   - **Screens**: when the spec has frames and a headless browser is at hand, screenshot each state the frames show and compare. A visible difference is a failed check.
-   - **Tests**: each criterion has a test. A test that existed before and that the diff changed or deleted is a failed check, unless the plan's Departures explains it.
+   - **Screens**: when the spec has frames and a headless browser is at hand, screenshot each state the frames show and compare. A difference a user would notice (a missing element, another layout, a wrong text or state) is a failed check; fonts, sample data and a few pixels are not.
+   - **Tests**: each criterion has a test. A test that existed before and that the diff changed or deleted is a failed check, unless the plan's Tests or Departures says so.
 
    Done when every criterion, constraint and neighbour has a result. Then stop the app and leave the working tree as you found it.
 
