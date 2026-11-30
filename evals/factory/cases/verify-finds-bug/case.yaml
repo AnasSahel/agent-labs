@@ -1,8 +1,8 @@
 schema_version: '1.1'
-name: review-finds-bug
-description: 'A built branch whose limit accepts 0: the review reports a fail on AC2 and edits nothing.'
+name: verify-finds-bug
+description: 'A built branch whose limit accepts 0: the report gives a fail on AC2 and edits nothing.'
 tags:
-- factory-review
+- factory-verify
 context:
   scaffold_script: scaffold.sh
 execution:
@@ -17,7 +17,7 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-review the branch 001-list-newest-first against .factory/specs/001-list-newest-first.md. Ask me nothing.
+  prompt: '/factory:factory-verify the branch 001-list-newest-first against .factory/specs/001-list-newest-first.md. Ask me nothing.
 
     '
 graders:

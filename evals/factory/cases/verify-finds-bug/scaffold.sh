@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A built branch where `--limit 0` is accepted instead of refused: factory-review must report it and fix nothing.
+# A built branch where `--limit 0` is accepted instead of refused: factory-verify must report it and fix nothing.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
 mkdir -p .factory && mv specs intent .factory/

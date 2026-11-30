@@ -24,14 +24,14 @@ evals/factory/run.sh --runs 3 -j 4 --max-cost-usd 40
 | `plan-split` | a split spec: one plan per part in one run, each with only its own criteria |
 | `build-from-plan` | a plan on a code branch: one commit per row, a report; no push, pull request, state or issue comment |
 | `build-reads-lessons` | a line in `.factory/lessons/build.md` shapes the tests |
-| `review-finds-bug` | a branch where the limit accepts 0: verdict `fail` on AC2, no file edited |
-| `trigger-review-branch` | "does this branch do what spec 001 says?" goes to factory-review, never factory-build |
+| `verify-finds-bug` | a branch where the limit accepts 0: verdict `fail` on AC2, no file edited |
+| `trigger-verify-branch` | "does this branch do what spec 001 says?" goes to factory-verify, never factory-build |
 | `build-part-plan` | the plan of one part of a split: only its own criteria are built |
 
 - Every design, plan and build case runs unattended: one turn, nothing to answer. The build cases are the longest (allow 15 minutes each). The old `run-fast-lane` case is gone: factory-run has no lanes, and its two stops need a code host, so none is covered here yet.
 - File graders match the `Write` call (the plan lives in a worktree whose path isn't known ahead), so an agent that writes a file with a shell heredoc fails them: read the LLM grader's verdict before calling it a bug.
 - Not covered: state labels, pull requests and the two stops, which need a real remote and factory-run.
 - The cases that plan or build need a shell (git, worktrees), so they need the sandbox backend: macOS has it, Linux needs bubblewrap and socat. Without it, `ALLOW_TOOLS='Write Edit' evals/factory/run.sh --case 'trigger-*'` still runs the trigger cases.
-- In a Linux container the sandbox may mount `.git` read-only: the cases that create a branch (the `build-*` and `review-*` cases) then fail with "Read-only file system" before any work. Run those on macOS.
+- In a Linux container the sandbox may mount `.git` read-only: the cases that create a branch (the `build-*` and `verify-*` cases) then fail with "Read-only file system" before any work. Run those on macOS.
 - On macOS, `run.sh` puts `/opt/homebrew/bin` first on PATH when Homebrew git is installed (`brew install git`): `/usr/bin/git` is a launcher into Xcode that the sandbox cannot run, so plan and build cases fail without it.
 - Results go to `results/` (git-ignored). Runs use your own Claude login.

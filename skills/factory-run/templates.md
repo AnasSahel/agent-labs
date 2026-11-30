@@ -55,7 +55,7 @@ Closes <issue>. Spec: <link> · Plan: <link>
 <build, test and lint commands with their summary lines>
 ```
 
-**Review** <pass | fail> · **Departures from the plan** <lines, or "None."> · **Not covered by tests** <what, or "Nothing.">
+**Verify** <pass | fail> · **Departures from the plan** <lines, or "None."> · **Not covered by tests** <what, or "Nothing.">
 
 **Merge danger** <one-way or two-way door, and what breaks if it is wrong>
 

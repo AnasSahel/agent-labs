@@ -18,7 +18,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
 | Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | `high` risks, assumptions, map gaps |
 | Build | `factory-build`, in a subagent | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
-| Review | `factory-review`, in a subagent | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
+| Verify | `factory-verify`, in a subagent | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
 | Learn | `factory-learn`, in a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
 Every document the factory produces lives in `.factory/`. Only the code lives outside it.
@@ -42,7 +42,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 | `building` | the proposal is merged, the code is being written |
 | `in review` | the code pull request is open |
 | `shipped` | the code is merged |
-| `blocked` | the build can't finish without a decision: the review still fails after 3 rounds, or the code must depart from what the proposal accepted |
+| `blocked` | the build can't finish without a decision: the verify station still fails after 3 rounds, or the code must depart from what the proposal accepted |
 
 ## Steps
 
@@ -85,8 +85,8 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    Done when the proposal is open and merges cleanly.
 
 4. **After a stop.** Read the pull request:
-   - **review comments or an answer**: hand each to the station that owns the file, on the same branch. When `factory-build` reports that a comment changed behaviour, call `factory-review` again. Push, answer each comment. Mark a draft ready once nobody else is waited for.
-   - **proposal merged**: that merge is the go. With a split, create one item per part, linked to the parent, and do the rest for each part in build order. Set `building` and call `factory-build` on a new code branch, then `factory-review` on it. On a fail, hand the failed checks back to `factory-build` and review again: 3 rounds at most, then `blocked`. This loop is part of the build, never a stop. On a pass, push, open the code pull request, ready for review, and set `in review`.
+   - **review comments or an answer**: hand each to the station that owns the file, on the same branch. When `factory-build` reports that a comment changed behaviour, call `factory-verify` again. Push, answer each comment. Mark a draft ready once nobody else is waited for.
+   - **proposal merged**: that merge is the go. With a split, create one item per part, linked to the parent, and do the rest for each part in build order. Set `building` and call `factory-build` on a new code branch, then `factory-verify` on it. On a fail, hand the failed checks back to `factory-build` and verify again: 3 rounds at most, then `blocked`. This loop is part of the build, never a stop. On a pass, push, open the code pull request, ready for review, and set `in review`.
    - **code merged**: set `shipped`. Close the issue if the merge didn't; a split parent closes with its last part.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Say so.
@@ -96,7 +96,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 ## After every stop
 
 - **Keep every stop mergeable.** Each time a pull request merges, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
-- **Learn**, only when the stop corrected something: a review comment, a failed check of `factory-review`, a departure from the plan, a `blocked` question. Call `factory-learn` with the pull request, the review's report and the departures. Commit its files in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
+- **Learn**, only when the stop corrected something: a review comment, a failed check of `factory-verify`, a departure from the plan, a `blocked` question. Call `factory-learn` with the pull request, `factory-verify`'s report and the departures. Commit its files in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
 
 Each station reads its own lessons file (`.factory/lessons/<station>.md`) and no other. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
 

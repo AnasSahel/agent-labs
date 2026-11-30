@@ -1,7 +1,7 @@
 ---
 name: factory-build
 argument-hint: "A plan path (or a request), and the branch to build on"
-description: "Build station of the factory. Turn a plan into code and tests, one commit per plan step, done when build, tests and lint pass, and hand back a report. Use this, instead of writing the code by hand, whenever the user asks to build or implement a spec or a plan, or to apply review comments on code it built; factory-run calls it. Not for writing the plan (factory-plan) or checking the result (factory-review)."
+description: "Build station of the factory. Turn a plan into code and tests, one commit per plan step, done when build, tests and lint pass, and hand back a report. Use this, instead of writing the code by hand, whenever the user asks to build or implement a spec or a plan, or to apply review comments on code it built; factory-run calls it. Not for writing the plan (factory-plan) or checking the result (factory-verify)."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
@@ -44,11 +44,11 @@ On its own, anything can be missing:
 
 ## Failed checks
 
-Given the failed checks of a review (`factory-review`), fix each on the same branch, a failing test first when one can show the problem, one commit per check, then run step 3. Never edit a test to make a check pass.
+Given the failed checks of `factory-verify`, fix each on the same branch, a failing test first when one can show the problem, one commit per check, then run step 3. Never edit a test to make a check pass.
 
 ## Review comments
 
-Given review comments on code it built, apply each one on the same branch, one commit per comment, then run step 3. Say in the report which ones change what the code does: those need a review again. A comment that changes a criterion, a constraint or what the plan accepted is a question.
+Given review comments on code it built, apply each one on the same branch, one commit per comment, then run step 3. Say in the report which ones change what the code does: those need verifying again. A comment that changes a criterion, a constraint or what the plan accepted is a question.
 
 ## Report
 

@@ -1,7 +1,7 @@
 ---
-name: factory-review
+name: factory-verify
 argument-hint: "A branch or a diff, and the spec, plan or request it should satisfy"
-description: "Review station of the factory. Check a finished change the way a user would see it, in a fresh context: run the build and tests, start the app, try each criterion and the features around it, and report pass or fail per check. Fixes nothing. Use this whenever the user asks to review, verify or check a branch or a change against a spec, a plan or a request (\"review this branch\", \"does it do what the spec says?\"); factory-run calls it after factory-build. Not for writing or fixing the code (factory-build)."
+description: "Verify station of the factory. Check a finished change the way a user would see it, in a fresh context: run the build and tests, start the app, try each criterion and the features around it, and report pass or fail per check. Fixes nothing. Use this whenever the user asks to verify or check a branch or a change against a spec, a plan or a request (\"verify this branch\", \"does it do what the spec says?\"); factory-run calls it after factory-build. Not for writing or fixing the code (factory-build)."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
@@ -21,7 +21,7 @@ You are given the change (a branch, compared with the default branch) and what i
 1. **Load.**
    - Read the spec's criteria and constraints, the plan, and the diff (`git diff <default branch>...HEAD`).
    - Read the entries of `.factory/features/` that list the changed files: their other files are the **neighbours**. With no map, the neighbours are the features that share the changed files, data or screens.
-   - Read `.factory/lessons/review.md` when it exists: each line is a rule for this run.
+   - Read `.factory/lessons/verify.md` when it exists: each line is a rule for this run.
    - Take the build, test, lint and start commands from the plan, else from `AGENTS.md`, `CLAUDE.md` or the README.
 
    Done when you know each criterion, each constraint, the neighbours and the commands.
