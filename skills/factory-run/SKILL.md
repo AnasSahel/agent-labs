@@ -11,15 +11,18 @@ Turn a **request** into merged code. The user is only asked to merge a pull requ
 
 factory-run is the only skill that touches the tracker, the code host and the user. The **stations** only do work: each reads the files it is pointed at, writes its files on the branch you name, and hands back a **report**. They open no pull request, set no state and wait at no gate.
 
-| Station | Skill | Work | Outputs | Hands back |
+| Station | Skill, and the agent that runs it | Work | Outputs | Hands back |
 |---|---|---|---|---|
-| Map | `factory-map`, in a subagent | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
-| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
-| Design | `factory-design` | write the spec, with its frames and its security, risk, privacy and rule checks | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
-| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | `high` risks, assumptions, map gaps |
-| Build | `factory-build`, in a subagent | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
-| Verify | `factory-verify`, in a subagent | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
-| Learn | `factory-learn`, in a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
+| Map | `factory-map`, `architect` | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
+| Intake | `factory-intake`, you | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
+| Design | `factory-design`, `architect` | write the spec and its frames, then answer the audit's findings | `.factory/specs/<id>-<slug>.md`, frames | what the change touches, `high` findings, questions (owner, recommendation), assumptions, split |
+| Audit | the four checks, `auditor` | find what could go wrong in the spec: security, risk, personal data, the project's rules | nothing | the findings, each with its level |
+| Plan | `factory-plan`, `architect` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | `high` risks, assumptions, map gaps |
+| Build | `factory-build`, `developer` | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
+| Verify | `factory-verify`, `tester` | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
+| Learn | `factory-learn`, `coach` | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
+
+An **agent** is a role in a fresh context, with its own tools and model: start it and tell it the job, it loads the skill. The one who does and the one who checks are never the same agent. When an agent isn't installed, start a plain subagent told to use the skill, and to say so and stop when it can't load it. You and `factory-intake` stay in the main conversation.
 
 Every document the factory produces lives in `.factory/`. Only the code lives outside it.
 
@@ -76,7 +79,8 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    Done when the item has an id and its intent committed.
 
 3. **Carry to the proposal stop.** On the proposal branch:
-   - **Design**: call `factory-design` with the intent, naming the spec file `.factory/specs/<id>-<slug>.md`. Its report holds the `high` findings.
+   - **Design**: call `factory-design` with the intent, naming the spec file `.factory/specs/<id>-<slug>.md`.
+   - **Audit**, only when design's report says the change touches something: hand the `auditor` the spec, the code paths and what it touches. Hand its findings back to `factory-design`, which answers each one, once. No second audit.
    - **Plan**: call `factory-plan` once: it writes the plan, or one plan per part with a split.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
    - **Proposal PR**: open it, ready for review. It is a draft only while a question waits for someone other than the user.

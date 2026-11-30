@@ -1,7 +1,7 @@
 ---
 name: factory-design
 argument-hint: "An intent file or a request, and the spec file to write"
-description: "Design station of the factory. Turn an intent or a plain request into a spec: acceptance criteria, approach, build order and frames, checked for security, risk, privacy and the project's rules when the change is sensitive. Writes the spec to the file it is given, or prints it. Use this, instead of writing the spec by hand, whenever the user asks to design, spec or scope something (\"spec this\", \"design it\"); factory-run calls it. Not for filing the request (factory-intake) or planning the code (factory-plan)."
+description: "Design station of the factory. Turn an intent or a plain request into a spec: acceptance criteria, approach, build order and frames, and answer the findings that the security, risk, privacy and rule checks raise on it. Writes the spec to the file it is given, or prints it. Use this, instead of writing the spec by hand, whenever the user asks to design, spec or scope something (\"spec this\", \"design it\"); factory-run calls it. Not for filing the request (factory-intake) or planning the code (factory-plan)."
 metadata:
   author: Anas Sahel
   version: 1.1.0 # x-release-please-version
@@ -16,7 +16,7 @@ You are given:
 - the **intent**: a file (`.factory/intent/<id>-<slug>.md`) or the request itself;
 - optionally a **file** to write the spec to. With none, print the spec and write nothing.
 
-Other skills help, each started in a fresh subagent: `factory-frames` draws the frames, and four checks (`factory-security`, `factory-risk`, `factory-privacy`, `factory-rule-check`) raise **findings**. A check reads only and never writes the fix.
+You never check your own spec. The checks (`factory-security`, `factory-risk`, `factory-privacy`, `factory-rule-check`) are run on it by someone else: the `auditor` agent, which factory-run starts. On your own, start it yourself with the spec and what your report says it touches (with no `auditor` installed, a plain subagent told to use those checks). Their **findings** come back to you to answer: see Findings.
 
 ## Steps
 
@@ -38,44 +38,35 @@ Other skills help, each started in a fresh subagent: `factory-frames` draws the 
 
 3. **Frames**, only when the change adds or alters a screen:
    - **A link to frames** came with the intent: put it in the spec, one line per screen state saying which criteria it shows.
-   - **Otherwise** hand `factory-frames` the criteria, the approach and the paths of the existing screens. With a spec file, it writes its mockup beside it, as `<spec file without .md>/frames.html`. With none, it returns text frames.
+   - **Otherwise** use the `factory-frames` skill, with the criteria, the approach and the paths of the existing screens. With a spec file, the mockup goes beside it, as `<spec file without .md>/frames.html`. With none, text frames only.
 
    Done when each screen state a criterion names has a frame, or there is no screen.
 
-4. **Check**, only what the change touches. In parallel, hand each check the draft and the code paths:
+4. **Split**, only when the spec has more than 8 criteria. Cut it into 2 to 4 parts that each work for users on their own. For each part, in build order (safest first): a title, one sentence, its criteria by ID, and the parts it comes after. Reword a criterion that spans parts so each part tests its share alone, marked `(reworded)`.
 
-   | The change touches | Check |
-   |---|---|
-   | sign-in, permissions, money, or input from outside (a form, a file, a network call) | `factory-security` and `factory-risk` |
-   | personal data | `factory-privacy` |
-   | what a repo rule is about (a screen for an accessibility rule, wording for a brand rule) | `factory-rule-check`, once per rule that applies, with the rule |
+   Done when every criterion has a part, or there is no split.
 
-   Nothing touched: no check, and the report says so. Number the findings F1, F2…, each with the check it came from. Findings describing the same harm are one, at the highest level.
+5. **Write** the spec with [templates.md](templates.md), to the given file, or print it.
 
-   Done when every check called has answered, or none was needed.
+   Done when the spec is written or printed.
 
-5. **Answer** each finding, once, with:
-   - a **constraint** C1, C2…: the safe behaviour the code must keep, where it lives, and the test that checks it through a public entry point. Fold what it changes into step 2.
-   - or a **question** Q1…, when only a person can settle it (a retention period, a legal basis, a trade-off with the intent): its owner (named by the rule or `AGENTS.md`, else the user) and your recommended answer, which the spec applies.
+## Findings
 
-   Done when every finding has a constraint or a question.
+Given findings on a spec you wrote (from the `auditor`, or from the checks), answer each one, once, then write the spec again:
+- a **constraint** C1, C2…: the safe behaviour the code must keep, where it lives, and the test that checks it through a public entry point. Fold what it changes into the criteria and the structure.
+- or a **question** Q1…, when only a person can settle it (a retention period, a legal basis, a trade-off with the intent): its owner (named by the rule or `AGENTS.md`, else the user) and your recommended answer, which the spec applies.
+- **Split** also when a part with no `high` finding could ship without waiting for the part that has one: each part lists its findings by ID.
+- **Public repo** (`AGENTS.md`, `CLAUDE.md` or the remote says so): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings stay in the report only.
 
-6. **Split**, only when the spec has more than 8 criteria, or when a part with no `high` finding could ship without waiting for the part that has one. Cut it into 2 to 4 parts that each work for users on their own. For each part, in build order (safest first): a title, one sentence, its criteria and findings by ID, and the parts it comes after. Reword a criterion that spans parts so each part tests its share alone, marked `(reworded)`.
-
-   Done when every criterion and finding has a part, or there is no split.
-
-7. **Write** the spec with [templates.md](templates.md), to the given file, or print it.
-
-   **Public repo** (`AGENTS.md`, `CLAUDE.md` or the remote says so): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings go in the report only.
-
-   Done when the spec is written or printed, and names no finding without a constraint or a question.
+Done when every finding has a constraint or a question, and the spec names no finding without one.
 
 To revise after a review comment or an answer, go back to the step it touches, change the spec, and say in the report what changed.
 
 ## Report
 
 - the spec file (or the printed spec) and the frames;
-- the **`high` findings**, which factory-run lists under its proposal's High risks (on a public repo, here only);
+- once findings were answered, the **`high` findings** and how each is answered, which factory-run lists under its proposal's High risks (on a public repo, here only);
 - the **questions**: owner and recommended answer;
-- the assumptions, and whether a check ran;
+- **Touches**, so the caller knows which checks the spec needs: sign-in, permissions, money or input from outside; personal data; each project rule the change is about; or "nothing to check";
+- the assumptions;
 - the split, when proposed.
