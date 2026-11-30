@@ -11,14 +11,14 @@ Turn a **request** into merged code. The user is only asked to merge a pull requ
 
 factory-run is the only skill that touches the tracker, the code host and the user. The **stations** only do work: each reads the files it is pointed at, writes its files on the branch you name, and hands back a **report**. They open no pull request, set no state and wait at no gate.
 
-| Station | Skills | Work | Outputs |
-|---|---|---|---|
-| Map | `factory-map`, run by a subagent | scan the code and describe each feature that exists, and where | `.factory/features/<feature>.md`, one file per feature |
-| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md` |
-| Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames |
-| Plan | `factory-plan` | write the plan: files, order, tests, risks; with a split, one plan per part | `.factory/specs/<id>-<slug>/plan.md` |
-| Build | `factory-build` | write the code and tests, checked by a verifier | code, tests |
-| Learn | `factory-learn`, run by a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` |
+| Station | Skill | Work | Outputs | Hands back |
+|---|---|---|---|---|
+| Map | `factory-map`, in a subagent | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
+| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md` | title, kind, priority, open questions |
+| Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
+| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`, one per part with a split | whether the tech lead must accept |
+| Build | `factory-build` | write the code and tests, checked by a verifier | code, tests | verifier verdict, departures, test and lint output |
+| Learn | `factory-learn`, in a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
 Every document the factory produces lives in `.factory/`. Only the code lives outside it.
 
@@ -31,9 +31,9 @@ Ask nothing while carrying: take every recommended answer and keep it as an **as
 | Before the build | the **proposal**: everything that isn't code (intent, spec, frames, every plan) | `proposal/<id>-<slug>` | the go to build |
 | Review | the **code**, with its map update | `<id>-<slug>` | shipped |
 
-A **split** item has one proposal, holding the spec and one plan per part, then one code pull request per part.
+A **split** is a spec that design cut into parts, each shipping on its own. It has one proposal, holding the spec and one plan per part, then one code pull request per part.
 
-**States** say where the item stands. Set each when the item reaches it.
+**States** say where the item stands. Set each when the item reaches it, and post or update the comments [templates.md](templates.md) lists.
 
 | State | Means |
 |---|---|
@@ -41,29 +41,7 @@ A **split** item has one proposal, holding the spec and one plan per part, then 
 | `building` | the proposal is merged, the code is being written |
 | `in review` | the code pull request is open |
 | `shipped` | the code is merged |
-| `blocked` | the build can't finish without a decision: the verifier still fails after its retries, or the code must depart from what the proposal accepted. Comment the question, with your recommendation, on the item, and carry on when it is answered |
-
-**Comments** keep the item and its pull requests readable without the conversation ([templates.md](templates.md)):
-
-| Where | When | What |
-|---|---|---|
-| The item | each change of state | one **status comment**, edited in place: the state, the pull request's link, who it waits for |
-| The item | `blocked` | a new comment: the question and your recommendation |
-| A pull request | a review comment was handled | a reply on its thread: what changed, or why not |
-| A pull request | you pushed after a review | one comment listing what the push changed |
-
-## The report
-
-Each station hands back the same few things. Use them to open the stop.
-
-| From | Report |
-|---|---|
-| map | feature files written or changed |
-| intake | intent file, kind, priority, open questions |
-| design | spec file, `high` findings, questions (owner, recommendation), assumptions, split |
-| plan | plan files, whether the tech lead must accept |
-| build | verifier verdict, departures, test and lint output |
-| learn | lesson files changed, new factory lessons, proposed rules |
+| `blocked` | the build can't finish without a decision: the verifier still fails after its retries, or the code must depart from what the proposal accepted |
 
 ## Steps
 
@@ -80,11 +58,12 @@ Each station hands back the same few things. Use them to open the stop.
    Done when the board is shown or the item is known.
 
 2. **Intake.**
-   - **Map**: reuse `.factory/features/`. Call `factory-map` in a subagent only when the map is missing (a full scan), or when code merged outside the factory since the map's last update (those files only). Its files travel in the proposal.
+   - **Map**: reuse `.factory/features/`. When it is missing, call `factory-map` for a full scan and open its own pull request, `factory/map`: once per project. When code merged outside the factory since the map's last update, call it on those files only; its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
-   - **Item**: create it in the tracker to get its id.
-   - **Intent**: call `factory-intake` to write the intent on the proposal branch.
+   - **Intent**: call `factory-intake`. It brainstorms with the user and hands back the intent as a draft.
+   - **Item**: create it in the tracker, with the kind and priority from the report, to get its id.
+   - **Branch**: create the proposal branch and commit the intent on it.
 
    Done when the item has an id and its intent committed.
 
@@ -93,14 +72,14 @@ Each station hands back the same few things. Use them to open the stop.
    - **Plan**: call `factory-plan` for the plan; with a split, for each part's plan.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
    - **Proposal PR**: open it, ready for review. It is a draft only while it waits for someone other than the user: a question's owner, or the tech lead when the plan needs their yes.
-   - **State**: set `proposed`, and post the status comment.
+   - **State**: set `proposed`.
 
    Done when the proposal is open and merges cleanly.
 
 4. **After a stop.** Read the pull request:
-   - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
-   - **proposal merged**: that merge is the go. Set `building` and call `factory-build` on a new code branch. Once its verifier passes, call `factory-map` in a subagent on the files the branch changed, commit its files on the branch, and open the code pull request, ready for review. Set `in review`. With a split, do this for each part in build order.
-   - **code merged**: set `shipped`. Close the issue if the merge didn't.
+   - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment. Mark a draft ready once nobody else is waited for.
+   - **proposal merged**: that merge is the go. With a split, create one item per part, linked to the parent, and do the rest for each part in build order. Set `building` and call `factory-build` on a new code branch. Once its verifier passes, call `factory-map` on the files the branch changed, commit its files on the branch, and open the code pull request, ready for review. Set `in review`.
+   - **code merged**: set `shipped`. Close the issue if the merge didn't; a split parent closes with its last part.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Say so.
 
@@ -108,10 +87,8 @@ Each station hands back the same few things. Use them to open the stop.
 
 ## After every stop
 
-Two chores, each time a stop is read or a pull request merges:
-
-- **Keep every stop mergeable.** Check every open stop against the code host's own verdict, before replying about any item. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side, then `factory-map` runs again on the branch's changes. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
-- **Learn.** Call `factory-learn` in a subagent with the stop's pull request, the verifier's report and the plan's departures. Commit the files it writes in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
+- **Keep every stop mergeable.** Each time a pull request merges, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side, then `factory-map` runs again on the branch's changes. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
+- **Learn**, only when the stop corrected something: a review comment, a verifier failure, a departure from the plan, a `blocked` question. Call `factory-learn` with the pull request, the verifier's report and the departures. Commit its files in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
 
 When you call a station, pass it its own lessons file (`.factory/lessons/<station>.md`) and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
 
