@@ -20,7 +20,7 @@ Turn what a **stop** corrected into **lessons**: one line each, worded as what t
    Done when each correction is kept or dropped, with a reason for each drop.
 
 3. **Sort** each lesson into one file:
-   - a **project** lesson, about this codebase, goes in the file of the station whose output had to change (the intent: `intake`; the spec: `design`; the plan: `plan`; the code or tests: `build`; a check the review should have failed: `verify`): `.factory/lessons/<station>.md`. Two outputs changed: both files.
+   - a **project** lesson, about this codebase, goes in the file of the station whose output had to change (the intent: `intake`; the spec: `design`; the plan: `plan`; the code or tests: `build`; a check `factory-verify` should have failed: `verify`): `.factory/lessons/<station>.md`. Two outputs changed: both files.
    - a **factory** lesson, about how the factory itself works (a question that didn't need asking, a stop that added nothing), goes in `.factory/lessons/factory.md`.
 
    Done when each lesson has its file.
