@@ -33,7 +33,7 @@ Merge = go to build · close = reject · review comments = changes.
 
 ## High risks
 
-<each `high` finding of the spec and how it is answered (on a public repo, drop these), then each `high` risk of the plan and how it is kept safe; or "None.">
+<each `high` finding from design's report and how it is answered (on a public repo, drop these), then each `high` risk of the plan and how it is kept safe; or "None.">
 
 ## Assumptions
 
@@ -55,7 +55,7 @@ Closes <issue>. Spec: <link> · Plan: <link>
 <build, test and lint commands with their summary lines>
 ```
 
-**Verifier** <pass | fail> · **Departures from the plan** <lines, or "None."> · **Not covered by tests** <what, or "Nothing.">
+**Verify** <pass | fail> · **Departures from the plan** <lines, or "None."> · **Not covered by tests** <what, or "Nothing.">
 
 **Merge danger** <one-way or two-way door, and what breaks if it is wrong>
 
