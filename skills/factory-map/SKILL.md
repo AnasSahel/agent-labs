@@ -1,13 +1,13 @@
 ---
 name: factory-map
 argument-hint: "Nothing for a full scan, or the files a change touched"
-description: "Map station of the factory. Scans the code and keeps `.factory/features/`, an index with one short file per feature: what it does, its files, its tests, and the commit it was read at. Use this, instead of listing the features by hand or searching the code yourself, whenever the user asks what the product already does or where a feature lives, or when factory-run needs to know whether a request is already built. Full scan when the map is missing; otherwise only the entries a change touched."
+description: "Map station of the factory. Scans the code and keeps `.factory/features/`, an index with one short file per feature: what it does, its files and its tests. Use this, instead of listing the features by hand or searching the code yourself, whenever the user asks what the product already does or where a feature lives, or when factory-run needs to know whether a request is already built. Full scan when the map is missing; otherwise only the entries a change touched."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
 ---
 
-Keep a **map** of the features that exist and where they live, so the factory can tell whether a request is already built without reading the whole code. Write files only: no pull request, no state, no question. factory-run commits them.
+Keep a **map** of the features that exist and where they live, so the factory can tell whether a request is already built without reading the whole code. Write files only: no pull request, no state, no question, no commit id stored. factory-run commits them, and a commit on the folder is what dates the map.
 
 The map is the folder `.factory/features/`, **one file per feature**. A change that touches one feature edits one file, so pull requests that work in parallel rarely touch the same file. The folder listing is the index: there is no index file to conflict on.
 
@@ -29,13 +29,9 @@ The map is the folder `.factory/features/`, **one file per feature**. A change t
 
 4. **Write** one entry per feature with the template: `.factory/features/<slug>.md`, the slug from the feature's name (lowercase, dashes, at most 5 words). Never rename a slug that exists.
    - **Full scan**: write every entry.
-   - **Update**: edit only the entries whose files changed. A new file joins the closest entry, or starts one. A deleted file leaves its entry; an entry left with no files is deleted. Leave every other entry untouched, `Checked at` included.
+   - **Update**: edit only the entries whose files changed. A new file joins the closest entry, or starts one. A deleted file leaves its entry; an entry left with no files is deleted. Leave every other entry untouched.
 
    Done when each entry in scope matches the code.
-
-5. **Stamp.** Set `Checked at` on each entry you wrote to the short commit of the code you read (`git rev-parse --short HEAD`), not to a later one. Commit nothing.
-
-   Done when each written entry carries its commit.
 
 Report: the entries created, changed and deleted, one line each.
 
@@ -51,6 +47,5 @@ Two branches that changed the same entry conflict on that one file. Do not merge
 
 - **Files**: <path, path…>
 - **Tests**: <path, path… or "none">
-- **Checked at**: <short commit>
 
 </entry-template>
