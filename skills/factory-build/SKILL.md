@@ -46,7 +46,7 @@ Each run starts from the issue's state:
 
 A state before `designed`, or no plan file: say where it stands and stop, e.g. "42 has no plan: run factory-plan first".
 
-**A part** (an issue linked to a `split` parent, from factory-design) has no spec file of its own: its spec is the parent's `.factory/specs/<parent id>-<slug>.md`, narrowed to the criteria, constraints and findings its row of the Proposed split lists. The branch and the pull request are the part's own, and so is its plan (`.factory/specs/<part id>-<slug>/plan.md`). Build a part only once every part it comes after is `built`; otherwise say which one waits and stop.
+**A part** (an issue linked to a `split` parent, from factory-design) has no spec file of its own: its spec is the parent's `.factory/specs/<parent id>-<slug>.md`, narrowed to the criteria, constraints and findings its row of the Proposed split lists. The branch and the pull request are the part's own. Its plan is `.factory/specs/<parent id>-<slug>/plan-<n>.md`, <n> being its row number in the Proposed split. Build a part only once every part it comes after is `built`; otherwise say which one waits and stop.
 
 ## Steps
 

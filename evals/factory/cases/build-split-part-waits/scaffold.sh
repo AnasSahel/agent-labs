@@ -34,8 +34,8 @@ status: designed
 $problem
 MD
 done
-mkdir -p .factory/specs/004-list-can-be-limited
-printf -- '---\nspec: .factory/specs/001-list-newest-first.md\npart: 004\n---\n\n# Plan · The list can be limited\n\n## Steps\n\n| Step | Files | Change |\n|---|---|---|\n| AC2 · limit | src/cli.js | add --limit |\n' > .factory/specs/004-list-can-be-limited/plan.md
+mkdir -p .factory/specs/001-list-newest-first
+printf -- '---\nspec: .factory/specs/001-list-newest-first.md\npart: 2\n---\n\n# Plan · The list can be limited\n\n## Steps\n\n| Step | Files | Change |\n|---|---|---|\n| AC2 · limit | src/cli.js | add --limit |\n' > .factory/specs/001-list-newest-first/plan-2.md
 git init -q -b main .
 git config user.name eval && git config user.email eval@example.com
 git add -A && git commit -qm "notes app"

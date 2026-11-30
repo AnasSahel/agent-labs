@@ -6,7 +6,7 @@ Fill the template as it is: keep its headings, their order and its front matter 
 
 ---
 spec: .factory/specs/<id>-<slug>.md
-part: <part id, or drop the line when the item isn't split>
+part: <n, the row number in the Proposed split; drop the line when the item isn't split>
 ---
 
 # Plan · <title>
