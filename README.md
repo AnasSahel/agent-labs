@@ -8,7 +8,12 @@ Skills and agents for Claude Code.
 - [factory-run](skills/factory-run/SKILL.md): the factory's driver. Give it a request and it carries it through the stations below, and you only merge two pull requests: the proposal (intent, spec, plans: everything that isn't code), then the code. Between the two it takes its own recommended answers and lists them as assumptions for you to correct. With no request, it shows the board (where each item stands, what waits for whom) and moves on whatever you've merged. It is the only skill that touches the tracker and the code host; each station also works on its own. Everything the factory writes lives in `.factory/`.
 - [factory-map](skills/factory-map/SKILL.md): Map station. Keep `.factory/features/`, one short file per feature that says what it does and where its code and tests are, so a request that is already built is noticed before anything is written.
 - [factory-intake](skills/factory-intake/SKILL.md): Intake station. Brainstorm a bug, idea or request in short rounds of questions with recommended answers, then write the intent: the problem in your words, never the solution, with a trace of every answer. Adapted from [obra's superpowers brainstorming](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) and [Matt Pocock's grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md).
-- [factory-design](skills/factory-design/SKILL.md): Design station. Turn an intent into a spec, what to build and how: criteria, approach, build order and frames, reviewed while it's written by specialized agents (security by OWASP, risk by EBIOS RM and ISO 27005, privacy by GDPR, and each of your rules) for what the change touches. Writes the spec only. Follows the Design phase of [Anthropic's AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
+- [factory-design](skills/factory-design/SKILL.md): Design station. Turn an intent into a spec, what to build and how: criteria, approach, build order and frames, checked while it's written by the five skills below for what the change touches. Writes the spec only. Follows the Design phase of [Anthropic's AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
+- [factory-frames](skills/factory-frames/SKILL.md): draw what users will see for a spec: a text wireframe per screen state, and a static HTML mockup built from the project's own styles.
+- [factory-security](skills/factory-security/SKILL.md): find the security risks of a spec or a change against the OWASP Top 10. Findings with a level, never the fix.
+- [factory-risk](skills/factory-risk/SKILL.md): a light risk analysis of a spec or a change by EBIOS RM scenarios and ISO 27005: who could cause which harm, how severe, how likely.
+- [factory-privacy](skills/factory-privacy/SKILL.md): find the personal-data risks of a spec or a change against the GDPR: legal basis, minimization, retention, rights, transfers, exposure.
+- [factory-rules](skills/factory-rules/SKILL.md): check a spec or a change against one of your own rules (brand, accessibility, compliance…), quoting the rule where it is broken.
 - [factory-plan](skills/factory-plan/SKILL.md): Plan station. Turn a designed spec into `plan.md`: the files that change (starting from the feature map), the order, the test that proves each criterion, and the risks, with one plan per part when the spec is split. Writes the file only: no code, no pull request, no questions.
 - [factory-build](skills/factory-build/SKILL.md): Build station. Turn an accepted plan into code and tests, one commit per plan step, done when build, tests and lint pass. Hands back a report; opens no pull request. Follows the Build phase of [Anthropic's AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook).
 - [factory-verify](skills/factory-verify/SKILL.md): Verify station. Check a finished change in a fresh context, the way a user would see it: run the build and tests, start the app, try each criterion and the features around it, and report pass or fail per check. Fixes nothing.
@@ -35,15 +40,10 @@ Skills and agents for Claude Code.
 - [cyber-scout](skills/watch/cyber-scout/SKILL.md): find fresh, real cyber incidents for a given period and return a sourced shortlist: every claim with its URL and who says it (victim, authority, press, attacker), and what was dropped and why. Generic: reads and writes no files, keeps no state. First step of the Watch line; fact-check, write-up and tagging come after.
 - [incident-fact-check](skills/watch/incident-fact-check/SKILL.md): check a cyber incident before it is written: open every cited source, confirm it really says the claim, grade each claim (verified, unverified, contradicted, not found at source), keep attacker claims labelled "(unverified)", and decide pass, hold or reject. Never fills a gap; what is missing stays "not public yet".
 
-## Agents
-
-[agents/](agents) holds the agents skills hand work to, such as the security and privacy reviewers. A skill lists the ones it needs in its front matter (`metadata.agents`) and carries a copy in its own `agents/` folder, so it stays standalone when installed alone.
+## Checks
 
 - `scripts/check-skills` fails when a `SKILL.md`'s front matter isn't valid YAML (quote a description that holds `: `), its name isn't its folder's, or its description is over 1024 characters. CI runs it.
 - The factory skills' evals are in [evals/factory](evals/factory): `evals/factory/run.sh`.
-- Edit an agent in `agents/` only, then run `scripts/sync-agents` and commit the copies with it, scoped by each skill that carries it (`fix(factory-design): …`): that's what bumps the skill's version.
-- CI (`agents.yml`) fails when a copy is missing, stale or no longer listed.
-- The files also work as Claude Code agents: copy them to `~/.claude/agents/`.
 
 ## Frameworks
 

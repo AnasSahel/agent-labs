@@ -1,6 +1,6 @@
 name: agents
 
-# Each skill carries copies of the agents and frameworks it lists; agents/ and frameworks/ are the source.
+# Each skill carries copies of the frameworks it lists; frameworks/ is the source.
 # Also fails when a framework mapping cites an ISO 27001 ref that does not exist.
 # Fails when a copy is missing, stale or no longer listed.
 # Also fails when a SKILL.md's front matter isn't valid YAML.

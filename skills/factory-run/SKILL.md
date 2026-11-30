@@ -15,7 +15,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 |---|---|---|---|---|
 | Map | `factory-map`, in a subagent | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
 | Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
-| Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
+| Design | `factory-design` | write the spec, with its frames and its security, risk, privacy and rule checks | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
 | Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | `high` risks, assumptions, map gaps |
 | Build | `factory-build`, in a subagent | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
 | Verify | `factory-verify`, in a subagent | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |

@@ -1,12 +1,11 @@
 ---
 name: factory-design
 argument-hint: "An intent file or a request, and the spec file to write"
-description: "Design station of the factory. Turn an intent or a plain request into a spec: acceptance criteria, approach, build order and frames, reviewed by specialist agents when the change is sensitive. Writes the spec to the file it is given, or prints it. Use this, instead of writing the spec by hand, whenever the user asks to design, spec or scope something (\"spec this\", \"design it\"); factory-run calls it. Not for filing the request (factory-intake) or planning the code (factory-plan)."
+description: "Design station of the factory. Turn an intent or a plain request into a spec: acceptance criteria, approach, build order and frames, checked for security, risk, privacy and the project's rules when the change is sensitive. Writes the spec to the file it is given, or prints it. Use this, instead of writing the spec by hand, whenever the user asks to design, spec or scope something (\"spec this\", \"design it\"); factory-run calls it. Not for filing the request (factory-intake) or planning the code (factory-plan)."
 metadata:
   author: Anas Sahel
   version: 1.1.0 # x-release-please-version
   credits: Design phase of Anthropic's AI-native SDLC playbook (https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
-  agents: [ui-designer, security, risk, privacy, rule-reviewer]
 ---
 
 Turn an **intent** into a **spec**: what to build and how, with the project's rules applied while it is written.
@@ -17,7 +16,7 @@ You are given:
 - the **intent**: a file (`.factory/intent/<id>-<slug>.md`) or the request itself;
 - optionally a **file** to write the spec to. With none, print the spec and write nothing.
 
-Agents in this skill's `agents/` folder help: the `ui-designer` draws frames, the reviewers (`security`, `risk`, `privacy`, `rule-reviewer`) raise **findings**. Start each as a fresh subagent with its file as its instructions. A reviewer reads only and never writes the fix.
+Other skills help, each started in a fresh subagent: `factory-frames` draws the frames, and four checks (`factory-security`, `factory-risk`, `factory-privacy`, `factory-rules`) raise **findings**. A check reads only and never writes the fix.
 
 ## Steps
 
@@ -25,7 +24,7 @@ Agents in this skill's `agents/` folder help: the `ui-designer` draws frames, th
    - Read the intent: its problem, success and constraints bind the spec.
    - Read the code it touches, the README and the existing screens. Start from the map (`.factory/features/`) when it exists.
    - Read `.factory/lessons/design.md` when it exists: each line is a rule for this run.
-   - Read the **rules**: every rule `AGENTS.md` or `CLAUDE.md` names, and each file in `.factory/rules/` (`risk-context.md` aside: it is the risk agent's context).
+   - Read the **rules**: every rule `AGENTS.md` or `CLAUDE.md` names, and each file in `.factory/rules/` (`risk-context.md` aside: it is `factory-risk`'s context).
 
    Done when you can name who is affected, which code changes, and every rule.
 
@@ -39,21 +38,21 @@ Agents in this skill's `agents/` folder help: the `ui-designer` draws frames, th
 
 3. **Frames**, only when the change adds or alters a screen:
    - **A link to frames** came with the intent: put it in the spec, one line per screen state saying which criteria it shows.
-   - **Otherwise** hand the `ui-designer` the criteria, the approach and the paths of the existing screens. With a spec file, it writes its mockup beside it, as `<spec file without .md>/frames.html`. With none, it returns text frames.
+   - **Otherwise** hand `factory-frames` the criteria, the approach and the paths of the existing screens. With a spec file, it writes its mockup beside it, as `<spec file without .md>/frames.html`. With none, it returns text frames.
 
    Done when each screen state a criterion names has a frame, or there is no screen.
 
-4. **Review**, only what the change touches. In parallel, hand each reviewer the draft and the code paths:
+4. **Check**, only what the change touches. In parallel, hand each check the draft and the code paths:
 
-   | The change touches | Reviewer |
+   | The change touches | Check |
    |---|---|
-   | sign-in, permissions, money, or input from outside (a form, a file, a network call) | `security`, and `risk` (with `risk-context.md` when it exists) |
-   | personal data | `privacy` |
-   | what a repo rule is about (a screen for an accessibility rule, wording for a brand rule) | `rule-reviewer`, once per rule that applies, with the rule's text |
+   | sign-in, permissions, money, or input from outside (a form, a file, a network call) | `factory-security` and `factory-risk` |
+   | personal data | `factory-privacy` |
+   | what a repo rule is about (a screen for an accessibility rule, wording for a brand rule) | `factory-rules`, once per rule that applies, with the rule |
 
-   Nothing touched: no review, and the report says so. Number the findings F1, F2…, each with its reviewer. Findings describing the same harm are one, at the highest level.
+   Nothing touched: no check, and the report says so. Number the findings F1, F2…, each with the check it came from. Findings describing the same harm are one, at the highest level.
 
-   Done when every reviewer called has answered, or none was needed.
+   Done when every check called has answered, or none was needed.
 
 5. **Answer** each finding, once, with:
    - a **constraint** C1, C2…: the safe behaviour the code must keep, where it lives, and the test that checks it through a public entry point. Fold what it changes into step 2.
@@ -78,5 +77,5 @@ To revise after a review comment or an answer, go back to the step it touches, c
 - the spec file (or the printed spec) and the frames;
 - the **`high` findings**, which factory-run lists under its proposal's High risks (on a public repo, here only);
 - the **questions**: owner and recommended answer;
-- the assumptions, and whether a review ran;
+- the assumptions, and whether a check ran;
 - the split, when proposed.
