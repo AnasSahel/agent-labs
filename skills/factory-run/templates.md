@@ -49,8 +49,6 @@ Closes <issue>. Spec: <link> · Plan: <link>
 
 <the smallest visual that makes the change clear: a table, a screenshot, a before/after>
 
-**Map** <feature files added or changed>
-
 ## Check it
 
 ```

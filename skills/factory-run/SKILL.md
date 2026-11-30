@@ -29,7 +29,7 @@ Ask nothing while carrying: take every recommended answer and keep it as an **as
 | Stop | Pull request | Branch | Merge = |
 |---|---|---|---|
 | Before the build | the **proposal**: everything that isn't code (intent, spec, frames, every plan) | `proposal/<id>-<slug>` | the go to build |
-| Review | the **code**, with its map update | `<id>-<slug>` | shipped |
+| Review | the **code** | `<id>-<slug>` | shipped |
 
 A **split** is a spec that design cut into parts, each shipping on its own. It has one proposal, holding the spec and one plan per part, then one code pull request per part.
 
@@ -58,7 +58,12 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    Done when the board is shown or the item is known.
 
 2. **Intake.**
-   - **Map**: reuse `.factory/features/`. Call `factory-map` only when it is missing (a full scan), or when code merged outside the factory since its last update (those files only). Its files travel in the proposal.
+   - **Map**:
+     - no map: call `factory-map` to build it;
+     - in sync (no code changed on the default branch since the last commit that touched `.factory/features/`): trust it;
+     - not in sync: call `factory-map` on the files that changed since.
+
+     Its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Intent**: call `factory-intake`. It brainstorms with the user and hands back the intent as a draft.
@@ -78,7 +83,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 
 4. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment. Mark a draft ready once nobody else is waited for.
-   - **proposal merged**: that merge is the go. With a split, create one item per part, linked to the parent, and do the rest for each part in build order. Set `building` and call `factory-build` on a new code branch. Once its verifier passes, call `factory-map` on the files the branch changed, commit its files on the branch, and open the code pull request, ready for review. Set `in review`.
+   - **proposal merged**: that merge is the go. With a split, create one item per part, linked to the parent, and do the rest for each part in build order. Set `building` and call `factory-build` on a new code branch. Once its verifier passes, open the code pull request, ready for review. Set `in review`.
    - **code merged**: set `shipped`. Close the issue if the merge didn't; a split parent closes with its last part.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Say so.
@@ -87,7 +92,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 
 ## After every stop
 
-- **Keep every stop mergeable.** Each time a pull request merges, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side, then `factory-map` runs again on the branch's changes. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
+- **Keep every stop mergeable.** Each time a pull request merges, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
 - **Learn**, only when the stop corrected something: a review comment, a verifier failure, a departure from the plan, a `blocked` question. Call `factory-learn` with the pull request, the verifier's report and the departures. Commit its files in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
 
 When you call a station, pass it its own lessons file (`.factory/lessons/<station>.md`) and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
