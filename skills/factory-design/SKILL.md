@@ -49,7 +49,7 @@ Agents in this skill's `agents/` folder help: the `ui-designer` draws frames, th
    |---|---|
    | sign-in, permissions, money, or input from outside (a form, a file, a network call) | `security`, and `risk` (with `risk-context.md` when it exists) |
    | personal data | `privacy` |
-   | a repo rule | `rule-reviewer`, once per rule, with the rule's text |
+   | what a repo rule is about (a screen for an accessibility rule, wording for a brand rule) | `rule-reviewer`, once per rule that applies, with the rule's text |
 
    Nothing touched: no review, and the report says so. Number the findings F1, F2…, each with its reviewer. Findings describing the same harm are one, at the highest level.
 
@@ -61,13 +61,13 @@ Agents in this skill's `agents/` folder help: the `ui-designer` draws frames, th
 
    Done when every finding has a constraint or a question.
 
-6. **Split**, only when a part with no `high` finding could ship without waiting for the part that has one. For each part, in build order (safest first): a title, one sentence, its criteria and findings by ID, and the parts it comes after. Reword a criterion that spans parts so each part tests its share alone, marked `(reworded)`.
+6. **Split**, only when the spec has more than 8 criteria, or when a part with no `high` finding could ship without waiting for the part that has one. Cut it into 2 to 4 parts that each work for users on their own. For each part, in build order (safest first): a title, one sentence, its criteria and findings by ID, and the parts it comes after. Reword a criterion that spans parts so each part tests its share alone, marked `(reworded)`.
 
    Done when every criterion and finding has a part, or there is no split.
 
 7. **Write** the spec with [templates.md](templates.md), to the given file, or print it.
 
-   **Public repo** (or unknown): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings go in the report only.
+   **Public repo** (`AGENTS.md`, `CLAUDE.md` or the remote says so): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings go in the report only.
 
    Done when the spec is written or printed, and names no finding without a constraint or a question.
 

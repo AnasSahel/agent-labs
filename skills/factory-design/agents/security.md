@@ -1,6 +1,6 @@
 ---
 name: security
-description: Reviews a draft spec or design for security risks, by default against the OWASP Top 10, and checks whether the answers to its findings close them. Never writes the fix. Called by the factory-design skill.
+description: Reviews a draft spec or design for security risks, by default against the OWASP Top 10. Never writes the fix. Called by the factory-design skill.
 tools: Read, Grep, Glob
 disallowedTools: Agent
 model: opus
@@ -26,5 +26,3 @@ findings:
 notes:
   - <a product concern you noticed, for the designer>
 </findings-shape>
-
-**Check mode**: when you're handed your findings with their answers, judge each answer alone: a constraint closes the finding when a test can observe it through a public entry point (a page, a route, a command, a file) and it removes the weakness, not one symptom. Return per finding `closed: yes | no` and, when no, why in one line.
