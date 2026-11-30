@@ -1,15 +1,15 @@
 ---
 name: factory-map
 argument-hint: "Nothing for a full scan, or the files a change touched"
-description: "Map station of the factory. Scans the code and keeps `.factory/features/`, an index with one short file per feature: what it does, its files and its tests. Use this, instead of listing the features by hand or searching the code yourself, whenever the user asks what the product already does or where a feature lives, or when factory-run needs to know whether a request is already built. Full scan when the map is missing; otherwise only the entries a change touched."
+description: "Map station of the factory. Scans the code and keeps `.factory/features/`, an index with one short entry per feature: what it does, its code files and its tests. Use this, instead of listing the features by hand or searching the code yourself, whenever the user asks what the product already does or where a feature lives, or when factory-run needs to know whether a request is already built. Full scan when the map is missing; otherwise only the entries a change touched."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
 ---
 
-Keep a **map** of the features that exist and where they live, so the factory can tell whether a request is already built without reading the whole code. Write files only: no pull request, no state, no question, no commit id stored. factory-run commits them, and a commit on the folder is what dates the map.
+Keep a **map** of the features that exist: the folder `.factory/features/`, with one **entry** per feature. An entry is a short file that says what the feature does and points to its code, so the factory can tell whether a request is already built without reading all the code.
 
-The map is the folder `.factory/features/`. It holds one **entry** per feature: a short file that says what the feature does and points to its code. Pull requests that work in parallel rarely touch the same entry. The folder listing is the index: there is no index file to conflict on.
+Write files only: no pull request, no state, no question.
 
 ## Steps
 
@@ -25,27 +25,33 @@ The map is the folder `.factory/features/`. It holds one **entry** per feature: 
 
 3. **Group by feature.** A feature is something a user or another system can do or rely on ("share a note by email"), never a folder or a layer. A code file that serves several features (a router, a schema, a command line entry) is listed in each of their entries.
 
-   Done when every feature has its code files, and no code file that matters is left out.
+   Done when every code file read is in an entry or skipped.
 
 4. **Write** one entry per feature with the template: `.factory/features/<slug>.md`, the slug from the feature's name (lowercase, dashes, at most 5 words). Never rename a slug that exists.
    - **Full scan**: write every entry.
    - **Update**: edit only the entries that list a changed file. A new code file joins the entries it serves, or starts one. A deleted code file leaves its entries; an entry left with no code files is deleted. Leave every other entry untouched.
 
-   Done when each entry in scope matches the code.
+   Done when each entry in scope matches the code, and its list says what a user can do today.
 
 Report: the entries created, changed and deleted, one line each.
-
-## Conflicts
-
-When two branches changed the same entry, take the default branch's version. The next update corrects it if needed.
 
 <entry-template>
 
 # <Feature name>
 
-<What it does for a user, in one sentence.>
+<What it is for, in one sentence.>
 
-- **Files**: <path, path…>
-- **Tests**: <path, path… or "none">
+## What it does
+
+- <one thing a user can do, with the detail that tells it apart: "list notes, oldest first">
+- <at most 5 lines>
+
+## Files
+
+- <path>
+
+## Tests
+
+- <path, or "none">
 
 </entry-template>

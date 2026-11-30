@@ -9,10 +9,21 @@ mkdir -p .factory/features
 cat > .factory/features/add-and-list-notes.md <<MAP
 # Add and list notes
 
-Add a note from the command line and list the notes, oldest first.
+Keep short notes from the command line.
 
-- **Files**: src/cli.js, src/notes.js
-- **Tests**: test/notes.test.js
+## What it does
+
+- add a note
+- list the notes, oldest first
+
+## Files
+
+- src/cli.js
+- src/notes.js
+
+## Tests
+
+- test/notes.test.js
 MAP
 git add -A && git commit -qm "map"
 cat > src/export.js <<'JS'
