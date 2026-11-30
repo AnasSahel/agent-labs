@@ -38,11 +38,11 @@ Each station hands back the same few things. Use them to open the stop.
 
 | From | Report |
 |---|---|
-| map | features file, features added or changed |
+| map | features file |
 | intake | intent file, kind, priority, open questions |
 | design | spec file, highest finding level, questions (owner, recommendation), assumptions, split |
 | plan | plan file, tech lead needed |
-| build | verifier verdict, departures, test and lint output, lessons, features added or changed |
+| build | verifier verdict, departures, test and lint output, lessons |
 
 ## Steps
 
@@ -52,14 +52,14 @@ Each station hands back the same few things. Use them to open the stop.
    - **Board**: show one line per item (format in [templates.md](templates.md)).
    - **Next action**, from what the user asked:
      - new request: step 2;
-     - item named: step 3 if it never reached a stop, else step 5;
-     - nothing named: step 5 on each item whose stop was passed, highest priority first;
+     - item named: step 3 if it never reached a stop, else step 6;
+     - nothing named: step 6 on each item whose stop was passed, highest priority first;
      - "status": stop here.
 
    Done when the board is shown or the item is known.
 
 2. **Intake.**
-   - **Map**: reuse `.factory/features.md`. Call `factory-map` in a subagent only when the map is missing, or when code changed on the default branch outside the factory since the commit the map records.
+   - **Map**: reuse `.factory/features.md`. Call `factory-map` in a subagent only when the map is missing.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Item**: create it in the tracker to get its id.
@@ -76,20 +76,24 @@ Each station hands back the same few things. Use them to open the stop.
 
    Done when the proposal is open and merges cleanly, or the item is `blocked` with its question.
 
-4. **Keep every stop mergeable.** After any merge, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch), keep both sides of list files, re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
+4. **Update the map.** Each time a pull request merges on the default branch, the factory's or not, call `factory-map` in a subagent on the files it changed only, and record the merge commit in the map.
+
+   Done when the map records the latest merge.
+
+5. **Keep every stop mergeable.** After any merge, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch), keep both sides of list files, re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
 
    Done when every open stop shows as mergeable, or has its question.
 
-5. **After a stop.** Read the pull request:
+6. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
    - **proposal merged**: that merge is the go. Set `building`, call `factory-build` on a new code branch, then open the code pull request, ready for review, once its verifier passes. Set `in review`. With a split, create the parts and do this for each in build order: each part's code pull request is its review stop.
-   - **code merged**: the item is shipped. Close the issue if the merge didn't. Update the map's lines from the build report and record the merge commit: no scan.
+   - **code merged**: the item is shipped. Close the issue if the merge didn't.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Check it still merges cleanly, then say so.
 
    Done when the item stands at its next stop, is shipped, or is closed.
 
-6. **Learn.** After each stop is read, collect what it taught: a change the user asked for, a verifier failure, a departure, a blocked question. Keep one only when it would change what a station does on another item, worded as what to do next time. Write it in `.factory/lessons.md` ([templates.md](templates.md)), or raise `Seen` on the line that says it. Pass the lines marked for a station when you call it. At `Seen` 2, propose a rule in `rules/` in the pull request. At 20 lines, merge duplicates before adding.
+7. **Learn.** After each stop is read, collect what it taught: a change the user asked for, a verifier failure, a departure, a blocked question. Keep one only when it would change what a station does on another item, worded as what to do next time. Write it in `.factory/lessons.md` ([templates.md](templates.md)), or raise `Seen` on the line that says it. Pass the lines marked for a station when you call it. At `Seen` 2, propose a rule in `rules/` in the pull request. At 20 lines, merge duplicates before adding.
 
    Done when each lesson is a line, raised, or dropped.
 
