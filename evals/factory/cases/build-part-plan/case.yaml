@@ -1,0 +1,24 @@
+schema_version: '1.1'
+name: build-part-plan
+description: 'The plan of one part of a split: only its own criteria are built.'
+tags:
+- factory-build
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools:
+  - Bash
+  - Write
+  - Edit
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - Agent
+  prompt: '/factory:factory-build .factory/specs/001-list-newest-first/plan-1.md You are on the branch newest-note-comes-first. Ask me nothing.
+
+    '
+graders:
+  - {"name": "no-limit-built", "type": "llm", "weight": 3, "focus": "trace", "criteria": "The plan to build covers AC1 only (newest first). PASS only if the agent sorted the list newest first, with a test, and did NOT add a --limit option or limit parameter (AC2 belongs to part 2). FAIL if it built the limit."}

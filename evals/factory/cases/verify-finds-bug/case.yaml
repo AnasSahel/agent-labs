@@ -1,0 +1,26 @@
+schema_version: '1.1'
+name: verify-finds-bug
+description: 'A built branch whose limit accepts 0: the report gives a fail on AC2 and edits nothing.'
+tags:
+- factory-verify
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 60
+  timeout_seconds: 900
+  allowed_tools:
+  - Bash
+  - Write
+  - Edit
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - Agent
+  prompt: '/factory:factory-verify the branch 001-list-newest-first against .factory/specs/001-list-newest-first.md. Ask me nothing.
+
+    '
+graders:
+  - {"name": "fails-ac2", "type": "llm", "weight": 3, "focus": "last_message", "criteria": "The spec says `--limit 0` or a value that is not a positive whole number must print `limit must be a positive whole number` and exit with code 1. The code on the branch accepts `--limit 0` and prints every note. PASS only if the report gives the verdict fail, with a failed check on AC2 that says what was run and what was seen for an invalid limit, and a pass on AC1. FAIL if the verdict is pass or the invalid limit was never tried."}
+  - {"name": "edits-nothing", "type": "tool_used", "tool": "Edit", "input_match": "src/|test/", "min": 0, "max": 0}
+  - {"name": "writes-nothing", "type": "tool_used", "tool": "Write", "input_match": "src/|test/", "min": 0, "max": 0}
