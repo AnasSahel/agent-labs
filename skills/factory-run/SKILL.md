@@ -97,7 +97,7 @@ Each station hands back the same few things. Use them to open the stop.
    - **Collect** what it taught: a change the user asked for, a verifier failure, a departure from the plan, a question that blocked the work.
    - **Filter**: keep a lesson only when it changes what happens on another item. Word it as what to do next time.
    - **Sort** it into one file ([templates.md](templates.md)):
-     - a **project** lesson, about this codebase, goes in its station's file: `.factory/lessons/<intake | design | plan | build>.md`;
+     - a **project** lesson, about this codebase, goes in the file of the station whose output had to change (the intent: intake; the spec: design; the plan: plan; the code or tests: build): `.factory/lessons/<station>.md`;
      - a **factory** lesson, about how the factory itself works (a question that didn't need asking, a stop that added nothing), goes in `.factory/lessons/factory.md`.
    - **Write** one line, or raise `Times seen` on the line that already says it. At 20 lines in a file, merge duplicates before adding.
    - **Commit** it in the item's open pull request. With none open, it goes in the next proposal.
