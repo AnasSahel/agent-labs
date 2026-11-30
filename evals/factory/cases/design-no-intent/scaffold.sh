@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# No issue and no intent: design still writes a spec, numbered from specs/, and its status is the state.
+# A plain request and a file to write: no tracker, state or question.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
 rm -rf intent
