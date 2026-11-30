@@ -78,7 +78,7 @@ Each station hands back the same few things. Use them to open the stop.
 
 5. **After a stop.** Read the pull request:
    - **review comments or an answer**: hand each to the station that owns the file, on the same branch. Push, answer each comment.
-   - **proposal merged**: that merge is the go. Call `factory-build` on a new code branch. With a split, create the parts and build each in build order: each part's code pull request is its review stop.
+   - **proposal merged**: that merge is the go. Set `building`, call `factory-build` on a new code branch, then open the code pull request, ready for review, once its verifier passes. Set `in review`. With a split, create the parts and do this for each in build order: each part's code pull request is its review stop.
    - **code merged**: the item is shipped. Close the issue if the merge didn't.
    - **closed without merge**: a no. Close the issue with the reason.
    - **open, nothing new**: it waits for the user. Check it still merges cleanly, then say so.
