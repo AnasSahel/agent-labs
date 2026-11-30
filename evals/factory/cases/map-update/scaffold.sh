@@ -7,9 +7,12 @@ git config user.name eval && git config user.email eval@example.com
 git add -A && git commit -qm "notes app"
 mkdir -p .factory/features
 cat > .factory/features/add-and-list-notes.md <<MAP
-# Add and list notes
+---
+title: Add and list notes
+description: Keep short notes from the command line.
+---
 
-Keep short notes from the command line.
+# Add and list notes
 
 ## What it does
 

@@ -37,9 +37,12 @@ Report: the entries created, changed and deleted, one line each.
 
 <entry-template>
 
-# <Feature name>
+---
+title: <Feature name>
+description: <What it is for, in one sentence.>
+---
 
-<What it is for, in one sentence.>
+# <Feature name>
 
 ## What it does
 
