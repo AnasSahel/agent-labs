@@ -1,7 +1,7 @@
 ---
 name: factory-run
 argument-hint: "A request to build, an item id to carry on, \"status\", or nothing for the board"
-description: "Run the factory. Use this, instead of editing the code yourself or calling the stations one by one, whenever the user wants a bug fix, idea or feature built and delivered as a pull request, however small the change looks (\"build it and open a PR\", \"fix this\", \"run the factory on…\"); asks where things stand (\"factory status\", \"what's waiting for me?\"); or carries on after merging a factory pull request. Not for brainstorming alone (factory-brainstorm)."
+description: "Run the factory. Use this, instead of editing the code yourself or calling the stations one by one, whenever the user wants a bug fix, idea or feature built and delivered as a pull request, however small the change looks (\"build it and open a PR\", \"fix this\", \"run the factory on…\"); asks where things stand (\"factory status\", \"what's waiting for me?\"); or carries on after merging a factory pull request."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
@@ -14,14 +14,14 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Station | Skills | Work | Outputs |
 |---|---|---|---|
 | Map | `factory-map`, run by a subagent | scan the code and list the features that exist, and where | `.factory/features.md` |
-| Intake | `factory-intake`, with `factory-brainstorm` when the user is in the conversation | turn the request into an intent | `.factory/intent/<id>-<slug>.md` |
+| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md` |
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames |
 | Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md` |
 | Build | `factory-build` | write the code and tests, checked by a verifier | code, tests |
 
 Every document the factory produces lives in `.factory/`. Only the code lives outside it.
 
-Ask nothing while carrying: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place. The only questions before a stop are factory-brainstorm's, when the user is in the conversation.
+Ask nothing while carrying: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place. The only questions before a stop are the intake's brainstorm, when the user is in the conversation.
 
 ## The two stops
 
