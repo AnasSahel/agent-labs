@@ -1,7 +1,7 @@
 ---
 name: factory-learn
 argument-hint: "The pull request of a stop that was just read"
-description: "Learn station of the factory. Turns what a stop corrected (review comments, a verifier failure, a departure from the plan, a blocked question) into one-line lessons in .factory/lessons/, sorted by station, so the next item avoids the same mistake. Called by factory-run after each stop; use it directly when the user says \"learn from this PR\" or \"add a lesson\"."
+description: "Learn station of the factory. Turns what a stop corrected (review comments, a verifier failure, a departure from the plan, a blocked question) into one-line lessons in .factory/lessons/, sorted by station, so the next item avoids the same mistake. Called by factory-run after a stop that corrected something; use it directly when the user says \"learn from this PR\" or \"add a lesson\"."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version

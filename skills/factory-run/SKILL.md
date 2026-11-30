@@ -14,9 +14,9 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Station | Skill | Work | Outputs | Hands back |
 |---|---|---|---|---|
 | Map | `factory-map`, in a subagent | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
-| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions |
+| Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
-| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`, one per part with a split | `high` risks, assumptions, map gaps |
+| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | `high` risks, assumptions, map gaps |
 | Build | `factory-build` | write the code and tests, checked by a verifier | code, tests | verifier verdict, departures, test and lint output |
 | Learn | `factory-learn`, in a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
@@ -68,7 +68,9 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    - **Duplicate**: compare the request with the open items. On a match, comment the new details on that item and stop.
    - **Intent**: call `factory-intake`, naming the file `.factory/intent/draft.md`. It brainstorms with the user and writes the intent there, uncommitted, with its trace next to it when questions were asked.
    - **Item**: create it in the tracker, with the kind and priority from the report, to get its id.
-   - **Branch**: create the proposal branch, rename the intent, and its trace when there is one, to `<id>-<slug>`, and commit them on it. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
+   - **Branch**: create the proposal branch, rename the intent, and its trace when there is one, to `<id>-<slug>`, and commit them on it with the map's files. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
+
+   - **Other requests** in the report: each is a new request. Name them in the reply, and run step 2 on each only when the user asks.
 
    Done when the item has an id and its intent committed.
 
@@ -95,7 +97,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 - **Keep every stop mergeable.** Each time a pull request merges, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
 - **Learn**, only when the stop corrected something: a review comment, a verifier failure, a departure from the plan, a `blocked` question. Call `factory-learn` with the pull request, the verifier's report and the departures. Commit its files in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
 
-When you call a station, pass it its own lessons file (`.factory/lessons/<station>.md`) and nothing else. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
+Each station reads its own lessons file (`.factory/lessons/<station>.md`) and no other. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
 
 ## Files as the tracker
 
