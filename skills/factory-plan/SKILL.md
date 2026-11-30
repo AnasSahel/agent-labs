@@ -4,7 +4,7 @@ argument-hint: "A spec path or an item id, and the branch to write on"
 description: "Plan station of the factory. Turn a designed spec into a plan: the steps of the work in order with the files each one changes, the test that proves each criterion and the risks (one plan per part when the spec is split), written to .factory/specs/<id>-<slug>/plan.md (plan-<n>.md per part) without touching the code. Starts from the feature map instead of reading the code from scratch. Use this, instead of writing the plan by hand, whenever the user asks how to build a spec or an issue that is already designed, or asks for its plan or implementation plan (\"plan it\", \"how would we build this\"); factory-run calls it. Not for filing a request (factory-intake) or writing the code (factory-build)."
 metadata:
   author: Anas Sahel
-  version: 1.0.0 # x-release-please-version
+  version: 1.2.0 # x-release-please-version
   credits: Build phase of Anthropic's AI-native SDLC playbook (https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
 ---
 
