@@ -41,13 +41,17 @@ Each station hands back the same few things. Use them to open the stop.
 
 ## Steps
 
-1. **Read the board.** Find the tracker and the code host (named in the request, then `AGENTS.md`, `CLAUDE.md` or the README, then a `.factory/intent/` folder as files). List the open items with their state and the open factory pull requests. Then:
-   - new request: step 2;
-   - item named: step 3 if it never reached a stop, else step 5;
-   - nothing named: show the board, then run step 5 on each item whose stop was passed, highest priority first;
-   - "status": show the board and stop.
+1. **Read the board.**
+   - **Tracker**: find the list of items (the request names it, then `AGENTS.md`, `CLAUDE.md` or the README; GitHub Issues, Linear, Plane, Jira, or `.factory/intent/` files) and read each item's state.
+   - **Open PRs**: find the factory pull requests waiting for the user.
+   - **Board**: show one line per item (format in [templates.md](templates.md)).
+   - **Next action**, from what the user asked:
+     - new request: step 2;
+     - item named: step 3 if it never reached a stop, else step 5;
+     - nothing named: step 5 on each item whose stop was passed, highest priority first;
+     - "status": stop here.
 
-   Done when the board is shown or the item is known. Board format: [templates.md](templates.md).
+   Done when the board is shown or the item is known.
 
 2. **Intake.** Call `factory-plan` on the default branch's worktree. Check for a duplicate first: a duplicate gets a comment on the existing item, nothing new. Commit the intent on the proposal branch.
 
