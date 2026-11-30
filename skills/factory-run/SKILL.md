@@ -16,7 +16,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Map | `factory-map`, in a subagent | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
 | Intake | `factory-intake` | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md` | title, kind, priority, open questions |
 | Design | `factory-design` | write the spec, reviewed by specialist agents | `.factory/specs/<id>-<slug>.md`, frames | `high` findings, questions (owner, recommendation), assumptions, split |
-| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`, one per part with a split | whether the tech lead must accept |
+| Plan | `factory-plan` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`, one per part with a split | `high` risks, assumptions, map gaps |
 | Build | `factory-build` | write the code and tests, checked by a verifier | code, tests | verifier verdict, departures, test and lint output |
 | Learn | `factory-learn`, in a subagent | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
@@ -74,9 +74,9 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 
 3. **Carry to the proposal stop.** On the proposal branch:
    - **Design**: call `factory-design` for the spec.
-   - **Plan**: call `factory-plan` for the plan; with a split, for each part's plan.
+   - **Plan**: call `factory-plan` once: it writes the plan, or one plan per part with a split.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
-   - **Proposal PR**: open it, ready for review. It is a draft only while it waits for someone other than the user: a question's owner, or the tech lead when the plan needs their yes.
+   - **Proposal PR**: open it, ready for review. It is a draft only while a question waits for someone other than the user.
    - **State**: set `proposed`.
 
    Done when the proposal is open and merges cleanly.

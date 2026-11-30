@@ -6,7 +6,7 @@ Fill a template as it is: keep its headings and their order.
 
 | Item | Kind | Stands at | Waits for | Next |
 |---|---|---|---|---|
-| <id> · <title> | <kind> | <proposed, building, in review, shipped, blocked> | <the user, an owner, the tech lead, nobody> | <the one thing: "merge <link>", "answer Q1 in <link>", "running now"> |
+| <id> · <title> | <kind> | <proposed, building, in review, shipped, blocked> | <the user, an owner, nobody> | <the one thing: "merge <link>", "answer Q1 in <link>", "running now"> |
 
 <n> items wait for you · <n> can move now.
 
@@ -31,9 +31,9 @@ Merge = go to build · close = reject · review comments = changes.
 
 <**Q1 · @owner**: the question, the recommended answer, and "applied: merging accepts it" or "waits for @owner"; or "None.">
 
-## High-risk findings
+## High risks
 
-<each `high` finding and how the spec answers it; or "None."; on a public repo, drop this section>
+<each `high` finding of the spec and how it is answered (on a public repo, drop these), then each `high` risk of the plan and how it is kept safe; or "None.">
 
 ## Assumptions
 
@@ -74,7 +74,7 @@ Closes <issue>. Spec: <link> · Plan: <link>
 
 **Factory** · <proposed | building | in review | shipped | blocked>
 
-<Proposal | Code>: <pull request link> · **Waits for** <the user, @owner, the tech lead, nobody>
+<Proposal | Code>: <pull request link> · **Waits for** <the user, @owner, nobody>
 
 <one line: what the merge approves, or what was shipped>
 
