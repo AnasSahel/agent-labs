@@ -17,9 +17,9 @@ part: <part id, or drop the line when the item isn't split>
 
 In build order. factory-build makes one commit per row.
 
-| Step | Files | Change | Tests |
-|---|---|---|---|
-| AC1 · <name> (C2) | <paths> | <add, change, remove: what> | <test names> |
+| Step | Files | Change |
+|---|---|---|
+| AC1 · <name> (C2) | <paths> | <add, change, remove: what> |
 
 ## Tests
 
