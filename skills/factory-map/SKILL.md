@@ -9,7 +9,7 @@ metadata:
 
 Keep a **map** of the features that exist and where they live, so the factory can tell whether a request is already built without reading the whole code. Write files only: no pull request, no state, no question, no commit id stored. factory-run commits them, and a commit on the folder is what dates the map.
 
-The map is the folder `.factory/features/`, **one file per feature**. A change that touches one feature edits one file, so pull requests that work in parallel rarely touch the same file. The folder listing is the index: there is no index file to conflict on.
+The map is the folder `.factory/features/`. It holds one **entry** per feature: a short file that says what the feature does and points to its code. Pull requests that work in parallel rarely touch the same entry. The folder listing is the index: there is no index file to conflict on.
 
 ## Steps
 
@@ -19,17 +19,17 @@ The map is the folder `.factory/features/`, **one file per feature**. A change t
 
 2. **Read the code.**
    - **Full scan**: read the entry points first (routes, commands, screens, jobs, exports), then follow them. Skip generated code, vendored code, lockfiles and `.factory/`.
-   - **Update**: read the changed files, and the entries that list them.
+   - **Update**: read the changed files, and every entry that lists one of them.
 
-   Done when every file in scope is placed or ignored.
+   Done when every code file in scope is read or skipped.
 
-3. **Group by feature.** A feature is something a user or another system can do or rely on ("share a note by email"), never a folder or a layer. Aim for 5 to 40 features: merge tiny ones, split a feature when its files serve two separate purposes. One file belongs to one feature; shared helpers go with the feature that uses them most.
+3. **Group by feature.** A feature is something a user or another system can do or rely on ("share a note by email"), never a folder or a layer. A code file that serves several features (a router, a schema, a command line entry) is listed in each of their entries.
 
-   Done when every file is in at most one feature.
+   Done when every feature has its code files, and no code file that matters is left out.
 
 4. **Write** one entry per feature with the template: `.factory/features/<slug>.md`, the slug from the feature's name (lowercase, dashes, at most 5 words). Never rename a slug that exists.
    - **Full scan**: write every entry.
-   - **Update**: edit only the entries whose files changed. A new file joins the closest entry, or starts one. A deleted file leaves its entry; an entry left with no files is deleted. Leave every other entry untouched.
+   - **Update**: edit only the entries that list a changed file. A new code file joins the entries it serves, or starts one. A deleted code file leaves its entries; an entry left with no code files is deleted. Leave every other entry untouched.
 
    Done when each entry in scope matches the code.
 
@@ -37,7 +37,7 @@ Report: the entries created, changed and deleted, one line each.
 
 ## Conflicts
 
-Two branches that changed the same entry conflict on that one file. Do not merge it by hand: take the default branch's version, then run an **update** on the files your branch changed. The entry then matches the merged code.
+When two branches changed the same entry, take the default branch's version. The next update corrects it if needed.
 
 <entry-template>
 
