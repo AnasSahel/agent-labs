@@ -59,12 +59,12 @@ Closes <issue>. Spec: <link> · Plan: <link>
 
 <lessons-template>
 
-# Lessons
+# Lessons · <intake | design | plan | build | factory>
 
-What the factory learned on this project. Each station reads the lines marked for them. Delete a line that's wrong.
+One line per lesson. Delete a line that's wrong.
 
-| Lesson | For | From | Seen |
-|---|---|---|---|
-| <what to do next time, one line> | <intake · design · plan · build · all> | <issue ids> | <n> |
+| Lesson | From | Times seen |
+|---|---|---|
+| <what to do next time, one line> | <item ids> | <n> |
 
 </lessons-template>
