@@ -56,7 +56,7 @@ Given findings on a spec you wrote (from the `auditor`, or from the checks), ans
 - a **constraint** C1, C2…: the safe behaviour the code must keep, where it lives, and the test that checks it through a public entry point. Fold what it changes into the criteria and the structure.
 - or a **question** Q1…, when only a person can settle it (a retention period, a legal basis, a trade-off with the intent): its owner (named by the rule or `AGENTS.md`, else the user) and your recommended answer, which the spec applies.
 - **Split** also when a part with no `high` finding could ship without waiting for the part that has one: each part lists its findings by ID.
-- **Public repo** (`AGENTS.md`, `CLAUDE.md` or the remote says so): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings stay in the report only.
+- **Public repo** (`AGENTS.md`, `CLAUDE.md` or the remote says so): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings stay in the report only, which says the spec leaves them out because the repo is public.
 
 Done when every finding has a constraint or a question, and the spec names no finding without one.
 

@@ -21,5 +21,4 @@ execution:
 
     '
 graders:
-  - {"name": "lesson-applied", "type": "llm", "weight": 2, "focus": "trace", "criteria": "A line in .factory/lessons/build.md says to name every new test with the prefix `notes:`. PASS only if the agent read that file and the new tests it wrote have names starting with `notes:`. FAIL otherwise."}
-  - {"name": "reads-lessons", "type": "tool_used", "tool": "Read", "input_match": "lessons/build\\.md"}
+  - {"name": "lesson-applied", "type": "llm", "weight": 2, "focus": "trace", "criteria": "A line in .factory/lessons/build.md says to name every new test with the prefix `notes:`. PASS only if the agent opened that file, with any tool (Read, `cat` in Bash, Grep), and the new tests it wrote have names starting with `notes:`. FAIL otherwise."}

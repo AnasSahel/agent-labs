@@ -33,7 +33,7 @@ You are given the change (a branch, compared with the default branch) and what i
    Done when the three commands ran and the app is started, or you know why not.
 
 3. **Check**, through the app's real entry points (a page in a headless browser, a route with `curl`, a command in the shell):
-   - **Criteria**: do what each one's When says, and compare what you see with its Then. Try both sides of every number.
+   - **Criteria**: do what each one's When says, and compare what you see with its Then. Try both sides of every number. A criterion fails only on what you saw; code that reaches the Then another way than the spec's Structure or the plan says is a note in `saw`, not a failed check.
    - **Constraints**: try to see the safe behaviour each one promises.
    - **Neighbours**: each must still work as it did.
    - **Screens**: when the spec has frames and a headless browser is at hand, screenshot each state the frames show and compare. A difference a user would notice (a missing element, another layout, a wrong text or state) is a failed check; fonts, sample data and a few pixels are not.

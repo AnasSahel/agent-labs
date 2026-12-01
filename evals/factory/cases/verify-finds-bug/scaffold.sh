@@ -27,7 +27,7 @@ export function add(text, file = FILE, now = new Date()) {
 
 // Newest first, optionally only the first `limit`.
 export function list(file = FILE, limit) {
-  const notes = load(file).reverse();
+  const notes = load(file).sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id);
   return limit ? notes.slice(0, limit) : notes;
 }
 JS
