@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run the factory skills' eval suite with `claude plugin eval`.
-# The four skills are wrapped in one throwaway plugin, `factory`, so they call each other as they would installed.
+# The factory skills are wrapped in one throwaway plugin, `factory`, so they call each other as they would installed.
 # Each case's scaffold copies evals/factory/fixture (a tiny notes app, files tracker, no remote) into its sandbox.
 # Extra arguments pass through, e.g. --runs 1 --case 'trigger-*'.
 # On a machine with no sandbox backend the shell grant is refused: ALLOW_TOOLS='Write Edit' runs the trigger cases anyway.
@@ -14,6 +14,8 @@ printf '{ "name": "factory", "description": "Eval wrapper for the factory skills
 for s in "$ROOT"/skills/factory-*/SKILL.md "$ROOT"/skills/factory/factory-*/SKILL.md; do
   [ -f "$s" ] && cp -R "$(dirname "$s")" "$WRAP/skills/"
 done
+# The agents travel with the skills, as they would installed.
+mkdir -p "$WRAP/agents" && cp "$ROOT"/agents/*.md "$WRAP/agents/" && rm -f "$WRAP/agents/README.md"
 cp -R "$HERE/cases" "$HERE/fixture" "$WRAP/evals/"
 # Scaffolds find the fixture through this absolute path.
 find "$WRAP/evals" -name scaffold.sh -exec sed -i.bak "s|@FIXTURE@|$WRAP/evals/fixture|g" {} +

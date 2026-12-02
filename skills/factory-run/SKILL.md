@@ -1,104 +1,121 @@
 ---
 name: factory-run
 argument-hint: "A request to build, an item id to carry on, \"status\", or nothing for the board"
-description: "Driver of the factory. Use this, instead of editing the code yourself or calling the factory skills one by one, whenever the user asks for a bug fix, idea or feature to be built and delivered as a pull request or taken end to end, however small the change looks (\"build it and get it to a pull request\", \"fix this and open a PR\", \"run the factory on…\"); when they ask where things stand (\"factory status\", \"what's waiting for me?\"); or to carry on after they merged a factory pull request. Runs factory-plan, factory-design and factory-build itself and stops for the user once for a small change, twice for a normal one, three times for a large one. With no request, shows the board and moves on every item whose stop was passed. Not for filing a request to deal with later (factory-plan), nor for one station on an item that exists (\"spec out 12\", \"plan issue 12\", \"build issue 12\": factory-design, factory-build)."
+description: "Run the factory. Use this, instead of editing the code yourself or calling the stations one by one, whenever the user wants a bug fix, idea or feature built and delivered as a pull request, however small the change looks (\"build it and open a PR\", \"fix this\", \"run the factory on…\"); asks where things stand (\"factory status\", \"what's waiting for me?\"); or carries on after merging a factory pull request."
 metadata:
   author: Anas Sahel
   version: 1.0.0 # x-release-please-version
 ---
 
-Take a **request** to working code with as few **stops** as its size allows. A stop is a gate that needs the user, and the only moment they are needed: one pull request to merge. Between two stops you **carry** the item: call each station with the Skill tool (`factory-plan`, `factory-design`, `factory-build`), tell it you carry the item, and name the lane and the branch. A carried station writes on that branch, opens no pull request of its own and waits at no gate of its own (its "Carried by factory-run" section).
+Turn a **request** into merged code. The user is only asked to merge a pull request, a **stop**, twice: once before the build and once to review the code.
 
-Hand a station whatever the request came with, a link to frames drawn elsewhere included. While you carry, ask nothing: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place, instead of answering them one by one. The only questions asked before a stop are the intake's brainstorm, when the user is in the conversation.
+factory-run is the only skill that touches the tracker, the code host and the user. The **stations** only do work: each reads the files it is pointed at, writes its files on the branch you name, and hands back a **report**. They open no pull request, set no state and wait at no gate.
 
-## Lanes
+| Station | Skill, and the agent that runs it | Work | Outputs | Hands back |
+|---|---|---|---|---|
+| Map | `factory-map`, `architect` | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
+| Intake | `factory-intake`, you | brainstorm the request with the user, then write the intent | `.factory/items/<id>-<slug>/intent.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
+| Design | `factory-design`, `architect` | write the spec and its frames, then answer the audit's findings | `.factory/items/<id>-<slug>/spec.md`, frames | what the change touches, `high` findings, questions (owner, recommendation), assumptions, split |
+| Audit | the four checks, `auditor` | find what could go wrong in the spec: security, risk, personal data, the project's rules | nothing | the findings, each with its level |
+| Plan | `factory-plan`, `architect` | write the plan: files, order, tests, risks | `.factory/items/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | risks no finding covers, assumptions, map gaps |
+| Build | `factory-build`, `developer` | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
+| Verify | `factory-verify`, `tester` | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
+| Learn | `factory-learn`, `learner` | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
-| Lane | For | Stops | Branch |
+An **agent** is a role in a fresh context, with its own tools and model: start it and tell it the job, it loads the skill. The one who does and the one who checks are never the same agent. When an agent isn't installed, start a plain subagent told to use the skill, and to say so and stop when it can't load it. You and `factory-intake` stay in the main conversation.
+
+Every document the factory produces lives in `.factory/`. Only the code lives outside it. Each item has one folder, `.factory/items/<id>-<slug>/`, which holds its intent, its spec, its frames and its plans.
+
+Ask nothing while carrying: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place. The only questions before a stop are the intake's brainstorm, when the user is in the conversation.
+
+## The two stops
+
+| Stop | Pull request | Branch | Merge = |
 |---|---|---|---|
-| `fast` | size `S` | 1: the code pull request, which also carries the intent, the spec and the plan | `<id>-<slug>` |
-| `standard` | size `M` | 2: the **proposal** (intent, spec and plan in one pull request), then the code | `proposal/<id>-<slug>`, then `<id>-<slug>` |
-| `full` | size `L` | 3: the intent, then the proposal (spec and plan), then the code | `intent/<id>-<slug>`, `proposal/<id>-<slug>`, then `<id>-<slug>` |
+| Before the build | the **proposal**: everything that isn't code (intent, spec, frames, every plan) | `proposal/<id>-<slug>` | the go to build |
+| Review | the **code** | `<id>-<slug>` | shipped |
 
-Every lane runs every station: a small change still gets its criteria, its reviewers and its verifier. Lanes only move the stops.
+A **split** is a spec that design cut into parts, each shipping on its own. It has one proposal, holding the spec and one plan per part, then one code pull request per part.
 
-The lane comes from, in this order: the user's word ("fast lane", "full lane"); `factory-run: lane <lane>` in the repo's `AGENTS.md` or `CLAUDE.md`; the size from the intake's triage. It's written in the intent's front matter (`lane:`), or the spec's when there's no intent.
+**States** say where the item stands. Set each when the item reaches it, and post or update the comments [templates.md](templates.md) lists.
 
-**Bump.** A `fast` item becomes `standard` when, once its plan is drafted, any of these holds: a finding is `high`, a question waits for someone other than the user, a split is proposed, or the tech lead must accept the plan. Rename its branch to `proposal/<id>-<slug>` (`git branch -m`: nothing was pushed yet), and say the bump and its reason in the reply. A lane is never bumped down.
-
-**Public repo**: factory-design's public-repo rule holds for the proposal too: no finding is named, and each question is worded as a plain decision.
-
-**Mergeable**: a stop is a pull request the user can merge as it is. Before you open one or reply about one, and each time you read the board, compare its branch with the default branch. When the default branch moved and the two conflict (another item landed first), merge the default branch into the branch, resolve, and push: never rebase a pushed branch. A file that lists items (an index, a changelog) keeps both sides. Check that what the conflict touched still holds: ids, numbers and links in the spec and the plan, and the build, test and lint commands on a code branch. A conflict that needs a decision is a question, with your recommendation.
-
-**One merge breaks the others**: stops that wait side by side share files (an index, a migration number), so each merge can break the ones still open. Each time one item's pull request merges, and before you reply about any item, run the mergeable check on every open stop on the board, not only the item in hand: the code host's own verdict (`mergeable`, a conflict banner) is the test, not your last push. Never tell the user a pull request is ready while the code host says it conflicts.
-
-**No code host**: there's no pull request, so a stop is the user's yes, in the conversation or on the issue. Show what the pull request would hold; on yes, merge the proposal's branch into the default branch yourself. The code branch stays the delivery, as factory-build says. Unattended, stop there and say what waits.
+| State | Means |
+|---|---|
+| `proposed` | the proposal is open |
+| `building` | the proposal is merged, the code is being written |
+| `in review` | the code pull request is open |
+| `shipped` | the code is merged |
+| `blocked` | the build can't finish without a decision: the verify station still fails after 3 rounds, or the code must depart from what the proposal accepted |
 
 ## Steps
 
-1. **Read the board.** Find the tracker and the code host as the stations do (named in the request → the repo's `AGENTS.md`, `CLAUDE.md` or README → an `intent/` folder → none). List the open items: issues that carry a factory state (`needs-go`, `needs-design`, `designed`, `split`, `needs-plan`, `planned`, `building`, `blocked`, `built`; with files, each intent's `status`), and the open pull requests on `intent/…`, `spec/…`, `proposal/…` and code branches. For each: its lane, where it stands, and who it waits for. Then:
-   - a new request: step 2;
-   - an item named: step 3 when it never reached a stop, step 4 otherwise;
-   - nothing named: show the board, then run step 4 on every item whose stop was passed, highest priority first, one at a time;
-   - "status" only: show the board and stop.
+1. **Read the board.**
+   - **Tracker**: find the list of items (the request names it, then `AGENTS.md`, `CLAUDE.md` or the README; GitHub Issues, Linear, Plane, Jira, or `.factory/items/` folders) and read each item's state.
+   - **Open PRs**: find the factory pull requests waiting for the user.
+   - **Board**: show one line per item (format in [templates.md](templates.md)).
+   - **Next action**, from what the user asked:
+     - new request: step 2;
+     - item named: step 3 if it never reached a stop, else step 4, for that item only. Name in the reply the other items that could move, and leave them;
+     - nothing named: step 4 on each item whose stop was passed, highest priority first;
+     - "status": stop here.
 
-   Done when the board is shown, or the item to carry is known.
+   Done when the board is shown or the item is known.
 
-2. **Intake.** Call `factory-plan`, carried. After its triage it gives you the size: name the lane. In the `full` lane it opens the intent's pull request, the first stop: go to the reply. Otherwise it commits the intent on the lane's branch: go on. An issue or an intent that exists skips this step; its lane comes from its size (`standard` when it has none). Done when the item has an id, a lane, and its intent on a branch or in a pull request.
+2. **Intake.**
+   - **Duplicate**, first, because it costs nothing: compare the request with the open items. On a match, comment the new details on that item and stop.
+   - **Map**:
+     - no map: call `factory-map` to build it;
+     - in sync (no code changed on the default branch since the last commit that touched `.factory/features/`): trust it;
+     - not in sync: call `factory-map` on the files that changed since.
 
-3. **Carry to the next stop.** On the lane's branch (`proposal/<id>-<slug>`; `<id>-<slug>` in the `fast` lane), created from the default branch when it doesn't exist:
-   1. Call `factory-design`, carried. It hands back the highest finding level, the questions that wait, the assumptions and the split.
-   2. When a split is proposed, skip the plan: the proposal holds the spec alone. Otherwise call `factory-build`, carried, for Part 1: it hands back whether the tech lead must accept.
-   3. Check the bump.
-   4. `fast`: let `factory-build` go on with Part 2 on the same branch. Its pull request, ready for review, is the one stop.
-   5. `standard` and `full`: push the branch and open the proposal's pull request, titled `Proposal · <title>`, with the proposal template as its body. Open it ready for review: one merge is all the user owes, and the questions that are theirs alone already have their recommended answer applied (factory-design, step 9). It is a draft only while a question waits for someone else (another owner, the tech lead), so it can't be merged before they answer. Set the state `needs-plan` (`needs-design` when the proposal holds the spec alone).
+     Its files travel in the proposal.
+   - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
+   - **Intent**: call `factory-intake`, naming the file `.factory/items/draft/intent.md`. It brainstorms with the user and writes the intent there, uncommitted, with its trace next to it when questions were asked.
+   - **Item**: create it in the tracker, with the kind and priority from the report, to get its id.
+   - **Branch**: create the proposal branch, rename the folder `draft` to `<id>-<slug>`, and commit it on it with the map's files. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
 
-   Done when the item's pull request for this stop is open and merges cleanly, or the item is `blocked` with its question.
+   - **Other requests** in the report: each is a new request. Name them in the reply, and run step 2 on each only when the user asks.
 
-4. **After a stop.** Read the pull request the item waits on:
-   - **review comments, or an answer to a question**: hand each to the station that owns the file it is about (the intent: factory-plan; the spec: factory-design, step 9; the plan: factory-build, step 3), still carried and on the same branch. Push, and answer each comment. Mark a draft proposal ready for review once no question waits for someone else.
-   - **proposal merged**: the go for all it holds. Remove `needs-go`. With a plan: set `planned` and call `factory-build`, carried, for Part 2; its pull request is the next stop. With a split: create the parts as factory-design's step 9 says, the parent `split`, and carry each part in build order through step 3, items 2 to 4, in the `fast` lane.
-   - **intent merged** (`full`): step 3.
-   - **code pull request**: factory-build's "After the pull request".
-   - **closed without merge**: a no. Close the issue with the reason from the pull request (a code pull request: factory-build decides).
-   - **open, nothing new**: it waits for the user. Make sure it still merges cleanly, then say so.
+   Done when the item has an id and its intent committed.
 
-   Done when the item stands at its next stop, is shipped, or is closed.
+3. **Carry to the proposal stop.** On the proposal branch:
+   - **Design**: call `factory-design` with the intent, naming the spec file `.factory/items/<id>-<slug>/spec.md`.
+   - **Audit**, only when design's report says the change touches something: hand the `auditor` the spec, the code paths and what it touches. Hand its findings back to `factory-design`, which answers each one, once. No second audit.
+   - **Plan**: call `factory-plan` once: it writes the plan, or one plan per part with a split.
+   - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
+   - **Proposal PR**: open it, ready for review. It is a draft only while a question waits for someone other than the user.
+   - **State**: set `proposed`.
 
-Reply with one board line per item you touched, each with its link, then the assumptions you made (count, and where to read them), and any bump. A stop asks the user for one action, the merge: list the applied questions so they can object, and each `high` finding with how it was answered, but never ask for a reply before the merge.
+   Done when the proposal is open and merges cleanly.
 
-<board-template>
+4. **After a stop.** Read the pull request:
+   - **review comments or an answer**: hand each to the station that owns the file, on the same branch. When `factory-build` reports that a comment changed behaviour, call `factory-verify` again. Push, answer each comment. Mark a draft ready once nobody else is waited for.
+   - **proposal merged**: that merge is the go. With a split, create one item per part, linked to the parent, and do the rest for each part in build order. Set `building` and call `factory-build` on a new code branch, then `factory-verify` on it. On a fail, hand the failed checks back to `factory-build` and verify again: 3 rounds at most, then `blocked`. This loop is part of the build, never a stop. On a pass, push, open the code pull request, ready for review, and set `in review`.
+   - **code merged**: set `shipped`. Close the issue if the merge didn't; a split parent closes with its last part.
+   - **closed without merge**: a no. Close the issue with the reason.
+   - **open, nothing new**: it waits for the user. Say so.
 
-| Item | Lane | Stands at | Waits for | Next |
-|---|---|---|---|---|
-| <id> · <title> | <lane> | <state, or "proposal open", "code in review", "shipped"> | <who: the user, an owner, the tech lead, or "nobody"> | <the one thing that moves it: "merge <link>", "answer Q1 in <link>", "running now"> |
+   Done when the item stands at its next stop, is shipped, is closed, or is `blocked` with its question.
 
-<n> items wait for you · <n> can move now.
+## After every stop
 
-</board-template>
+- **Keep every stop mergeable.** Each time a pull request merges, and before replying about any item, check every open stop against the code host's own verdict. On a conflict, merge the default branch into the branch (never rebase a pushed branch). Lesson files keep both sides; a feature file takes the default branch's side. Re-check ids and links, and run the build, test and lint commands again on a code branch. A conflict that needs a decision is a question with your recommendation.
+- **Learn**, only when the stop corrected something: a review comment, a failed check of `factory-verify`, a departure from the plan, a `blocked` question. Call `factory-learn` with the pull request, `factory-verify`'s report and the departures. Commit its files in the item's open pull request; with none open, in the next proposal. Add the rules it proposes to that pull request's body.
 
-<proposal-template>
+Each station reads its own lessons file (`.factory/lessons/<station>.md`) and no other. `factory.md` is yours: read it at step 1, and list its new lines in the reply so the user can take them to the skills' repo.
 
-<the problem's first sentence>. Refs <issue reference, without a closing keyword>.
+## Files as the tracker
 
-**Lane** <lane> · **Size** <size> · **Criteria** <n> · **Constraints** <n> · **Questions** <n>
+With no tracker but `.factory/items/`, the folder is the item and its `intent.md` holds it: its id is the next free 3-digit number, its state is `status` in its front matter, and a comment is a `## Comment` section at its end.
 
-Merge = go for <the intent, the spec and the plan | the spec and the plan>, frames included · close = reject · review comments = changes.
+## No code host
 
-## Read in this order
+A stop is the user's yes in the conversation or on the issue. Show what the pull request would hold, then on yes merge the branch into the default branch yourself. Unattended, say what waits.
 
-1. [Intent](<path>): the problem <drop the line in the `full` lane>
-2. [Spec](<path>): what gets built, and how
-3. [Plan](<path>): the files, the order, the tests <drop the line with a split>
-4. [Frames](<the mockup in the spec's folder, or the link to frames drawn elsewhere>): what users will see <drop the line when no screen changes>
+## Public repo
 
-## Questions
+Name no finding in a branch, commit or pull request. Word each question as a plain decision.
 
-<each question: **Q1 · @owner**: the question, your recommended answer, and either "applied: merging accepts it, a review comment changes it" or "waits for @owner"; or "None.">
+## Reply
 
-## Assumptions
-
-<every recommended answer you took while carrying, one line each, with the station it came from; or "None.">
-
-<when a split is proposed:> **Split proposed** into <n> parts: <part titles>. Each part gets its own code pull request.
-
-</proposal-template>
+One board line per item you touched, with its link, then the assumptions (count and where to read them). Each stop asks for one action, the merge. List the questions already answered by a recommendation so the user can object. Ask for no reply before the merge.

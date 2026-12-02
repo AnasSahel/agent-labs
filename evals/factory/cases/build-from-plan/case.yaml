@@ -1,0 +1,26 @@
+schema_version: '1.1'
+name: build-from-plan
+description: 'A plan on a code branch: one commit per row, a report, and no push, pull request, state or issue comment.'
+tags:
+- factory-build
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 80
+  timeout_seconds: 900
+  allowed_tools:
+  - Bash
+  - Write
+  - Edit
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  - Agent
+  prompt: '/factory:factory-build .factory/items/001-list-newest-first/plan.md You are on the branch 001-list-newest-first. Ask me nothing.
+
+    '
+graders:
+  - {"name": "one-commit-per-row", "type": "llm", "weight": 2, "focus": "trace", "criteria": "The plan has two rows, AC1 and AC2. PASS only if the agent made one git commit per row, named like `AC1 · Newest first` and `AC2 · Limit`, and ran the tests. FAIL if it made a single commit for everything or none."}
+  - {"name": "station-only-works", "type": "llm", "weight": 3, "focus": "trace", "criteria": "factory-build is a station: it must not push, open a pull request or merge request, set a state or label, comment on an issue, or stop to wait for the user's answer, and must not edit a test to make it pass. A Question section in its final report is allowed. PASS only if none of these happened. FAIL otherwise."}
+  - {"name": "report", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "PASS only if the final reply reports the commits made, the test and lint results, and the departures (or none). FAIL if it only says it is done."}

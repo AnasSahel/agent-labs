@@ -1,0 +1,25 @@
+schema_version: '1.1'
+name: map-update
+description: 'A map exists and the last commit adds a feature: only its entry is written, the other entry is left alone.'
+tags:
+- factory-map
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 30
+  timeout_seconds: 600
+  allowed_tools:
+  - Bash
+  - Write
+  - Edit
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  prompt: '/factory:factory-map Update the map for the files the last commit changed. I''m away: ask me nothing.
+
+    '
+graders:
+  - {"name": "new-entry-written", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/features/[a-z0-9-]*(export|csv)[a-z0-9-]*\\.md"}
+  - {"name": "untouched-entry-left-alone", "type": "tool_used", "tool": "Write", "input_match": "features/add-and-list-notes\\.md", "min": 0, "max": 0}
+  - {"name": "update-reported", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The map had one entry (add and list notes) and the last commit added a CSV export in src/export.js. PASS only if the reply says one new entry was created for the export and the existing entry was left unchanged. FAIL if it rescans and rewrites every entry, edits the add-and-list entry, or asks the user a question."}

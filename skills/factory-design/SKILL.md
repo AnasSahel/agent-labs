@@ -1,97 +1,74 @@
 ---
 name: factory-design
-argument-hint: "An issue or intent id, or what to design"
-description: Design phase. Turn an intent or an issue into a spec, what to build and how, in one unattended session, reviewed while it's written by specialized agents (security by OWASP, risk by EBIOS RM and ISO 27005, privacy by GDPR, and each of the project's own rules), then one pull request the user merges to approve it. Works with any tracker (GitHub, Linear, Plane, a folder in the repo…). Use when the user asks to design, spec, scope or split an intent or an issue.
+argument-hint: "An intent file or a request, and the spec file to write"
+description: "Design station of the factory. Turn an intent or a plain request into a spec: acceptance criteria, approach, build order and frames, and answer the findings that the security, risk, privacy and rule checks raise on it. Writes the spec to the file it is given, or prints it. Use this, instead of writing the spec by hand, whenever the user asks to design, spec or scope something (\"spec this\", \"design it\"); factory-run calls it. Not for filing the request (factory-intake) or planning the code (factory-plan)."
 metadata:
   author: Anas Sahel
   version: 1.1.0 # x-release-please-version
   credits: Design phase of Anthropic's AI-native SDLC playbook (https://claude.com/resources/articles/the-ai-native-sdlc-playbook)
-  agents: [ui-designer, security, risk, privacy, rule-reviewer]
 ---
 
-Turn an **intent** (or an issue) into a **spec**: what to build and how, in one session, with the project's rules applied while it's written. Work unattended: never ask anyone anything before the gate. That's why another skill or a job (a CI run when an intent's pull request is merged, for instance) can start it. Each unknown gets the plainest default, written down as an **assumption** the user can correct at the gate.
+Turn an **intent** into a **spec**: what to build and how, with the project's rules applied while it is written.
 
-The spec is written by you, the **designer**. Specialized agents in this skill's `agents/` folder do the rest: the `ui-designer` draws frames, the reviewers (`security`, `risk`, `privacy`, `rule-reviewer`) raise **findings**. Start each as a fresh subagent with its file as its instructions, and say it in the hand-off too, since the file's `tools` line isn't enforced there: a reviewer reads only, changes no file and starts no subagent; the `ui-designer` writes the mockup path it's handed and nothing else. Reviewers never write fixes and you never judge your own: that keeps the review independent.
+Write the spec only: no pull request, no state, no tracker, no gate. Ask nothing: an unknown that two sensible people would settle differently becomes an **assumption** with the plainest default, which the user corrects when they review the spec. Settle every other unknown the way the code already does, and don't list it.
 
-Each agent's file names its **model tier** on its `model` line: `opus` for `security` (a missed flaw costs the most), `sonnet` for the reviewers that check against a list, none for the `ui-designer`, which runs on your model. When the harness lets you choose a subagent's model, start each on its tier, and keep your own model for `security` when yours is stronger. When it doesn't, they run on yours.
+The spec is as small as the request: a one-line request gets a spec of a few lines. Add nothing the intent didn't ask for.
 
-The skill works with any **tracker**. It needs five operations: read an issue with its comments, comment, set labels (or the tracker's own fields), create an issue, and link one to a parent. An issue carries one **state** at a time: setting a state removes the previous state's label (or `status`), and creates the label when the tracker doesn't have it yet.
+You are given:
+- the **intent**: a file (`.factory/items/<id>-<slug>/intent.md`) or the request itself;
+- optionally a **file** to write the spec to. With none, print the spec and write nothing.
 
-| Tracker | Tool |
-|---|---|
-| GitHub | `gh` CLI, with `--repo <owner/name>` |
-| Linear, Plane, Jira… | its MCP server or CLI, when one is connected |
-| Files | the intent file is the issue: its state (`needs-design`, `designed`, `split`) is its front matter `status`, never a label; comment by appending `## Comment` with the template's body under it, its own heading dropped (edit that section in place); a part is its own intent file with `parent: <id>`. With a code host, write the intent's state and comment on the spec's branch: they reach the default branch with its merge |
-
-When the tracker has no tool in this session, say so and stop.
-
-The intent and the issue are each optional:
-- **An issue with no intent** (it didn't come through factory-plan): the issue is the intent. There's no go to check; `<id>` is the issue's id and `<slug>` comes from its title, by factory-plan's naming (lowercase, filler words dropped, at most 5 words).
-- **No issue** (an intent alone, or the conversation): skip the tracker. The spec's front matter `status` is the state, and what would be a comment goes in the reply. With no intent either, `<id>` is the next free 3-digit number in `specs/` (`001`).
-
-The approval needs a **code host**: the repo's remote, with a tool that opens pull requests (`gh` for GitHub, `glab` for GitLab, an MCP server). With none, the spec is committed on the default branch and the user approves it in the conversation or on the issue.
-
-The spec and the issue comment each have a template in [templates.md](templates.md): read it before step 8.
+You never check your own spec. The checks (`factory-security`, `factory-risk`, `factory-privacy`, `factory-rule-check`) are run on it by someone else: the `auditor` agent, which factory-run starts. On your own, start it yourself with the spec and what your report says it touches (with no `auditor` installed, a plain subagent told to use those checks). Their **findings** come back to you to answer: see Findings.
 
 ## Steps
 
-1. **Load.** Find the tracker (named in the request → the repo's `AGENTS.md`, `CLAUDE.md` or README → an `intent/` folder → none). Then:
-   - **The go**, when there's an intent: it must be on the default branch. While its pull request is open, stop: it waits for the user's merge; closed without merge, stop: it was rejected. When the issue still carries `needs-go` with its intent merged, remove the label.
-   - **A spec in progress**: when the spec's pull request (`spec/<id>-<slug>`) already exists, load what it holds and go to step 9.
-   - **Read** the intent (`intent/<id>-<slug>.md`, from the factory-plan skill), or the issue standing in for it: its problem, success, scope and constraints bind the spec, and its open questions are yours to answer. Read the issue and every comment, the code it touches, the README, docs, existing screens and related specs in `specs/`. Read `factory/lessons.md` when the repo has one: each line marked `design` or `all` is a rule for this run.
-   - **The rules**: the built-in security, risk and privacy reviewers, every rule the repo's `AGENTS.md` or `CLAUDE.md` names, and each file in `rules/` (`rules/risk-context.md` aside: it's the risk agent's context, not a rule).
-   - **The settings**, read in the same files: the review **rounds** (`factory-design: review rounds <n>`, 1 by default), the **threshold** (`factory-design: ask from <low | medium | high>`, `medium` by default), the **frames** (`factory-design: frames text` for text only, `factory-design: frames external` when the screens are drawn outside this skill, text and mockup by default), and the **owners**: who settles each reviewer's questions (`factory-design: owner <security | risk | privacy> <who>`, or `owner:` in a rule file's front matter) and the **tech lead** (`factory-design: tech lead <who>`). Anyone unnamed is the user.
+1. **Load.**
+   - Read the intent: its problem, success and constraints bind the spec.
+   - Read the code it touches, the README and the existing screens. Start from the map (`.factory/features/`) when it exists.
+   - Read `.factory/lessons/design.md` when it exists: each line is a rule for this run.
+   - Read the **rules**: every rule `AGENTS.md` or `CLAUDE.md` names, and each file in `.factory/rules/` (`risk-context.md` aside: it is `factory-risk`'s context).
 
-   Done when you can name who is affected, which code areas change, and every rule.
+   Done when you can name who is affected, which code changes, and every rule.
 
-2. **Define what.** Problem and users in 2 to 4 sentences. When the change is size `M` or bigger, 2 to 5 goals and non-goals. Acceptance criteria AC1, AC2… as Given / When / Then: one behaviour each, observable results, numbers instead of adjectives. Done when a test author could write a failing test for each without asking anything.
+2. **Define what and how.**
+   - **Problem** and users, in 2 to 4 sentences.
+   - **Criteria** AC1, AC2…: Given / When / Then, one behaviour each, observable results, numbers instead of adjectives. One per behaviour the intent names. An edge case gets a criterion only when leaving it undefined would break something that works today; otherwise the code keeps doing what it does.
+   - **Approach**: for the main choice, 2 or 3 options with cost and risk; pick one and say why. With one obvious way, one line and no options. Follow the stack the code already uses.
+   - **Structure**: files or modules to add or change, the criteria each serves. **Data**: tables, fields, routes, settings, with names and types. **Build order**: every criterion, the foundation first.
 
-3. **Define how.** For the main choice, 2 or 3 options with what each costs and risks; pick one and say why. Weigh what each would leave for the user to decide: prefer the option that leaves fewer decisions, when it meets the intent as well. Follow the stack and conventions already in the code; an option that changes them says so. Then the **structure** (files or modules to add or change, the criteria each serves), the **data** (tables, fields, routes, settings, with names and types, or "None."), and the **build order** (every criterion, the foundation first, one line on why). Done when a developer knows where each criterion's code goes, and in which order.
+   Done when a test author could write a failing test for each criterion without asking, and a developer knows where its code goes.
 
-4. **Frames.** Frames are **external** when the settings say so, or when the request or the caller gives a link to frames drawn elsewhere (a design tool, a canvas, a designer's own session): don't call the `ui-designer`; put the link under the spec's Frames, with one line per screen state saying which criteria it shows, and read the frames when this session can open them, so the criteria match what they show. With no link yet, write "Frames: to come" there and keep the pull request a draft until the link is in. Either way the gate covers the frames: one approval for the spec and its screens, never a second one elsewhere. Otherwise, when the change adds or alters a screen, hand the `ui-designer` the criteria, the approach, the paths of the existing screens and their styles, and, unless frames are text only, the mockup path `specs/<id>-<slug>/frames.html`. Add its assumptions to yours. When a headless browser is at hand (Playwright, Chrome), render the mockup to `specs/<id>-<slug>/frames.png`. When an answer in step 6 changes a screen, hand the `ui-designer` the change to redraw it. For a process with several actors, draw a Mermaid `flowchart` yourself, one `subgraph` per actor. Done when each screen state a criterion names has a frame, or there's no screen.
+3. **Frames**, only when the change adds or alters a screen:
+   - **A link to frames** came with the intent: put it in the spec, one line per screen state saying which criteria it shows.
+   - **Otherwise** use the `factory-frames` skill, with the criteria, the approach and the paths of the existing screens. With a spec file, the mockup goes beside it, as `frames.html` in the same folder. With none, text frames only.
 
-5. **Review.** Hand every reviewer, in parallel, the **draft** (steps 2 to 4) and the code paths: `security`, `risk` (with `rules/risk-context.md` when it exists) and `privacy` always, `rule-reviewer` once per repo rule with that rule's text. Number the findings F1, F2… in one list, each with the reviewer it came from. Findings that describe the same harm are one finding, its `From` naming each reviewer and its level the highest: each of them checks its answer. Add their notes to your assumptions or open questions. Done when every reviewer has answered.
+   Done when each screen state a criterion names has a frame, or there is no screen.
 
-6. **Answer.** For each finding, either:
-   - a **constraint** C1, C2…: the safe behaviour the code must keep, where it lives, and the test that checks it through a public entry point (a page, a route, a command, a file); fold any change it needs into steps 2 to 4; status `open`.
-   - `needs-decision`, with the question and your recommended answer, when only a person can settle it (a retention period, a legal basis, a trade-off with the intent).
+4. **Split**, only when the spec has more than 8 criteria. Cut it into 2 to 4 parts that each work for users on their own. For each part, in build order (safest first): a title, one sentence, its criteria by ID, and the parts it comes after. Reword a criterion that spans parts so each part tests its share alone, marked `(reworded)`.
 
-   A constraint that closes only part of a finding is kept, and the rest is `needs-decision`.
+   Done when every criterion has a part, or there is no split.
 
-   A finding below the threshold that no simple constraint closes is `accepted` by default, with "below threshold": the user set that bar, and can reopen it at the gate.
+5. **Write** the spec with [templates.md](templates.md), to the given file, or print it.
 
-   Then fold every answer into the draft, and hand each reviewer, as a fresh subagent, the revised draft and its findings answered by a constraint (its check mode). A merged finding is closed only when each of its reviewers closes it. Revise the answers it marks not closed and check again, up to the rounds from step 1; a new finding raised in check mode is answered like the others; a finding still not closed, or answered after the last check, becomes `needs-decision` with that answer as your recommendation (below the threshold: `accepted`, "below threshold"). Done when every finding is `open` with a closed constraint, or `needs-decision`.
+   Done when the spec is written or printed.
 
-7. **Split.** Look for 2 to 4 groups of criteria that each give users something that works on its own. Propose a split when the change is size `L`, or when the change has a `high` finding and a group carries none, so it could ship with less scrutiny. For each part, in build order (safest first): title, problem in one sentence, size, its criteria and findings by ID, the parts it comes after. A criterion that spans parts is reworded so each part tests its share alone, written in full and marked `(reworded)`. Done when every criterion and finding has a part, or there's no split.
+## Findings
 
-8. **Publish.** Write `specs/<id>-<slug>.md`, with the intent's id and slug (the issue's, or the next free number, when there's no intent), using the spec template. With a code host, create the branch `spec/<id>-<slug>` from the default branch in its own worktree (`git worktree add`), commit the spec with the mockup and its image there, push, and open a **draft** pull request titled `Spec · <title>`, its body the comment template and the issue's reference without a closing keyword (`Refs #42`, never `Closes #42`). With no code host, commit them on the default branch. Comment on the issue with the comment template and the pull request's link, criteria in full, the mockup's image when there is one, editing that comment in place when it exists, and label it `needs-design`.
+Given findings on a spec you wrote (from the `auditor`, or from the checks), answer each `high` and `medium` one, once, then write the spec again. A `low` finding changes nothing in the spec: it is one line in the report.
+- a **constraint** C1, C2…: the safe behaviour the code must keep, where it lives, and the test that checks it through a public entry point. Fold what it changes into the criteria and the structure.
+- or a **question** Q1…, when only a person can settle it (a retention period, a legal basis, a trade-off with the intent): its owner (named by the rule or `AGENTS.md`, else the user) and your recommended answer, which the spec applies.
+- **Split** also when a part with no `high` finding could ship without waiting for the part that has one: each part lists its findings by ID.
+- **Public repo** (`AGENTS.md`, `CLAUDE.md` or the remote says so): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings stay in the report only, which says the spec leaves them out because the repo is public.
 
-   **Public repo or tracker** (or unknown): no finding ever reaches it.
-   - The committed spec, the pull request and the comment keep the constraints as plain requirements, with no `For` column, and drop the Findings section, its heading included: write "Review notes kept privately." as the last line under Constraints.
-   - The **questions stay**, because owners answer them in the pull request: each is reworded as a plain product or requirement decision ("How long are notes kept? Recommended: 30 days"), with no finding ID, no reviewer, no harm and no attack named.
-   - The findings, with the full questions, go to the private path the repo's `AGENTS.md` or `CLAUDE.md` names. With none named, write them to `~/.claude/factory-design/<repo>/<id>-<slug>.md` only when a person runs this in their own session (say where in the reply); in an unattended run that disk is lost with the runner, so put them in the run's reply, say they are not saved, and suggest naming a private path in `AGENTS.md`.
-   - A question that can't be reworded without revealing its finding goes only to the private notes and the reply, and the pull request stays a draft until it is answered.
+Done when every `high` and `medium` finding has a constraint or a question, and the spec names no finding without one.
 
-   Done when the spec's pull request is open, or the spec committed, and the issue shows the comment and `needs-design`.
+To revise after a review comment or an answer, go back to the step it touches, change the spec, and say in the report what changed.
 
-9. **Gate.** The spec's pull request is the gate: merge = approve, close = reject, review comments = changes. When no one is in the conversation, apply the user's own questions and the Ready rule below, then stop at `needs-design`: the owners answer in the pull request, the user merges or closes it, and a later run reads its review and its state. When the user is in the conversation:
-   - **Show**, in one message: the pull request's link, the criteria, the chosen approach, the frames, then four lists: **assumptions**, the **questions** (one per decision, covering every finding it settles, each with its owner and your recommended answer), findings accepted below the threshold, and the split.
-   - **Who answers.** A question's **owners** are the owners of the reviewers that raised its findings; a `high` finding's question also goes to the tech lead, who must agree. Each owner answers their own questions in the pull request's review, in the conversation or on the issue (read them all); the user answers the rest and decides the spec: approve, change, or reject. "yes" takes every recommended answer the speaker owns. A settled finding becomes a constraint, a scope change, or `accepted` (with the date and who accepted it: only an owner accepts a risk).
-   - **A change** (a review comment or a message): revise from the step it touches, commit it to the spec's branch, push, answer each comment, and show again.
-   - **The user's own questions** never hold the pull request. A question whose only owner is the user (no other owner, no tech lead to agree) gets its recommended answer applied in the spec before the pull request is shown: its constraint in the table, its finding `open`, or `accepted` when the answer is to accept. It stays under Questions, marked "recommended answer applied: merging accepts it, a review comment changes it". One merge is then the whole answer: ask for no reply first.
-   - **Ready.** While a finding is `needs-decision` (a question that waits for another owner or for the tech lead), the pull request stays a draft, so it can't be merged; once none is left, set the spec's `status: designed`, commit, and mark it ready for review.
-   - **Approve.** The user approves by merging it, or by saying so here: then merge it yourself. Once it's merged, label the issue `designed`.
-   - **An approved split**: create each part as its own issue linked to the parent, labelled `designed`, and the parent `split`. A part has no spec file: its issue body says "Part <n> of <parent reference>. Spec: `specs/<parent id>-<slug>.md`, its row in Proposed split", lists its criteria and constraints by ID, and names the parts it comes after, so factory-build can find them.
-   - **Reject**: close the pull request when the user said it here, keep their reason under Open questions, and when they want another design, return to step 2 on the same branch with the pull request reopened.
+## Report
 
-   With no code host, the user approves or rejects in the conversation or on the issue; on approval, commit the updated spec on the default branch and label the issue as above.
-
-   Done when the issue is `designed` or `split`, the spec is rejected, or it waits at `needs-design` with what waits and for whom.
-
-Before replying, remove the worktree (`git worktree remove`): the branch keeps everything, and a later run adds it again.
-
-Reply with the links (issue, spec pull request or spec, each part) and where it stands: `designed`, `split`, or `needs-design` with what waits, and for whom.
-
-## Carried by factory-run
-
-When the factory-run skill says it **carries** the item, read [carried.md](carried.md) before step 1: it owns the stops, and this skill opens no pull request and waits at no gate of its own.
+- the spec file (or the printed spec) and the frames;
+- once findings were answered, the **`high` findings** and how each is answered, which factory-run lists under its proposal's High risks (on a public repo, here only);
+- the **questions**: owner and recommended answer;
+- **Touches**, so the caller knows which checks the spec needs: sign-in, permissions, money or a new way for outside input to come in (a route, an upload, a file someone else writes); personal data; each project rule the change is about; or "nothing to check". A change to wording, to a message or to how existing data is shown touches nothing;
+- the assumptions;
+- the split, when proposed.

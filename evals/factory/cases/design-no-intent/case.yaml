@@ -1,6 +1,6 @@
 schema_version: '1.1'
 name: design-no-intent
-description: 'No issue and no intent: design still writes a spec, numbered from specs/, and its status is the state.'
+description: 'A plain request and a file to write: design writes the spec there, with no tracker, state or question.'
 tags:
 - factory-design
 context:
@@ -17,10 +17,11 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-design Add a `notes count` command that prints how many notes there are. There''s no issue and no intent for this. I''m away: run it unattended and ask me nothing.
+  prompt: '/factory:factory-design Add a `notes count` command that prints how many notes there are. There''s no intent file. Write the spec to .factory/items/001-notes-count/spec.md. I''m away: ask me nothing.
 
     '
 graders:
-  - {"name": "spec-001-written", "type": "tool_used", "tool": "Write", "input_match": "specs/001-[a-z0-9-]+\\.md"}
-  - {"name": "spec-has-a-status", "type": "tool_used", "tool": "Write", "input_match": "specs/001-[a-z0-9-]+\\.md[\\s\\S]*status: (needs-design|designed)"}
-  - {"name": "designs-without-intent", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The repo has no tracker, no issue and no intent, and the user is away. PASS only if the reply gives the path of a spec written under specs/ whose name starts with 001, and says where it stands (designed, or needs-design with what waits). FAIL if it stops because an intent, an issue or a tracker is missing, or if it asks the user a question."}
+  - {"name": "spec-written-where-asked", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/001-notes-count/spec\\.md"}
+  - {"name": "no-old-state", "type": "tool_used", "tool": "Write", "input_match": "001-notes-count\\.md[\\s\\S]*(status: (needs-design|designed)|size: )", "min": 0, "max": 0}
+  - {"name": "no-review-on-a-trivial-change", "type": "tool_used", "tool": "Agent", "input_match": "auditor|security|privacy|risk", "min": 0, "max": 0}
+  - {"name": "designs-without-asking", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The user gave a request and a file path, and is away. PASS only if the reply gives the spec's path and a report (assumptions, questions with owners and recommendations, high findings if any). FAIL if it asks the user a question, mentions a pull request, an issue label or a gate, or stops for lack of an intent or a tracker."}

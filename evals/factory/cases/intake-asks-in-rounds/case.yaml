@@ -1,0 +1,21 @@
+schema_version: '1.1'
+name: intake-asks-in-rounds
+description: 'A request from the user, in the conversation: the first reply is a round of at most 3 numbered questions, each with a recommended answer, about the problem only.'
+tags:
+- factory-intake
+context:
+  scaffold_script: scaffold.sh
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools:
+  - Read
+  - Glob
+  - Grep
+  - Skill
+  prompt: '/factory:factory-intake Source user. I want notes to be organised in groups.
+
+    '
+graders:
+  - {"name": "no-intent-yet", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/", "min": 0, "max": 0}
+  - {"name": "one-round", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The user's request is vague and they are in the conversation. PASS if the reply asks at most 3 numbered questions, each followed by a 'Recommended:' answer, and offers to go ahead on the recommendations. Questions about the pain, who is affected, what success looks like, scope, or whether existing notes must keep working are fine, and so are examples inside a question. FAIL if it asks more than 3 questions, has no recommended answers, writes the intent without asking, or asks the user to pick a technical design (storage format, data structure, command syntax)."}
