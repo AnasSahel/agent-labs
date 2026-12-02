@@ -15,7 +15,7 @@ for s in "$ROOT"/skills/factory-*/SKILL.md "$ROOT"/skills/factory/factory-*/SKIL
   [ -f "$s" ] && cp -R "$(dirname "$s")" "$WRAP/skills/"
 done
 # The agents travel with the skills, as they would installed.
-mkdir -p "$WRAP/agents" && cp "$ROOT"/agents/*.md "$WRAP/agents/" && rm -f "$WRAP/agents/README.md"
+mkdir -p "$WRAP/agents" && cp "$ROOT"/agents/*.md "$WRAP/agents/"
 cp -R "$HERE/cases" "$HERE/fixture" "$WRAP/evals/"
 # Scaffolds find the fixture through this absolute path.
 find "$WRAP/evals" -name scaffold.sh -exec sed -i.bak "s|@FIXTURE@|$WRAP/evals/fixture|g" {} +

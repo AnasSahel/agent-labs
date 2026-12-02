@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # Check every skills/**/SKILL.md: its front matter parses as YAML (an unquoted "a: b" in a description breaks it),
 # its name is its folder's, and its description fits in 1024 characters.
+# Also: .claude-plugin/marketplace.json lists exactly the factory-* skills and agents/*.md (factory)
+# and the skills/grc/ skills (grc), so a new skill can't be left out of its plugin.
 # Usage: scripts/check-skills
 import glob, os, sys, yaml
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -21,4 +23,14 @@ for path in sorted(glob.glob("skills/**/SKILL.md", recursive=True)):
         print(f"{path}: no description"); bad = 1
     elif len(desc) > 1024:
         print(f"{path}: description is {len(desc)} characters, over 1024"); bad = 1
+import json
+plugins = {p["name"]: p for p in json.load(open(".claude-plugin/marketplace.json"))["plugins"]}
+def check(name, root, key, want):
+    p = plugins[name]
+    have = sorted(os.path.normpath(os.path.join(root, p["source"], x)) for x in p.get(key, []))
+    for x in sorted(set(want) - set(have)): print(f"marketplace.json: {name} doesn't list {x}"); globals()["bad"] = 1
+    for x in sorted(set(have) - set(want)): print(f"marketplace.json: {name} lists {x}, which isn't there"); globals()["bad"] = 1
+check("factory", ".", "skills", [os.path.dirname(p) for p in glob.glob("skills/factory-*/SKILL.md")])
+check("factory", ".", "agents", glob.glob("agents/*.md"))
+check("grc", ".", "skills", [os.path.dirname(p) for p in glob.glob("skills/grc/*/SKILL.md")])
 sys.exit(bad)
