@@ -1,5 +1,5 @@
 ---
-name: coach
+name: learner
 description: "Learn half of the factory: turns what a stop corrected (a review comment, a failed check, a departure from the plan) into one-line lessons, whoever made the mistake. Start it with the pull request, the tester's report and the departures."
 model: haiku
 tools: Read, Grep, Glob, Write, Edit, Skill

@@ -6,7 +6,7 @@ An agent is a **role**: it has tools, a model, and a shelf of skills from which 
 |---|---|---|
 | **Design** | [architect](architect.md) | [auditor](auditor.md) |
 | **Build** | [developer](developer.md) | [tester](tester.md) |
-| **Learn** | [coach](coach.md) | the user |
+| **Learn** | [learner](learner.md) | the user |
 
 | Agent | Skills on its shelf | Tools | Model |
 |---|---|---|---|
@@ -14,7 +14,7 @@ An agent is a **role**: it has tools, a model, and a shelf of skills from which 
 | `auditor` | factory-security, factory-risk, factory-privacy, factory-rule-check | read only | opus |
 | `developer` | factory-build | all | the caller's |
 | `tester` | factory-verify | read, shell | opus |
-| `coach` | factory-learn | read, write | haiku |
+| `learner` | factory-learn | read, write | haiku |
 
 - **The one who does and the one who checks are never the same agent.**
 - `factory-run` and `factory-intake` have no agent: they run in the main conversation and talk to the user.

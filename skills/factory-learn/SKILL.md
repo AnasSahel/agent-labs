@@ -15,7 +15,7 @@ Turn what a **stop** corrected into **lessons**: one line each, worded as what t
 
    Done when every correction is listed.
 
-2. **Filter.** Keep a correction only when it changes what happens on another item. Drop one-off fixes.
+2. **Filter.** Keep a correction only when it changes what happens on another item. Drop one-off fixes. One correction gives one lesson, two when two stations had to change: say the cause, not each of its effects.
 
    Done when each correction is kept or dropped, with a reason for each drop.
 

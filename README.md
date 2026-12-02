@@ -42,7 +42,7 @@ Skills and agents for Claude Code.
 
 ## Agents
 
-[agents/](agents) holds the factory's five roles: `architect` and `auditor` for the design, `developer` and `tester` for the build, `coach` for the lessons. An agent has tools, a model and a shelf of skills from which it takes what the job needs; it holds no knowledge of its own. The one who does and the one who checks are never the same agent. Copy the files to `.claude/agents/`. See [agents/README.md](agents/README.md).
+[agents/](agents) holds the factory's five roles: `architect` and `auditor` for the design, `developer` and `tester` for the build, `learner` for the lessons. An agent has tools, a model and a shelf of skills from which it takes what the job needs; it holds no knowledge of its own. The one who does and the one who checks are never the same agent. Copy the files to `.claude/agents/`. See [agents/README.md](agents/README.md).
 
 ## Checks
 

@@ -20,7 +20,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Plan | `factory-plan`, `architect` | write the plan: files, order, tests, risks | `.factory/items/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | risks no finding covers, assumptions, map gaps |
 | Build | `factory-build`, `developer` | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
 | Verify | `factory-verify`, `tester` | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
-| Learn | `factory-learn`, `coach` | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
+| Learn | `factory-learn`, `learner` | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
 An **agent** is a role in a fresh context, with its own tools and model: start it and tell it the job, it loads the skill. The one who does and the one who checks are never the same agent. When an agent isn't installed, start a plain subagent told to use the skill, and to say so and stop when it can't load it. You and `factory-intake` stay in the main conversation.
 
