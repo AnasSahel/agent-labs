@@ -1,0 +1,63 @@
+{
+  "name": "agent-labs",
+  "owner": {
+    "name": "Anas Sahel"
+  },
+  "metadata": {
+    "description": "Skills and agents for Claude Code: the factory, and GRC."
+  },
+  "plugins": [
+    {
+      "name": "factory",
+      "source": "./",
+      "strict": false,
+      "description": "A software factory: factory-run carries a request through map, intake, design, plan, build, verify and learn, with five role agents. You merge two pull requests.",
+      "skills": [
+        "./skills/factory-build",
+        "./skills/factory-design",
+        "./skills/factory-frames",
+        "./skills/factory-intake",
+        "./skills/factory-learn",
+        "./skills/factory-map",
+        "./skills/factory-plan",
+        "./skills/factory-privacy",
+        "./skills/factory-risk",
+        "./skills/factory-rule-check",
+        "./skills/factory-run",
+        "./skills/factory-security",
+        "./skills/factory-verify"
+      ],
+      "agents": [
+        "./agents/architect.md",
+        "./agents/auditor.md",
+        "./agents/developer.md",
+        "./agents/learner.md",
+        "./agents/tester.md"
+      ]
+    },
+    {
+      "name": "grc",
+      "source": "./skills/grc",
+      "strict": false,
+      "description": "Governance, risk and compliance skills: risk assessment and register, gap analysis, policies, RACI, vendor risk, audit evidence, committee reports. Frameworks are fixed files, never recalled.",
+      "skills": [
+        "./attack-chain",
+        "./audit-evidence",
+        "./committee-report",
+        "./company-profiling",
+        "./company-report",
+        "./framework-mapper",
+        "./gap-analysis",
+        "./grc-grill",
+        "./grc-init",
+        "./grc-router",
+        "./policy-writer",
+        "./raci-builder",
+        "./risk-assessment",
+        "./risk-register",
+        "./security-advice",
+        "./vendor-risk"
+      ]
+    }
+  ]
+}

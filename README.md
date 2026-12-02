@@ -2,6 +2,34 @@
 
 Skills and agents for Claude Code.
 
+## Install
+
+This repo is a Claude Code plugin marketplace with two plugins:
+
+| Plugin | What's in it |
+|---|---|
+| `factory` | the 13 `factory-*` skills and the 5 agents in [agents/](agents) |
+| `grc` | the 16 skills in [skills/grc/](skills/grc) |
+
+In Claude Code:
+
+```
+/plugin marketplace add AnasSahel/agent-labs
+/plugin install factory@agent-labs
+/plugin install grc@agent-labs
+```
+
+`/plugin marketplace update agent-labs` picks up what was merged to `main`. Plugin names take a prefix: `/factory:factory-run`, `factory:architect`. To give a project's team the factory, add to its `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": { "agent-labs": { "source": { "source": "github", "repo": "AnasSahel/agent-labs" } } },
+  "enabledPlugins": { "factory@agent-labs": true }
+}
+```
+
+The other skills aren't in a plugin: `npx skills add AnasSahel/agent-labs` installs any skill on its own.
+
 ## Skills
 
 - [write-skill](skills/write-skill/SKILL.md): draft a new skill, or rewrite an existing one, short and built on leading words. Method adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills).
@@ -42,7 +70,7 @@ Skills and agents for Claude Code.
 
 ## Agents
 
-[agents/](agents) holds the factory's five roles: `architect` and `auditor` for the design, `developer` and `tester` for the build, `learner` for the lessons. An agent has tools, a model and a shelf of skills from which it takes what the job needs; it holds no knowledge of its own. The one who does and the one who checks are never the same agent. Copy the files to `.claude/agents/`. See [agents/README.md](agents/README.md).
+[agents/](agents) holds the factory's five roles: `architect` and `auditor` for the design, `developer` and `tester` for the build, `learner` for the lessons. An agent has tools, a model and a shelf of skills from which it takes what the job needs; it holds no knowledge of its own. The one who does and the one who checks are never the same agent. The `factory` plugin installs them; without it, copy the files to `.claude/agents/`. See [docs/agents.md](docs/agents.md).
 
 ## Checks
 

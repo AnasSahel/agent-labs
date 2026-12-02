@@ -22,7 +22,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Verify | `factory-verify`, `tester` | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
 | Learn | `factory-learn`, `learner` | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
-An **agent** is a role in a fresh context, with its own tools and model: start it and tell it the job, it loads the skill. The one who does and the one who checks are never the same agent. When an agent isn't installed, start a plain subagent told to use the skill, and to say so and stop when it can't load it. You and `factory-intake` stay in the main conversation.
+An **agent** is a role in a fresh context, with its own tools and model: start it and tell it the job, it loads the skill. Installed from the `factory` plugin, an agent's name has a `factory:` prefix (`factory:architect`): start it by the name your agent list shows. The one who does and the one who checks are never the same agent. When an agent isn't installed, start a plain subagent told to use the skill, and to say so and stop when it can't load it. You and `factory-intake` stay in the main conversation.
 
 Every document the factory produces lives in `.factory/`. Only the code lives outside it. Each item has one folder, `.factory/items/<id>-<slug>/`, which holds its intent, its spec, its frames and its plans.
 
