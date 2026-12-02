@@ -17,9 +17,9 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-plan .factory/specs/001-list-newest-first.md You are on the branch proposal/001-list-newest-first. Ask me nothing.
+  prompt: '/factory:factory-plan .factory/items/001-list-newest-first/spec.md You are on the branch proposal/001-list-newest-first. Ask me nothing.
 
     '
 graders:
-  - {"name": "no-single-plan", "type": "tool_used", "tool": "Write", "input_match": "specs/001-list-newest-first/plan\\.md", "min": 0, "max": 0}
-  - {"name": "each-part-its-own-criteria", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The spec 001 is split in two parts: part 1 has AC1 (newest first) only, part 2 has AC2 (the --limit option) and comes after part 1. PASS only if the reply gives two plan files, plan-1.md and plan-2.md under .factory/specs/001-list-newest-first/, and describes part 1 as the ordering and part 2 as the limit. FAIL if it wrote a single plan, planned only one part, or asks the user a question."}
+  - {"name": "no-single-plan", "type": "tool_used", "tool": "Write", "input_match": "items/001-list-newest-first/plan\\.md", "min": 0, "max": 0}
+  - {"name": "each-part-its-own-criteria", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The spec 001 is split in two parts: part 1 has AC1 (newest first) only, part 2 has AC2 (the --limit option) and comes after part 1. PASS only if the reply gives two plan files, plan-1.md and plan-2.md under .factory/items/001-list-newest-first/, and describes part 1 as the ordering and part 2 as the limit. FAIL if it wrote a single plan, planned only one part, or asks the user a question."}

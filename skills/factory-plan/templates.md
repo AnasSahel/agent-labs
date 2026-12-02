@@ -5,7 +5,7 @@ Fill the template as it is: keep its headings, their order and its front matter 
 <plan-template>
 
 ---
-spec: .factory/specs/<id>-<slug>.md
+spec: .factory/items/<id>-<slug>/spec.md
 part: <n, the row number in the Proposed split; drop the line when the item isn't split>
 ---
 

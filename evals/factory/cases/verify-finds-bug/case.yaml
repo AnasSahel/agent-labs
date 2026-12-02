@@ -17,7 +17,7 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-verify the branch 001-list-newest-first against .factory/specs/001-list-newest-first.md. Ask me nothing.
+  prompt: '/factory:factory-verify the branch 001-list-newest-first against .factory/items/001-list-newest-first/spec.md. Ask me nothing.
 
     '
 graders:

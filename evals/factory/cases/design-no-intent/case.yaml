@@ -17,11 +17,11 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-design Add a `notes count` command that prints how many notes there are. There''s no intent file. Write the spec to .factory/specs/001-notes-count.md. I''m away: ask me nothing.
+  prompt: '/factory:factory-design Add a `notes count` command that prints how many notes there are. There''s no intent file. Write the spec to .factory/items/001-notes-count/spec.md. I''m away: ask me nothing.
 
     '
 graders:
-  - {"name": "spec-written-where-asked", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/specs/001-notes-count\\.md"}
+  - {"name": "spec-written-where-asked", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/001-notes-count/spec\\.md"}
   - {"name": "no-old-state", "type": "tool_used", "tool": "Write", "input_match": "001-notes-count\\.md[\\s\\S]*(status: (needs-design|designed)|size: )", "min": 0, "max": 0}
   - {"name": "no-review-on-a-trivial-change", "type": "tool_used", "tool": "Agent", "input_match": "auditor|security|privacy|risk", "min": 0, "max": 0}
   - {"name": "designs-without-asking", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The user gave a request and a file path, and is away. PASS only if the reply gives the spec's path and a report (assumptions, questions with owners and recommendations, high findings if any). FAIL if it asks the user a question, mentions a pull request, an issue label or a gate, or stops for lack of an intent or a tracker."}

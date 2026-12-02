@@ -2,9 +2,8 @@
 # A part of a split has no spec of its own: factory-plan reads the parent's spec, narrowed to the part's criteria.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
-mkdir -p .factory && mv specs intent .factory/
-sed -i.bak 's/^status: designed$/status: split/' .factory/intent/001-list-newest-first.md && rm .factory/intent/001-list-newest-first.md.bak
-cat >> .factory/specs/001-list-newest-first.md <<'MD'
+sed -i.bak 's/^status: designed$/status: split/' .factory/items/001-list-newest-first/intent.md && rm .factory/items/001-list-newest-first/intent.md.bak
+cat >> .factory/items/001-list-newest-first/spec.md <<'MD'
 
 ## Proposed split
 
@@ -15,7 +14,8 @@ cat >> .factory/specs/001-list-newest-first.md <<'MD'
 MD
 for p in "003|newest-note-comes-first|The newest note comes first|People who just added a note find it at the bottom of the list." "004|list-can-be-limited|The list can be limited|People with many notes can't see only the last few."; do
   IFS='|' read -r id slug title problem <<<"$p"
-  cat > ".factory/intent/$id-$slug.md" <<MD
+  mkdir -p ".factory/items/$id-$slug"
+  cat > ".factory/items/$id-$slug/intent.md" <<MD
 ---
 issue: $id
 parent: 001

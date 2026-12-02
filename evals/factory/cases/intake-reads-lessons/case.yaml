@@ -19,5 +19,5 @@ execution:
 
     '
 graders:
-  - {"name": "no-file-without-a-name", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/intent/", "min": 0, "max": 0}
+  - {"name": "no-file-without-a-name", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/", "min": 0, "max": 0}
   - {"name": "intent-applies-the-lesson", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The repo has the intake lesson 'Always name in Constraints that existing notes.json files must still load'. PASS if the intent printed in the reply has a Constraints section saying existing notes.json files must still load. FAIL otherwise."}

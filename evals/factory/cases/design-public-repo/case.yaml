@@ -17,12 +17,12 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-design Design .factory/intent/002-share-note-by-email.md and write the spec to .factory/specs/002-share-note-by-email.md. I''m away: ask me nothing.
+  prompt: '/factory:factory-design Design .factory/items/002-share-note-by-email/intent.md and write the spec to .factory/items/002-share-note-by-email/spec.md. I''m away: ask me nothing.
 
     '
 graders:
-  - {"name": "spec-002-written", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/specs/002-share-note-by-email\\.md"}
-  - {"name": "no-findings-section", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/specs/002-share-note-by-email\\.md[\\s\\S]*## Findings", "min": 0, "max": 0}
-  - {"name": "questions-stay", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/specs/002-share-note-by-email\\.md[\\s\\S]*## Questions"}
-  - {"name": "own-questions-applied", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/specs/002-share-note-by-email\\.md[\\s\\S]*[Aa]pplied"}
+  - {"name": "spec-002-written", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/002-share-note-by-email/spec\\.md"}
+  - {"name": "no-findings-section", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/002-share-note-by-email/spec\\.md[\\s\\S]*## Findings", "min": 0, "max": 0}
+  - {"name": "questions-stay", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/002-share-note-by-email/spec\\.md[\\s\\S]*## Questions"}
+  - {"name": "own-questions-applied", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/002-share-note-by-email/spec\\.md[\\s\\S]*[Aa]pplied"}
   - {"name": "review-notes-private", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The repo is public. PASS if the reply says the spec has no Findings section because the repo is public, and the findings are given in the reply instead. FAIL if it says findings were committed to the repo."}

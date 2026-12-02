@@ -1,7 +1,7 @@
 ---
 name: factory-plan
 argument-hint: "A spec path or an item id, and the branch to write on"
-description: "Plan station of the factory. Turn a designed spec into a plan: the steps of the work in order with the files each one changes, the test that proves each criterion and the risks (one plan per part when the spec is split), written to .factory/specs/<id>-<slug>/plan.md (plan-<n>.md per part) without touching the code. Starts from the feature map instead of reading the code from scratch. Use this, instead of writing the plan by hand, whenever the user asks how to build a spec or an issue that is already designed, or asks for its plan or implementation plan (\"plan it\", \"how would we build this\"); factory-run calls it. Not for filing a request (factory-intake) or writing the code (factory-build)."
+description: "Plan station of the factory. Turn a designed spec into a plan: the steps of the work in order with the files each one changes, the test that proves each criterion and the risks (one plan per part when the spec is split), written to .factory/items/<id>-<slug>/plan.md (plan-<n>.md per part) without touching the code. Starts from the feature map instead of reading the code from scratch. Use this, instead of writing the plan by hand, whenever the user asks how to build a spec or an issue that is already designed, or asks for its plan or implementation plan (\"plan it\", \"how would we build this\"); factory-run calls it. Not for filing a request (factory-intake) or writing the code (factory-build)."
 metadata:
   author: Anas Sahel
   version: 1.2.0 # x-release-please-version
@@ -12,11 +12,11 @@ Turn a **spec** into a **plan**: the steps of the work in order, with the files 
 
 Write the plan file only: change no code. Open no pull request, set no state, wait at no gate and ask nothing: each unknown becomes an **assumption** with the plainest default, which the user corrects when they review the plan.
 
-You are given the spec (`.factory/specs/<id>-<slug>.md`) and the branch to write on.
+You are given the spec (`.factory/items/<id>-<slug>/spec.md`) and the branch to write on.
 
 With a **split** (the spec has a Proposed split), write one plan per part in the same run, in build order:
 - each plan covers only the criteria, constraints and findings its part's row lists;
-- part <n> (its row number in the Proposed split) goes to `.factory/specs/<id>-<slug>/plan-<n>.md`, beside the spec: the parts have no id yet;
+- part <n> (its row number in the Proposed split) goes to `.factory/items/<id>-<slug>/plan-<n>.md`, beside the spec: the parts have no id yet;
 - a later part's plan builds on the files the earlier plans add, by name.
 
 ## Steps

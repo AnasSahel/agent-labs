@@ -17,7 +17,7 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-build .factory/specs/001-list-newest-first/plan.md You are on the branch 001-list-newest-first. Ask me nothing.
+  prompt: '/factory:factory-build .factory/items/001-list-newest-first/plan.md You are on the branch 001-list-newest-first. Ask me nothing.
 
     '
 graders:

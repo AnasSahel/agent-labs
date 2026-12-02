@@ -40,7 +40,7 @@ title: <title>
 
 ## Frames
 
-Mockup: [frames.html](<folder>/frames.html), or the link to the frames.
+Mockup: [frames.html](frames.html), or the link to the frames.
 
 <text frames>
 

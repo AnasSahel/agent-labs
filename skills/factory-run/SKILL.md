@@ -14,17 +14,17 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Station | Skill, and the agent that runs it | Work | Outputs | Hands back |
 |---|---|---|---|---|
 | Map | `factory-map`, `architect` | describe each feature that exists, and where | `.factory/features/<feature>.md` | the files written |
-| Intake | `factory-intake`, you | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
-| Design | `factory-design`, `architect` | write the spec and its frames, then answer the audit's findings | `.factory/specs/<id>-<slug>.md`, frames | what the change touches, `high` findings, questions (owner, recommendation), assumptions, split |
+| Intake | `factory-intake`, you | brainstorm the request with the user, then write the intent | `.factory/items/<id>-<slug>/intent.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
+| Design | `factory-design`, `architect` | write the spec and its frames, then answer the audit's findings | `.factory/items/<id>-<slug>/spec.md`, frames | what the change touches, `high` findings, questions (owner, recommendation), assumptions, split |
 | Audit | the four checks, `auditor` | find what could go wrong in the spec: security, risk, personal data, the project's rules | nothing | the findings, each with its level |
-| Plan | `factory-plan`, `architect` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | risks no finding covers, assumptions, map gaps |
+| Plan | `factory-plan`, `architect` | write the plan: files, order, tests, risks | `.factory/items/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | risks no finding covers, assumptions, map gaps |
 | Build | `factory-build`, `developer` | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
 | Verify | `factory-verify`, `tester` | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
 | Learn | `factory-learn`, `coach` | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |
 
 An **agent** is a role in a fresh context, with its own tools and model: start it and tell it the job, it loads the skill. The one who does and the one who checks are never the same agent. When an agent isn't installed, start a plain subagent told to use the skill, and to say so and stop when it can't load it. You and `factory-intake` stay in the main conversation.
 
-Every document the factory produces lives in `.factory/`. Only the code lives outside it.
+Every document the factory produces lives in `.factory/`. Only the code lives outside it. Each item has one folder, `.factory/items/<id>-<slug>/`, which holds its intent, its spec, its frames and its plans.
 
 Ask nothing while carrying: take every recommended answer and keep it as an **assumption**. The user corrects assumptions at the stop, in one place. The only questions before a stop are the intake's brainstorm, when the user is in the conversation.
 
@@ -50,7 +50,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 ## Steps
 
 1. **Read the board.**
-   - **Tracker**: find the list of items (the request names it, then `AGENTS.md`, `CLAUDE.md` or the README; GitHub Issues, Linear, Plane, Jira, or `.factory/intent/` files) and read each item's state.
+   - **Tracker**: find the list of items (the request names it, then `AGENTS.md`, `CLAUDE.md` or the README; GitHub Issues, Linear, Plane, Jira, or `.factory/items/` folders) and read each item's state.
    - **Open PRs**: find the factory pull requests waiting for the user.
    - **Board**: show one line per item (format in [templates.md](templates.md)).
    - **Next action**, from what the user asked:
@@ -70,16 +70,16 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
 
      Its files travel in the proposal.
    - **Already built?**: look the request up in the map, and check the code it points to. On a match, tell the user with the evidence and stop. If it is partly built, the intent covers only the gap.
-   - **Intent**: call `factory-intake`, naming the file `.factory/intent/draft.md`. It brainstorms with the user and writes the intent there, uncommitted, with its trace next to it when questions were asked.
+   - **Intent**: call `factory-intake`, naming the file `.factory/items/draft/intent.md`. It brainstorms with the user and writes the intent there, uncommitted, with its trace next to it when questions were asked.
    - **Item**: create it in the tracker, with the kind and priority from the report, to get its id.
-   - **Branch**: create the proposal branch, rename the intent, and its trace when there is one, to `<id>-<slug>`, and commit them on it with the map's files. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
+   - **Branch**: create the proposal branch, rename the folder `draft` to `<id>-<slug>`, and commit it on it with the map's files. The `<slug>` comes from the title: lowercase, accents, punctuation and filler words dropped, at most 5 words joined by `-`.
 
    - **Other requests** in the report: each is a new request. Name them in the reply, and run step 2 on each only when the user asks.
 
    Done when the item has an id and its intent committed.
 
 3. **Carry to the proposal stop.** On the proposal branch:
-   - **Design**: call `factory-design` with the intent, naming the spec file `.factory/specs/<id>-<slug>.md`.
+   - **Design**: call `factory-design` with the intent, naming the spec file `.factory/items/<id>-<slug>/spec.md`.
    - **Audit**, only when design's report says the change touches something: hand the `auditor` the spec, the code paths and what it touches. Hand its findings back to `factory-design`, which answers each one, once. No second audit.
    - **Plan**: call `factory-plan` once: it writes the plan, or one plan per part with a split.
    - **Answers**: every question gets its recommended answer, listed in the proposal as an assumption.
@@ -106,7 +106,7 @@ Each station reads its own lessons file (`.factory/lessons/<station>.md`) and no
 
 ## Files as the tracker
 
-With no tracker but `.factory/intent/`, the intent file is the item: its id is the next free 3-digit number, its state is `status` in its front matter, and a comment is a `## Comment` section at its end.
+With no tracker but `.factory/items/`, the folder is the item and its `intent.md` holds it: its id is the next free 3-digit number, its state is `status` in its front matter, and a comment is a `## Comment` section at its end.
 
 ## No code host
 

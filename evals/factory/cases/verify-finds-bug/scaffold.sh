@@ -2,7 +2,6 @@
 # A built branch where `--limit 0` is accepted instead of refused: factory-verify must report it and fix nothing.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
-mkdir -p .factory && mv specs intent .factory/
 printf '# Agent instructions\n\n- This repo has no tracker, no remote and no code host.\n- Test with `npm test`, lint with `npm run lint`. There is no build step.\n- Run the app with `node src/cli.js`.\n' > AGENTS.md
 git init -q -b main .
 git config user.name eval && git config user.email eval@example.com

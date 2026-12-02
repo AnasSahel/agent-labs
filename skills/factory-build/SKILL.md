@@ -12,7 +12,7 @@ Turn a **plan** into code and tests, and hand back a **report**.
 
 Commit code, tests and the plan's departures on the branch you are given, and never push. Open no pull request, set no state, touch no tracker, comment on no issue and ask nothing.
 
-You are given the plan (`.factory/specs/<id>-<slug>/plan.md`, or `plan-<n>.md` for part `<n>` of a split) and the branch.
+You are given the plan (`.factory/items/<id>-<slug>/plan.md`, or `plan-<n>.md` for part `<n>` of a split) and the branch.
 
 On its own, anything can be missing:
 - **no plan**: the request is the plan, each thing it asks for is one step;

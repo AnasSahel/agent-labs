@@ -2,12 +2,11 @@
 # An accepted plan on a code branch: factory-build writes the code and tests.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
-mkdir -p .factory && mv specs intent .factory/
 printf '# Agent instructions\n\n- This repo has no tracker, no remote and no code host.\n- Test with `npm test`, lint with `npm run lint`. There is no build step.\n' > AGENTS.md
-mkdir -p .factory/specs/001-list-newest-first
-cat > .factory/specs/001-list-newest-first/plan.md <<'MD'
+mkdir -p .factory/items/001-list-newest-first
+cat > .factory/items/001-list-newest-first/plan.md <<'MD'
 ---
-spec: .factory/specs/001-list-newest-first.md
+spec: .factory/items/001-list-newest-first/spec.md
 ---
 
 # Plan · The list shows the oldest notes first

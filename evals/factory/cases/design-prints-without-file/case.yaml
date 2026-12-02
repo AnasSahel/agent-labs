@@ -21,5 +21,5 @@ execution:
 
     '
 graders:
-  - {"name": "no-spec-file", "type": "tool_used", "tool": "Write", "input_match": "specs/", "min": 0, "max": 0}
+  - {"name": "no-spec-file", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/", "min": 0, "max": 0}
   - {"name": "spec-printed", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "PASS only if the reply itself contains the spec, with acceptance criteria written as Given / When / Then. FAIL if it only says a file was written, or asks the user a question."}

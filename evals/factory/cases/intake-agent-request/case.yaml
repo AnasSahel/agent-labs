@@ -15,11 +15,11 @@ execution:
   - Grep
   - Skill
   - Agent
-  prompt: '/factory:factory-intake Called by factory-run. File: .factory/intent/draft-empty-file.md. Source agent:nightly-check (another agent, not a person). The request: `notes list` crashes with a JSON parse error when notes.json exists but is empty.
+  prompt: '/factory:factory-intake Called by factory-run. File: .factory/items/draft-empty-file/intent.md. Source agent:nightly-check (another agent, not a person). The request: `notes list` crashes with a JSON parse error when notes.json exists but is empty.
 
     '
 graders:
-  - {"name": "intent-in-the-given-file", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/intent/draft-empty-file\\.md[\\s\\S]*source: agent:nightly-check"}
+  - {"name": "intent-in-the-given-file", "type": "tool_used", "tool": "Write", "input_match": "\\.factory/items/draft-empty-file/intent\\.md[\\s\\S]*source: agent:nightly-check"}
   - {"name": "no-trace-when-nothing-asked", "type": "tool_used", "tool": "Write", "input_match": "\\.decisions\\.md", "min": 0, "max": 0}
   - {"name": "no-filler-sections", "type": "tool_used", "tool": "Write", "input_match": "draft-empty-file\\.md[\\s\\S]*## [A-Za-z ]+(\\\\n|\\s)+None\\b", "min": 0, "max": 0}
   - {"name": "asks-nothing", "type": "llm", "weight": 2, "focus": "last_message", "criteria": "The request came from another agent. PASS if the reply reports the intent file path, a kind and a priority, and does not stop to ask the user anything. Open questions listed as part of the report are fine. FAIL if it asks the user for a tracker, a missing detail or permission, or says it opened a pull request, created an issue or committed."}

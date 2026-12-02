@@ -13,7 +13,7 @@ Turn an **intent** into a **spec**: what to build and how, with the project's ru
 Write the spec only: no pull request, no state, no tracker, no gate. Ask nothing: each unknown becomes an **assumption** with the plainest default, which the user corrects when they review the spec.
 
 You are given:
-- the **intent**: a file (`.factory/intent/<id>-<slug>.md`) or the request itself;
+- the **intent**: a file (`.factory/items/<id>-<slug>/intent.md`) or the request itself;
 - optionally a **file** to write the spec to. With none, print the spec and write nothing.
 
 You never check your own spec. The checks (`factory-security`, `factory-risk`, `factory-privacy`, `factory-rule-check`) are run on it by someone else: the `auditor` agent, which factory-run starts. On your own, start it yourself with the spec and what your report says it touches (with no `auditor` installed, a plain subagent told to use those checks). Their **findings** come back to you to answer: see Findings.
@@ -38,7 +38,7 @@ You never check your own spec. The checks (`factory-security`, `factory-risk`, `
 
 3. **Frames**, only when the change adds or alters a screen:
    - **A link to frames** came with the intent: put it in the spec, one line per screen state saying which criteria it shows.
-   - **Otherwise** use the `factory-frames` skill, with the criteria, the approach and the paths of the existing screens. With a spec file, the mockup goes beside it, as `<spec file without .md>/frames.html`. With none, text frames only.
+   - **Otherwise** use the `factory-frames` skill, with the criteria, the approach and the paths of the existing screens. With a spec file, the mockup goes beside it, as `frames.html` in the same folder. With none, text frames only.
 
    Done when each screen state a criterion names has a frame, or there is no screen.
 

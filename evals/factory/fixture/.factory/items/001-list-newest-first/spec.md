@@ -1,6 +1,6 @@
 ---
 issue: "001"
-intent: intent/001-list-newest-first.md
+intent: .factory/items/001-list-newest-first/intent.md
 title: The list shows the oldest notes first
 size: S
 status: designed

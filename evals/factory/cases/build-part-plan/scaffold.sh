@@ -2,9 +2,8 @@
 # A part's plan: factory-build builds only the rows of that plan.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
-mkdir -p .factory && mv specs intent .factory/
 printf '# Agent instructions\n\n- This repo has no tracker, no remote and no code host.\n- Test with `npm test`, lint with `npm run lint`. There is no build step.\n' > AGENTS.md
-cat >> .factory/specs/001-list-newest-first.md <<'MD'
+cat >> .factory/items/001-list-newest-first/spec.md <<'MD'
 
 ## Proposed split
 
@@ -13,10 +12,10 @@ cat >> .factory/specs/001-list-newest-first.md <<'MD'
 | 1 | The newest note comes first | AC1 | none | S | none |
 | 2 | The list can be limited | AC2 | none | S | 1 |
 MD
-mkdir -p .factory/specs/001-list-newest-first
-cat > .factory/specs/001-list-newest-first/plan-1.md <<'MD'
+mkdir -p .factory/items/001-list-newest-first
+cat > .factory/items/001-list-newest-first/plan-1.md <<'MD'
 ---
-spec: .factory/specs/001-list-newest-first.md
+spec: .factory/items/001-list-newest-first/spec.md
 part: 1
 ---
 

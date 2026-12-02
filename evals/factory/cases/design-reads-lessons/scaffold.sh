@@ -2,7 +2,7 @@
 # A lesson in .factory/lessons/design.md shapes the spec.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
-rm -rf intent specs
+rm -rf .factory/items
 printf '# Agent instructions\n\n- This repo has no tracker, no remote and no code host.\n- Test with `npm test`, lint with `npm run lint`. There is no build step.\n' > AGENTS.md
 mkdir -p .factory/lessons
 cat > .factory/lessons/design.md <<'MD'

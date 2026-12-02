@@ -2,7 +2,7 @@
 # A lesson in .factory/lessons/intake.md shapes the intent.
 set -euo pipefail
 cp -R "@FIXTURE@/." .
-rm -rf intent specs
+rm -rf .factory/items
 mkdir -p .factory/lessons
 cat > .factory/lessons/intake.md <<'MD'
 # Lessons · intake
