@@ -55,7 +55,7 @@ A **split** is a spec that design cut into parts, each shipping on its own. It h
    - **Board**: show one line per item (format in [templates.md](templates.md)).
    - **Next action**, from what the user asked:
      - new request: step 2;
-     - item named: step 3 if it never reached a stop, else step 4;
+     - item named: step 3 if it never reached a stop, else step 4, for that item only. Name in the reply the other items that could move, and leave them;
      - nothing named: step 4 on each item whose stop was passed, highest priority first;
      - "status": stop here.
 
