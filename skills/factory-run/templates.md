@@ -33,11 +33,11 @@ Merge = go to build · close = reject · review comments = changes.
 
 ## High risks
 
-<each `high` finding from design's report and how it is answered (on a public repo, drop these), then each `high` risk of the plan and how it is kept safe; or "None.">
+<each `high` finding from design's report and how it is answered (on a public repo, drop these), then, unrated, each risk of the plan that no finding covers and how it is kept safe; or "None.">
 
 ## Assumptions
 
-<one line each, with the station it came from; or "None.">
+<at most 5, one line each with the station it came from: those that change what a user sees or are costly to undo, the costliest first. The others go below in a `<details>` block titled "<n> more"; or "None.">
 
 </proposal-template>
 

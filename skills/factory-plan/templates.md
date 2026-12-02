@@ -29,9 +29,9 @@ In build order. factory-build makes one commit per row.
 
 ## Risks
 
-| Risk | Level | Effect | Kept safe by |
+| Risk | Finding | Effect | Kept safe by |
 |---|---|---|---|
-| <risk> | <high, or empty> | <what breaks> | <how> |
+| <risk> | <F<n> and its level, or empty> | <what breaks> | <how> |
 
 ## Commands
 

@@ -17,7 +17,7 @@ factory-run is the only skill that touches the tracker, the code host and the us
 | Intake | `factory-intake`, you | brainstorm the request with the user, then write the intent | `.factory/intent/<id>-<slug>.md`, and its trace `….decisions.md` when questions were asked | the file paths, title, kind, priority, open questions, other requests |
 | Design | `factory-design`, `architect` | write the spec and its frames, then answer the audit's findings | `.factory/specs/<id>-<slug>.md`, frames | what the change touches, `high` findings, questions (owner, recommendation), assumptions, split |
 | Audit | the four checks, `auditor` | find what could go wrong in the spec: security, risk, personal data, the project's rules | nothing | the findings, each with its level |
-| Plan | `factory-plan`, `architect` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | `high` risks, assumptions, map gaps |
+| Plan | `factory-plan`, `architect` | write the plan: files, order, tests, risks | `.factory/specs/<id>-<slug>/plan.md`; with a split, `plan-<n>.md` for part `<n>` | risks no finding covers, assumptions, map gaps |
 | Build | `factory-build`, `developer` | write the code and tests, one commit per plan row, until build, tests and lint pass | code, tests | the commits, build, test and lint output, departures, what tests don't cover, a question when it stopped |
 | Verify | `factory-verify`, `tester` | check the branch against the spec and the plan, fixing nothing | nothing | one result per check, and a verdict: pass or fail |
 | Learn | `factory-learn`, `coach` | turn what a stop corrected into lessons | `.factory/lessons/<station>.md` | new factory lessons, proposed rules |

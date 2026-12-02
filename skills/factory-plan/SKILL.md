@@ -41,7 +41,7 @@ With a **split** (the spec has a Proposed split), write one plan per part in the
 3. **Write the plan** with [templates.md](templates.md), from the spec's approach, structure, data and build order, and the code as it is today:
    - **Steps**: one row per criterion, in build order, the foundation first: the files that change or are added, and what changes in each. Follow the spec's build order; a different one says why. A constraint goes on the row of the criterion it limits.
    - **Tests**: for each criterion and constraint, the test that proves it, its type (unit, integration, end to end) and the public entry point it goes through (a page, a route, a command, an exported function). Test every number in a criterion on both sides of its limit. A bug fix starts with a test that reproduces the bug.
-   - **Risks**: what could break while building or shipping it (a migration, a changed interface, stored data, a slow query, a dependency), each with how the plan keeps it safe. Describe a risk by its effect, never as a way to attack the project. Mark a risk `high` only when it changes stored data, breaks a public interface people already use (an API, a file format, a command's options), or the repo's `AGENTS.md` or `CLAUDE.md` calls it high.
+   - **Risks**: what could break while building or shipping it (a migration, a changed interface, stored data, a slow query, a dependency), each with how the plan keeps it safe. Describe a risk by its effect, never as a way to attack the project. Rate no risk: the level is the audit's call. When a finding in the spec already names the risk, point to it (`F2`) and keep its level.
    - **Commands**: build, test, lint, only when the repo's `AGENTS.md` or `CLAUDE.md` doesn't give them. With none yet (no stack, no test runner), the smallest setup is the plan's first step.
    - **Assumptions**: each unknown, with its default. When the spec and the code contradict each other, say so here with your recommendation.
 
@@ -53,4 +53,4 @@ To revise a plan after a review comment, go back to step 3 on the same branch, a
 
 On a public repo, the plan names no finding (no `F<n>`, no finding text): its constraints are plain requirements.
 
-Report: the plan files, the `high` risks, the assumptions, and the map gaps you met.
+Report: the plan files, the risks no finding covers, the assumptions, and the map gaps you met.
