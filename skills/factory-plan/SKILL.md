@@ -10,7 +10,7 @@ metadata:
 
 Turn a **spec** into a **plan**: the steps of the work in order, with the files each one changes, the tests and the risks. A good plan is one a developer who never saw this conversation could implement alone.
 
-Write the plan file only: change no code. Open no pull request, set no state, wait at no gate and ask nothing: each unknown becomes an **assumption** with the plainest default, which the user corrects when they review the plan.
+Write the plan file only: change no code. Open no pull request, set no state, wait at no gate and ask nothing: an unknown that two sensible people would settle differently becomes an **assumption** with the plainest default, which the user corrects when they review the plan. Settle every other unknown the way the code already does, and don't list it.
 
 You are given the spec (`.factory/items/<id>-<slug>/spec.md`) and the branch to write on.
 
@@ -43,7 +43,7 @@ With a **split** (the spec has a Proposed split), write one plan per part in the
    - **Tests**: for each criterion and constraint, the test that proves it, its type (unit, integration, end to end) and the public entry point it goes through (a page, a route, a command, an exported function). Test every number in a criterion on both sides of its limit. A bug fix starts with a test that reproduces the bug.
    - **Risks**: what could break while building or shipping it (a migration, a changed interface, stored data, a slow query, a dependency), each with how the plan keeps it safe. Describe a risk by its effect, never as a way to attack the project. Rate no risk: the level is the audit's call. When a finding in the spec already names the risk, point to it (`F2`) and keep its level.
    - **Commands**: build, test, lint, only when the repo's `AGENTS.md` or `CLAUDE.md` doesn't give them. With none yet (no stack, no test runner), the smallest setup is the plan's first step.
-   - **Assumptions**: each unknown, with its default. When the spec and the code contradict each other, say so here with your recommendation.
+   - **Assumptions**: each one, with its default. When the spec and the code contradict each other, say so here with your recommendation.
 
    Drop Risks, Commands or Assumptions when it has nothing to say: a small change gets a small plan.
 

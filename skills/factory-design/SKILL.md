@@ -10,7 +10,9 @@ metadata:
 
 Turn an **intent** into a **spec**: what to build and how, with the project's rules applied while it is written.
 
-Write the spec only: no pull request, no state, no tracker, no gate. Ask nothing: each unknown becomes an **assumption** with the plainest default, which the user corrects when they review the spec.
+Write the spec only: no pull request, no state, no tracker, no gate. Ask nothing: an unknown that two sensible people would settle differently becomes an **assumption** with the plainest default, which the user corrects when they review the spec. Settle every other unknown the way the code already does, and don't list it.
+
+The spec is as small as the request: a one-line request gets a spec of a few lines. Add nothing the intent didn't ask for.
 
 You are given:
 - the **intent**: a file (`.factory/items/<id>-<slug>/intent.md`) or the request itself;
@@ -30,8 +32,8 @@ You never check your own spec. The checks (`factory-security`, `factory-risk`, `
 
 2. **Define what and how.**
    - **Problem** and users, in 2 to 4 sentences.
-   - **Criteria** AC1, AC2…: Given / When / Then, one behaviour each, observable results, numbers instead of adjectives.
-   - **Approach**: for the main choice, 2 or 3 options with cost and risk; pick one and say why. Follow the stack the code already uses.
+   - **Criteria** AC1, AC2…: Given / When / Then, one behaviour each, observable results, numbers instead of adjectives. One per behaviour the intent names. An edge case gets a criterion only when leaving it undefined would break something that works today; otherwise the code keeps doing what it does.
+   - **Approach**: for the main choice, 2 or 3 options with cost and risk; pick one and say why. With one obvious way, one line and no options. Follow the stack the code already uses.
    - **Structure**: files or modules to add or change, the criteria each serves. **Data**: tables, fields, routes, settings, with names and types. **Build order**: every criterion, the foundation first.
 
    Done when a test author could write a failing test for each criterion without asking, and a developer knows where its code goes.
@@ -52,13 +54,13 @@ You never check your own spec. The checks (`factory-security`, `factory-risk`, `
 
 ## Findings
 
-Given findings on a spec you wrote (from the `auditor`, or from the checks), answer each one, once, then write the spec again:
+Given findings on a spec you wrote (from the `auditor`, or from the checks), answer each `high` and `medium` one, once, then write the spec again. A `low` finding changes nothing in the spec: it is one line in the report.
 - a **constraint** C1, C2…: the safe behaviour the code must keep, where it lives, and the test that checks it through a public entry point. Fold what it changes into the criteria and the structure.
 - or a **question** Q1…, when only a person can settle it (a retention period, a legal basis, a trade-off with the intent): its owner (named by the rule or `AGENTS.md`, else the user) and your recommended answer, which the spec applies.
 - **Split** also when a part with no `high` finding could ship without waiting for the part that has one: each part lists its findings by ID.
 - **Public repo** (`AGENTS.md`, `CLAUDE.md` or the remote says so): no finding reaches the spec. Constraints stay as plain requirements with no `For` column, the Findings section is dropped, and each question is worded as a plain decision ("How long are notes kept? Recommended: 30 days"). The findings stay in the report only, which says the spec leaves them out because the repo is public.
 
-Done when every finding has a constraint or a question, and the spec names no finding without one.
+Done when every `high` and `medium` finding has a constraint or a question, and the spec names no finding without one.
 
 To revise after a review comment or an answer, go back to the step it touches, change the spec, and say in the report what changed.
 
@@ -67,6 +69,6 @@ To revise after a review comment or an answer, go back to the step it touches, c
 - the spec file (or the printed spec) and the frames;
 - once findings were answered, the **`high` findings** and how each is answered, which factory-run lists under its proposal's High risks (on a public repo, here only);
 - the **questions**: owner and recommended answer;
-- **Touches**, so the caller knows which checks the spec needs: sign-in, permissions, money or input from outside; personal data; each project rule the change is about; or "nothing to check";
+- **Touches**, so the caller knows which checks the spec needs: sign-in, permissions, money or a new way for outside input to come in (a route, an upload, a file someone else writes); personal data; each project rule the change is about; or "nothing to check". A change to wording, to a message or to how existing data is shown touches nothing;
 - the assumptions;
 - the split, when proposed.
